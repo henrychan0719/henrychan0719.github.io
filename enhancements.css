@@ -203,4 +203,4 @@ html[data-lang="zh"] .section .ongoing-heading { font-family: var(--sans); font-
 .archive-school li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 14px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.6; color: var(--text); }
 .archive-school li:first-child { border-top: 0; }
 .archive-result { font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
-.archive-result.interview { font-weight: 500; color: var(--muted); }
+.archive-result.interview, .archive-result.waitlist { font-weight: 500; color: var(--muted); }
