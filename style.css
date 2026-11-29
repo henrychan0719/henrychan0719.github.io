@@ -1,11 +1,11 @@
 /* ============================================================
    Sheng-Wei Chan — Academic Homepage
    Palette: paper white / ink black / single cobalt accent
-   Type:    Source Serif 4 + Noto Serif TC (display)
-            Inter + Noto Sans TC (body)
+   Type:    Source Serif 4 + Noto Serif TC (display; the Chinese
+            serif loads only the characters used in headings)
+            Inter + system Chinese fonts: PingFang TC, Microsoft
+            JhengHei (body)
             IBM Plex Mono (metadata)
-   Latin and CJK are matched per family, so each script keeps
-   its own proportions instead of falling back to system defaults.
    ============================================================ */
 
 :root {
@@ -251,34 +251,6 @@ a:focus-visible,
   line-height: 1.55;
 }
 
-.identity-box {
-  margin: 20px 0;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fafaf8;
-}
-
-.identity-box dt {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-
-.identity-box dd {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.identity-box dd + dt {
-  margin-top: 12px;
-}
-
 .social-list {
   list-style: none;
   margin: 0;
@@ -412,134 +384,16 @@ a:focus-visible,
 }
 
 /* ------------------------------------------------------------
-   Research areas — card grid, one tile per area
+   Tags
    ------------------------------------------------------------ */
-.area-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.area-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  padding: 24px 26px 22px;
-  overflow: hidden;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-/* Accent bar that sweeps in along the top edge on hover */
-.area-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-
-.area-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 32px -20px rgba(31, 71, 197, 0.4);
-}
-
-.area-card:hover::before {
-  transform: scaleX(1);
-}
-
-.area-card .area-name {
-  margin-bottom: 8px;
-}
-
-.area-card .area-works {
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.area-name {
-  font-family: var(--serif);
-  font-size: 17.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.area-desc {
-  margin: 0 0 8px;
-  font-size: 14.5px;
-  color: var(--muted);
-}
-
-.area-data {
-  margin: 0 0 8px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-}
-
-.area-data::before {
-  content: "Benchmarks — ";
-}
-
-html[data-lang="zh"] .area-data::before {
-  content: "資料集 — ";
-  font-family: var(--sans);
-}
-
-.area-works {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.area-works > a,
-.area-works > span {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.area-works > a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.area-works > span {
-  font-family: var(--sans);
-  font-size: 12px;
-  color: var(--muted);
-  background: #fafaf8;
-  border-style: dashed;
-}
-
-/* ------------------------------------------------------------
-   Tags / skills
-   ------------------------------------------------------------ */
-.tag-group,
-.skill-grid {
+.tag-group {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 20px;
 }
 
-.tag-group > span,
-.skill-grid > span {
+.tag-group > span {
   display: inline-flex;
   align-items: center;
   padding: 6px 12px;
@@ -779,56 +633,6 @@ html[data-lang="zh"] .area-label {
 }
 
 /* ------------------------------------------------------------
-   Projects
-   ------------------------------------------------------------ */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.project-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 22px;
-  background: var(--surface);
-}
-
-.project-card h3 {
-  margin: 0 0 10px;
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.project-card p {
-  margin: 0 0 6px;
-  font-size: 14.5px;
-  color: var(--text);
-}
-
-.project-tag {
-  display: inline-block;
-  margin: 8px 6px 0 0;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 4px 8px;
-  border: 1px solid var(--line-soft);
-  border-radius: 5px;
-  background: #fafaf8;
-}
-
-html[data-lang="zh"] .project-tag {
-  font-family: var(--sans);
-  font-size: 11.5px;
-  letter-spacing: 0.03em;
-}
-
-/* ------------------------------------------------------------
    Timeline
    ------------------------------------------------------------ */
 .timeline {
@@ -925,34 +729,6 @@ html[data-lang="zh"] .project-tag {
 }
 
 /* ------------------------------------------------------------
-   Coursework
-   ------------------------------------------------------------ */
-.coursework-box h3 {
-  margin: 20px 0 6px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.coursework-box > div:first-child h3 {
-  margin-top: 0;
-}
-
-.coursework-box p {
-  margin: 0 0 8px;
-  font-size: 15px;
-}
-
-html[data-lang="zh"] .coursework-box h3 {
-  font-family: var(--sans);
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
-}
-
-/* ------------------------------------------------------------
    Footer
    ------------------------------------------------------------ */
 footer {
@@ -1002,11 +778,6 @@ html[data-lang="zh"] .subtitle {
   letter-spacing: 0.08em;
 }
 
-html[data-lang="zh"] .area-name,
-html[data-lang="zh"] .project-card h3 {
-  line-height: 1.55;
-}
-
 /* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
@@ -1033,13 +804,9 @@ html[data-lang="zh"] .project-card h3 {
     max-width: 340px;
   }
 
-  .area-grid {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 @media screen and (max-width: 600px) {
@@ -1086,9 +853,7 @@ html[data-lang="zh"] .project-card h3 {
     transition: none !important;
   }
 
-  .marquee-track {
-    animation: none !important;
-  }
+  
 
 }
 
@@ -1387,215 +1152,11 @@ a.paper-visual:hover {
   text-decoration-color: var(--accent);
 }
 
-.coursework-box .section-note {
-  margin-top: 16px;
-  font-size: 13px;
-}
-
-/* ------------------------------------------------------------
-   Collaborators
-   ------------------------------------------------------------ */
-.collab-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.collab-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  padding: 22px 24px;
-}
-
-.collab-card h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.collab-role {
-  margin: 4px 0 0;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-html[data-lang="zh"] .collab-role {
-  font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-.collab-card > p {
-  margin: 12px 0 0;
-  font-size: 14.5px;
-  color: var(--text);
-}
-
-.collab-card details {
-  margin-top: 14px;
-  border-top: 1px solid var(--line-soft);
-  padding-top: 12px;
-}
-
-.collab-card summary {
-  cursor: pointer;
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.collab-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.collab-card summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translate(-2px, -2px);
-  transition: transform 0.15s ease;
-}
-
-.collab-card details[open] summary::after {
-  transform: rotate(-135deg) translate(-2px, -2px);
-}
-
-.collab-card summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.joint-list {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-}
-
-.joint-list li {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.joint-list li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.joint-list .joint-role {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-html[data-lang="zh"] .joint-list .joint-role {
-  font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: 0.03em;
-}
-
-@media screen and (max-width: 980px) {
-  .collab-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.methods-strip {
-  margin: -6px 0 22px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fafaf8;
-  font-size: 14px;
-  color: var(--text);
-}
-
-.methods-strip .methods-label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-right: 10px;
-}
-
-html[data-lang="zh"] .methods-strip .methods-label {
-  font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-/* Full-width project row */
-.project-grid.wide {
-  grid-template-columns: 1fr;
-}
-
 /* ------------------------------------------------------------
    Figure lightbox — architecture diagrams are unreadable small
    ------------------------------------------------------------ */
 .paper-figure img {
   cursor: zoom-in;
-}
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  background: rgba(25, 27, 31, 0.88);
-  cursor: zoom-out;
-}
-
-.lightbox[open],
-.lightbox.is-open {
-  display: flex;
-}
-
-.lightbox img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 16px;
-}
-
-.lightbox-hint {
-  position: absolute;
-  bottom: 18px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-html[data-lang="zh"] .lightbox-hint {
-  font-family: var(--sans);
-  font-size: 12.5px;
 }
 
 /* ------------------------------------------------------------
@@ -1643,63 +1204,6 @@ html[data-lang="zh"] .lightbox-hint {
 }
 
 /* ------------------------------------------------------------
-   Marquee — keyword ticker under the top bar
-   Two identical segments scroll by -50% for a seamless loop.
-   ------------------------------------------------------------ */
-.marquee {
-  overflow: hidden;
-  background: var(--ink);
-  user-select: none;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-}
-
-/* Without JS there is only one segment, so keep the strip static */
-html:not(.js) .marquee-track {
-  animation: none;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-seg {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  /* Half the token gap on each side, so the seam between segments matches */
-  padding: 10px 13px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #f2f2ef;
-}
-
-.mq-dot {
-  font-size: 9px;
-  color: #7d95ea;
-}
-
-html[data-lang="zh"] .marquee-seg {
-  font-family: var(--sans);
-  font-size: 12.5px;
-  letter-spacing: 0.1em;
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ------------------------------------------------------------
    Print
    ------------------------------------------------------------ */
 @media print {
@@ -1709,8 +1213,6 @@ html[data-lang="zh"] .marquee-seg {
   .button-group,
   .back-link,
   .copy-btn,
-  .lightbox,
-  .marquee,
   .paper-footer {
     display: none !important;
   }
@@ -1719,7 +1221,6 @@ html[data-lang="zh"] .marquee-seg {
     background: #ffffff;
     font-size: 11pt;
   }
-
 
   .page {
     display: block;
@@ -1735,10 +1236,7 @@ html[data-lang="zh"] .marquee-seg {
 
   .section,
   .paper-section,
-  .publication-card,
-  .project-card,
-  .collab-card,
-  .area-card {
+  .publication-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1748,9 +1246,7 @@ html[data-lang="zh"] .marquee-seg {
     overflow: visible;
   }
 
-  .collab-card details > *:not(summary) {
-    display: block !important;
-  }
+  
 
   a {
     text-decoration: none;

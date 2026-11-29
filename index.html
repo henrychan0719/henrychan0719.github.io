@@ -5,42 +5,34 @@
   <script src="preferences.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Apply the saved language before first paint, so the page never flashes -->
-  
-
   <meta
     name="description"
-    content="Sheng-Wei Chan — undergraduate researcher at Tamkang University. Computer vision research in 2D and 3D semantic segmentation, document image analysis, medical image analysis, and edge deployment."
+    content="Sheng-Wei Chan (詹盛惟), computer vision researcher at Tamkang University: state space models, selective computation, and Kalman-style fusion for segmentation and detection."
   />
 
-  <title>Sheng-Wei Chan | Academic Homepage</title>
+  <title>Sheng-Wei Chan (詹盛惟) | Academic Homepage</title>
   <link rel="canonical" href="https://shengweichan.com/" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap"
-    rel="stylesheet"
-  />
+  <!-- Latin fonts from Google Fonts. Chinese body text uses system fonts (PingFang TC,
+       Microsoft JhengHei). Noto Serif TC is requested only for the characters used in serif
+       headings (text= parameter); add characters there when Chinese headings change. -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap&text=%E3%80%81%E3%80%82%E4%B8%80%E4%B8%8D%E4%B8%9F%E4%B8%AD%E4%B8%BB%E4%B9%8B%E4%BA%86%E4%BB%80%E4%BB%A3%E4%BB%A5%E4%BD%8D%E4%BD%9C%E4%BE%86%E4%BF%A1%E5%80%8B%E5%82%B3%E5%83%8F%E5%85%B7%E5%88%86%E5%88%92%E5%88%97%E5%88%A5%E5%88%B6%E5%89%B2%E5%8B%99%E5%8C%96%E5%8D%94%E5%8D%A1%E5%8D%B3%E5%8F%8A%E5%8F%96%E5%90%84%E5%90%91%E5%91%8A%E5%93%AA%E5%95%8F%E5%99%A8%E5%9C%8D%E5%9C%A8%E5%9E%8B%E5%A0%B1%E5%A2%9E%E5%A4%9A%E5%A4%B1%E5%AD%B8%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%BA%8F%E5%BB%B6%E5%BC%8F%E5%BC%95%E5%BD%B1%E6%80%A7%E6%81%AF%E6%83%9F%E6%84%9F%E6%87%89%E6%88%90%E6%88%91%E6%89%8D%E6%8D%A8%E6%91%98%E6%93%9A%E6%95%B4%E6%96%87%E6%96%B0%E6%96%B9%E6%96%BC%E6%99%82%E6%9B%BC%E6%9C%80%E6%9C%83%E6%9C%8D%E6%9E%90%E6%9E%9C%E6%A6%AE%E6%A8%A1%E6%AD%B7%E6%B3%95%E6%B3%A2%E6%B6%88%E6%BA%90%E6%BF%BE%E7%88%BE%E7%8D%BB%E7%8F%BE%E7%94%A8%E7%9A%84%E7%9B%8A%E7%9B%9B%E7%9B%B8%E7%9F%A5%E7%A0%94%E7%A2%BA%E7%A2%BC%E7%A9%B6%E7%AE%97%E7%AF%84%E7%AF%87%E7%B5%84%E7%B5%90%E7%B5%A1%E7%B7%A3%E7%BD%AE%E8%81%AF%E8%85%B9%E8%87%B4%E8%88%87%E8%8A%B1%E8%90%BD%E8%91%97%E8%99%9F%E8%A1%93%E8%A1%A8%E8%A3%9D%E8%A3%A1%E8%A6%81%E8%A6%96%E8%A6%BA%E8%A7%A3%E8%A8%88%E8%A8%8A%E8%A8%AD%E8%A9%B2%E8%A9%B9%E8%AB%96%E8%AD%89%E8%AD%BD%E8%AE%80%E8%B2%A2%E8%B3%87%E8%BB%B8%E8%BC%95%E9%80%99%E9%81%8B%E9%81%9E%E9%81%A9%E9%81%B2%E9%82%8A%E9%83%A8%E9%87%8F%E9%97%9C%E9%99%90%E9%A1%8C%E9%A1%9E%E9%A9%97%E9%BA%BC%EF%BC%8C" rel="stylesheet" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <!-- Link previews -->
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Sheng-Wei Chan | Academic Homepage" />
-  <meta property="og:description" content="Sheng-Wei Chan — undergraduate researcher at Tamkang University. Computer vision research in 2D and 3D semantic segmentation, document image analysis, medical image analysis, and edge deployment." />
-  <meta property="og:image" content="https://shengweichan.com/profile.png" />
+  <meta property="og:title" content="Sheng-Wei Chan (詹盛惟) | Academic Homepage" />
+  <meta property="og:description" content="Computer vision researcher at Tamkang University: what vision models lose, where computation pays off, and which signal to trust." />
+  <meta property="og:image" content="https://shengweichan.com/assets/profile/profile.jpg" />
   <meta property="og:url" content="https://shengweichan.com/" />
   <meta name="twitter:card" content="summary" />
 
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="projects.css?v=20261020" />
-
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
+  <link rel="stylesheet" href="style.css?v=20261129" />
+  <link rel="stylesheet" href="projects.css?v=20261129" />
 
   <!-- Structured data, so search engines resolve the name to the right person -->
   <script type="application/ld+json">
@@ -53,11 +45,14 @@
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Tamkang University",
-      "department": "Department of Electrical and Computer Engineering"
+      "department": {
+        "@type": "Organization",
+        "name": "Department of Electrical and Computer Engineering"
+      }
     },
     "email": "mailto:henrychan940719@gmail.com",
     "url": "https://shengweichan.com/",
-    "image": "https://shengweichan.com/profile.png",
+    "image": "https://shengweichan.com/assets/profile/profile.jpg",
     "identifier": "https://orcid.org/0009-0002-3983-5163",
     "sameAs": [
       "https://github.com/henrychan0719",
@@ -69,17 +64,17 @@
       "Semantic Segmentation",
       "Object Detection",
       "Document Image Binarization",
-      "Medical Image Analysis",
-      "Industrial Anomaly Detection",
+      "Medical Image Segmentation",
       "3D Point Cloud Segmentation",
-      "Transformer Architectures",
       "State Space Models",
-      "Mamba"
+      "Mamba",
+      "Kalman Filtering"
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261115-overview" />
+  <link rel="stylesheet" href="enhancements.css?v=20261129" />
   <script src="site.js" defer></script>
+  <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
 <body>
@@ -91,10 +86,10 @@
       <a href="#home" class="brand"><span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></a>
 
       <nav id="primary-nav" aria-label="Main navigation / 主要導覽">
-        <a href="#about"><span lang="en">About</span><span lang="zh-Hant">關於</span></a>
+        <a href="#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
         <a href="#publications"><span lang="en">Publications</span><span lang="zh-Hant">論文</span></a>
         <a href="#projects"><span lang="en">Projects</span><span lang="zh-Hant">專題</span></a>
-        <a href="#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
+        <a href="#news"><span lang="en">News</span><span lang="zh-Hant">消息</span></a>
         <a href="#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
       </nav>
 
@@ -108,13 +103,14 @@
 
   <div class="page" id="home">
 
-    <!-- Sidebar -->
+    <!-- Sidebar: identity and links -->
     <aside>
       <div class="profile-card">
-        <img width="689" height="853" src="profile.png" alt="Sheng-Wei Chan" class="profile-img" />
+        <img width="336" height="416" src="assets/profile/profile-336.webp" alt="Sheng-Wei Chan" class="profile-img" />
 
-        <h2 class="profile-name"><span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></h2>
-        <p class="name-roman" lang="zh-Hant">Sheng-Wei Chan</p>
+        <h1 class="profile-name"><span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></h1>
+        <p class="name-roman" data-show="en" lang="zh-Hant-TW">詹盛惟</p>
+        <p class="name-roman" data-show="zh">Sheng-Wei Chan</p>
 
         <p class="subtitle" lang="en">Undergraduate Researcher</p>
         <p class="subtitle" lang="zh-Hant">大學部研究人員</p>
@@ -127,124 +123,53 @@
           淡江大學<br />
           電機工程學系
         </p>
-
-        <dl class="identity-box" lang="en">
-          <dt>Research focus</dt>
-          <dd>Algorithm and architecture design for computer vision · Efficient dense prediction</dd>
-          <dt>Lab</dt>
-          <dd>AMOS Laboratory, advised by Prof. Jen-Shiun Chiang</dd>
-        </dl>
-
-        <dl class="identity-box" lang="zh-Hant">
-          <dt>研究主軸</dt>
-          <dd>電腦視覺的演算法與架構設計 · 高效密集預測</dd>
-          <dt>實驗室</dt>
-          <dd>AMOS 實驗室，指導教授：江正雄 教授</dd>
-        </dl>
+        <p class="affiliation lab-line" lang="en">AMOS Laboratory<br />Advisor: Prof. <span class="nowrap">Jen-Shiun Chiang</span></p>
+        <p class="affiliation lab-line" lang="zh-Hant">AMOS 實驗室<br />指導教授：江正雄 教授</p>
 
         <ul class="social-list">
           <li>
-            <i class="fa-solid fa-location-dot"></i>
+            <svg class="icon icon-location-dot" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
             <span lang="en">New Taipei, Taiwan</span><span lang="zh-Hant">台灣 新北市</span>
           </li>
-
           <li>
-            <i class="fa-solid fa-envelope"></i>
+            <svg class="icon icon-envelope" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
             <a href="mailto:henrychan940719@gmail.com"><span lang="en">Email</span><span lang="zh-Hant">電子郵件</span></a>
           </li>
-
           <li>
-            <i class="fa-brands fa-github"></i>
+            <svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
             <a href="https://github.com/henrychan0719" target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
-
           <li>
-            <i class="fa-solid fa-graduation-cap"></i>
-            <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer">
-              Google Scholar
-            </a>
+            <svg class="icon icon-graduation-cap" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></svg>
+            <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           </li>
-
           <li>
-            <i class="fa-brands fa-orcid"></i>
+            <svg class="icon icon-orcid" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg>
             <a href="https://orcid.org/0009-0002-3983-5163" target="_blank" rel="noopener noreferrer">ORCID</a>
           </li>
+          <li>
+            <svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+            <a href="reports/Sheng-Wei-Chan-Academic-CV.pdf" target="_blank" rel="noopener noreferrer"><span lang="en">CV (PDF)</span><span lang="zh-Hant">履歷（PDF）</span></a>
+          </li>
         </ul>
-        <details class="sidebar-sharing" id="profiles">
-          <summary><span lang="en">Profile QR codes</span><span lang="zh-Hant">個人檔案 QR Code</span></summary>
-          <div class="sidebar-qr-grid">
-            <div class="sidebar-qr-item">
-              <span class="sidebar-qr-label">Google Scholar</span>
-              <a href="assets/profiles/google-scholar-qr.svg" class="qr-thumbnail" data-enlarge data-title="Google Scholar · QR Code" data-destination="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ" aria-label="Enlarge Google Scholar QR Code / 放大 Google Scholar QR Code"><img width="82" height="82" src="assets/profiles/google-scholar-qr.svg" alt="Google Scholar QR Code" loading="lazy" /></a>
-              <a href="assets/profiles/google-scholar-qr.png" download="Sheng-Wei-Chan-Google-Scholar-QR.png"><span lang="en">Download PNG</span><span lang="zh-Hant">下載 PNG</span></a>
-              <button class="text-button" type="button" data-copy-value="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ"><span lang="en">Copy link</span><span lang="zh-Hant">複製網址</span></button>
-            </div>
-            <div class="sidebar-qr-item">
-              <span class="sidebar-qr-label">GitHub</span>
-              <a href="assets/profiles/github-qr.svg" class="qr-thumbnail" data-enlarge data-title="GitHub · QR Code" data-destination="https://github.com/henrychan0719" aria-label="Enlarge GitHub QR Code / 放大 GitHub QR Code"><img width="82" height="82" src="assets/profiles/github-qr.svg" alt="GitHub QR Code" loading="lazy" /></a>
-              <a href="assets/profiles/github-qr.png" download="Sheng-Wei-Chan-GitHub-QR.png"><span lang="en">Download PNG</span><span lang="zh-Hant">下載 PNG</span></a>
-              <button class="text-button" type="button" data-copy-value="https://github.com/henrychan0719"><span lang="en">Copy link</span><span lang="zh-Hant">複製網址</span></button>
-            </div>
-          </div>
-        </details>
       </div>
     </aside>
 
     <!-- Main Content -->
     <main class="content" id="main">
 
-      <!-- Hero -->
+      <!-- Hero: research statement and short bio -->
       <section class="hero hero-overview" aria-labelledby="hero-heading">
-        <div class="overview-main">
-          <div class="overview-copy">
-            <p class="hero-label"><span class="overview-rule" aria-hidden="true"></span><span lang="en">UNDERGRADUATE RESEARCHER · AMOS LAB</span><span lang="zh-Hant">大學部研究人員 · AMOS 實驗室</span></p>
-            <h1 id="hero-heading"><span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></h1>
-            <p class="overview-name" lang="zh-Hant">Sheng-Wei Chan</p>
-            <p class="overview-focus"><span lang="en">Computer vision &amp;<br />efficient model design.</span><span lang="zh-Hant">電腦視覺與高效模型設計</span></p>
-            <p class="hero-intro"><span lang="en">I study how visual models extract, fuse, and update information. My work spans segmentation and document analysis, with applications in medical imaging and edge deployment.</span><span lang="zh-Hant">我研究視覺模型如何擷取、融合與更新資訊，從語意分割、文件影像分析，延伸至醫學影像與邊緣部署。</span></p>
-            <p class="overview-affiliation"><span lang="en">Electrical and Computer Engineering · Tamkang University</span><span lang="zh-Hant">淡江大學 · 電機工程學系</span></p>
-            <div class="hero-buttons">
-              <a href="#publications" class="hero-btn primary"><span lang="en">Explore publications ↓</span><span lang="zh-Hant">瀏覽論文著作 ↓</span></a>
-              <a href="#projects" class="overview-project-link"><span lang="en">Selected projects ↗</span><span lang="zh-Hant">專題成果 ↗</span></a>
-              <a href="reports/Sheng-Wei-Chan-Academic-CV.pdf" class="overview-project-link" download="Sheng-Wei-Chan-Academic-CV.pdf"><span lang="en">CV (PDF) ↓</span><span lang="zh-Hant">履歷 CV（PDF）↓</span></a>
-            </div>
-          </div>
-          <div class="research-overview" aria-label="Research overview / 研究概覽">
-            <p class="overview-kicker"><span lang="en">RESEARCH AT A GLANCE</span><span lang="zh-Hant">研究概覽</span></p>
-            <div class="overview-counts">
-              <a href="#publications"><strong>03</strong><span lang="en">Accepted papers</span><span lang="zh-Hant">已接受論文</span></a>
-              <a href="#publications"><strong>02</strong><span lang="en">Papers under review</span><span lang="zh-Hant">審查中論文</span></a>
-            </div>
-            <p class="overview-venues">ISPACS · IET ICETA</p>
-            <a href="#projects" class="overview-entry"><span class="overview-entry-label"><span lang="en">Selected projects</span><span lang="zh-Hant">精選專題</span><span aria-hidden="true">↗</span></span><strong>Swin-TransKalman<br />YOLO-CFR / YOLO-LDS</strong></a>
-            <a href="#awards" class="overview-entry"><span class="overview-entry-label"><span lang="en">Research funding</span><span lang="zh-Hant">研究補助</span><span aria-hidden="true">↗</span></span><strong><span lang="en">NSTC Undergraduate Research Grant</span><span lang="zh-Hant">國科會大專學生研究計畫</span></strong><span class="overview-entry-detail">ADM-Net</span></a>
-            <a href="#about" class="overview-entry"><span class="overview-entry-label"><span lang="en">Academic service</span><span lang="zh-Hant">學術服務</span><span aria-hidden="true">↗</span></span><strong>ISPACS 2026 · TPC Reviewer</strong></a>
-          </div>
+        <p class="hero-label"><span class="overview-rule" aria-hidden="true"></span><span lang="en">Computer vision · Deep learning</span><span lang="zh-Hant">電腦視覺 · 深度學習</span></p>
+        <h2 id="hero-heading" class="hero-statement"><span lang="en">I study what vision models lose, where computation pays off, and which signal to trust.</span><span lang="zh-Hant">我研究視覺模型會丟失什麼資訊、運算花在哪裡才划算，以及資訊來源不一致時該相信哪一個。</span></h2>
+        <p class="hero-intro"><span lang="en">I am a fourth-year undergraduate in the AMOS Laboratory at Tamkang University, advised by Prof. Jen-Shiun Chiang. My work spans semantic segmentation, document image binarization, 3D medical image segmentation, and edge object detection. I find research questions through literature comparisons and experimental observations, then test each design with implementation, ablation, and module-placement studies. I am currently working on adaptive CNN–Mamba feature fusion and streaming 3D point cloud segmentation.</span><span lang="zh-Hant">我是淡江大學電機工程學系四年級學生，在江正雄教授指導下於 AMOS 實驗室進行研究，方向涵蓋語意分割、文件影像二值化、三維醫學影像分割與邊緣物件偵測。我習慣從文獻比較與實驗觀察中找出研究問題，再透過實作、消融實驗與模組位置比較檢驗設計。目前專注於 CNN–Mamba 自適應特徵融合，以及串流三維點雲語意分割。</span></p>
+        <div class="hero-buttons">
+          <a href="#publications" class="hero-btn primary"><span lang="en">Publications ↓</span><span lang="zh-Hant">論文著作 ↓</span></a>
+          <a href="reports/Sheng-Wei-Chan-Academic-CV.pdf" class="overview-project-link" target="_blank" rel="noopener noreferrer"><span lang="en">CV (PDF) ↗</span><span lang="zh-Hant">履歷（PDF）↗</span></a>
         </div>
       </section>
 
-      <section id="about" class="section">
-        <h2><span lang="en">About</span><span lang="zh-Hant">關於我</span></h2>
-        <div lang="en">
-          <p>I am Sheng-Wei Chan, a fourth-year undergraduate in the Department of Electrical and Computer Engineering at Tamkang University. I conduct computer vision and deep learning research in the AMOS Laboratory under the supervision of Professor Jen-Shiun Chiang. My research covers 2D and 3D semantic segmentation, document image analysis, and medical image analysis, and I also have experience deploying models on edge devices.</p>
-          <p>I am particularly interested in how visual models select, fuse, and retain information, and how they maintain recognition performance under limited computational resources. I identify research questions through literature comparisons and experimental observations, develop ideas with my advisor and collaborators, and examine designs through implementation and ablation studies. I also enjoy exploring connections between methods, such as incorporating state estimation concepts from Kalman filtering into neural network feature fusion.</p>
-          <p>My current work focuses on adaptive feature fusion and streaming 3D point cloud semantic segmentation, exploring how models use information from different sources and across time. My research has been accepted at ISPACS 2026 and IET ICETA 2026, and my semantic segmentation research is supported by an Undergraduate Research Grant from Taiwan’s National Science and Technology Council. I also serve as a TPC Reviewer for ISPACS 2026, continuing to learn through research, collaboration, and peer review.</p>
-        </div>
-        <div lang="zh-Hant">
-          <p>我是詹盛惟，目前就讀於淡江大學電機工程學系四年級，在江正雄教授指導下，於 AMOS 實驗室進行電腦視覺與深度學習研究。我的研究方向包括二維與三維語意分割、文件影像分析、醫學影像分析，也具備將模型部署於邊緣裝置的研究經驗。</p>
-          <p>我特別關注視覺模型如何選擇、融合與保留資訊，以及如何在有限的運算資源下維持有效的辨識能力。研究過程中，我習慣從文獻比較與實驗觀察中尋找問題，提出構想，再與指導教授及合作夥伴討論，透過程式實作與消融實驗檢驗設計。我也喜歡探索不同方法之間的連結，例如將卡爾曼濾波中的狀態估計概念融入神經網路的特徵融合。</p>
-          <p>目前，我正投入自適應特徵融合與串流三維點雲語意分割研究，探索模型如何利用不同來源及不同時間的資訊。過去的研究成果已獲 ISPACS 2026 與 IET ICETA 2026 接受，其中語意分割相關研究獲國科會大專學生研究計畫補助；我也擔任 ISPACS 2026 論文審稿人，持續從研究實作、合作與審查中累積經驗。</p>
-        </div>
-        <div class="tag-group">
-<span lang="en">Computer Vision</span><span lang="zh-Hant">電腦視覺</span>
-<span lang="en">Model Architecture</span><span lang="zh-Hant">模型架構設計</span>
-<span lang="en">Feature Fusion</span><span lang="zh-Hant">特徵融合</span>
-<span lang="en">Sequence Modeling</span><span lang="zh-Hant">序列建模</span>
-<span lang="en">State Estimation</span><span lang="zh-Hant">狀態估計</span>
-<span lang="en">Edge Deployment</span><span lang="zh-Hant">邊緣部署</span>
-        </div>
-      </section>
-
+      <!-- Graduate admissions: hidden from visitors, kept for later. -->
       <section id="admissions" class="section" hidden style="display: none;">
   <h2><span lang="en">Graduate Admissions</span><span lang="zh-Hant">推薦甄試專區</span></h2>
   <p class="section-note"><span lang="en">Results from the 2027 master’s admissions cycle, grouped by current status.</span><span lang="zh-Hant">記錄各校系所的優先錄取、正取、面試資格與備取結果。</span></p>
@@ -264,57 +189,67 @@
 <div class="admission-school"><h5><span lang="en">National Yang Ming Chiao Tung University</span><span lang="zh-Hant">國立陽明交通大學</span> <span class="university-abbr">(NYCU)</span></h5><ul><li><span lang="en">Data science and engineering</span><span lang="zh-Hant">數據科學與工程研究所碩士班</span></li><li><span lang="en">Intelligent systems</span><span lang="zh-Hant">智能系統研究所碩士班</span></li></ul></div></section></div></details>
   </article>
 </section>
-      <section id="news" class="section">
-  <h2><span lang="en">News</span><span lang="zh-Hant">最新消息</span></h2>
-  <div class="news-box"><ul>
-<li><strong>2026.09.11</strong><span><span lang="en">MambaPSA and G-Mamba accepted at IET ICETA 2026.</span><span lang="zh-Hant">MambaPSA 與 G-Mamba 獲 IET ICETA 2026 接受。</span></span></li>
-<li><strong>2026.08.15</strong><span><span lang="en">FoR-Net accepted at ISPACS 2026.</span><span lang="zh-Hant">FoR-Net 獲 ISPACS 2026 接受。</span></span></li>
-            <li>
-              <strong>2026.07.14</strong>
-              <span><span lang="en">MambaPSA preprint released on arXiv, with code on GitHub.</span><span lang="zh-Hant">MambaPSA 預印本發表於 arXiv，程式碼同步釋出。</span></span>
-            </li>
-            <li>
-              <strong>2026.07.01</strong>
-              <span><span lang="en">NSTC Undergraduate Research Grant started — ADM-Net for semantic segmentation.</span><span lang="zh-Hant">國科會大專學生研究計畫開始執行——ADM-Net 語意分割。</span></span>
-            </li>
-            <li>
-              <strong>2026.06.09</strong>
-              <span><span lang="en">G-Mamba preprint released on arXiv.</span><span lang="zh-Hant">G-Mamba 預印本發表於 arXiv。</span></span>
-            </li>
-            <li>
-              <strong>2026.06.09</strong>
-              <span><span lang="en">DeepMine-Mamba preprint released on arXiv.</span><span lang="zh-Hant">DeepMine-Mamba 預印本發表於 arXiv。</span></span>
-            </li>
-            <li>
-              <strong>2026.06.07</strong>
-              <span><span lang="en">Personal academic website launched.</span><span lang="zh-Hant">個人學術網站上線。</span></span>
-            </li>
-            <li>
-              <strong>2026.05.04</strong>
-              <span><span lang="en">FoR-Net preprint released on arXiv and submitted to ISPACS 2026.</span><span lang="zh-Hant">FoR-Net 預印本發表於 arXiv，並投稿至 ISPACS 2026。</span></span>
-            </li>
-            <li>
-              <strong>2026.04.25</strong>
-              <span><span lang="en">DGM-Net preprint released on arXiv.</span><span lang="zh-Hant">DGM-Net 預印本發表於 arXiv。</span></span>
-            </li>
-          </ul></div>
-</section>
+
+      <!-- Research themes -->
+      <section id="research" class="section">
+        <h2><span lang="en">Research</span><span lang="zh-Hant">研究主軸</span></h2>
+        <p class="section-lead"><span lang="en">Three questions connect my work.</span><span lang="zh-Hant">我的研究圍繞三個問題。</span></p>
+
+        <ol class="theme-list">
+          <li class="theme">
+            <p class="theme-index" aria-hidden="true">01</p>
+            <div class="theme-body">
+              <h3><span lang="en">What sequence models lose</span><span lang="zh-Hant">序列模型在傳遞中丟了什麼</span></h3>
+              <p lang="en">State space models compress an image into a running state, so faint strokes and boundary details get diluted along the scan. I first locate where the information is lost, then design a mechanism to restore it.</p>
+              <p lang="zh-Hant">狀態空間模型把影像壓進一個不斷更新的狀態，微弱筆畫和邊界細節會沿著掃描被稀釋。我先找出資訊在哪裡丟失，再設計修補機制。</p>
+              <div class="theme-works">
+                <a href="deepmine-mamba.html">DeepMine-Mamba</a>
+                <a href="dgm-net.html">DGM-Net</a>
+                <a href="g-mamba.html">G-Mamba</a>
+              </div>
+            </div>
+          </li>
+          <li class="theme">
+            <p class="theme-index" aria-hidden="true">02</p>
+            <div class="theme-body">
+              <h3><span lang="en">Where computation pays off</span><span lang="zh-Hant">運算花在哪裡才划算</span></h3>
+              <p lang="en">Most pixels are easy, and most layers do not need global context. I study selective computation and where to place costly modules, and verify the trade-offs under real latency budgets.</p>
+              <p lang="zh-Hant">大多數像素很容易判斷，大多數層也用不到全域資訊。我研究選擇性運算與昂貴模組該放在哪裡，並在實際延遲預算下驗證取捨。</p>
+              <div class="theme-works">
+                <a href="for-net.html">FoR-Net</a>
+                <a href="mambapsa.html">MambaPSA</a>
+                <a href="edge-yolo.html">YOLO-CFR / LDS</a>
+              </div>
+            </div>
+          </li>
+          <li class="theme">
+            <p class="theme-index" aria-hidden="true">03</p>
+            <div class="theme-body">
+              <h3><span lang="en">Which signal to trust</span><span lang="zh-Hant">該相信哪個訊號</span></h3>
+              <p lang="en">When information from different branches, scales, or frames has to be combined, which signal should the model trust? I borrow from state estimation — Kalman-style updates, uncertainty, and memory — to decide what to keep and what to update.</p>
+              <p lang="zh-Hant">不同分支、尺度或時間點的資訊要合在一起時，模型該相信哪一個？我借用狀態估計的概念（卡爾曼式更新、不確定度與記憶），決定要保留什麼、更新什麼。</p>
+              <div class="theme-works">
+                <a href="swin-tk.html">Swin-TransKalman</a>
+              </div>
+              <ul class="theme-ongoing">
+                <li id="adm-net"><span class="ongoing-tag"><span lang="en">In progress</span><span lang="zh-Hant">進行中</span></span><strong>ADM-Net</strong> <span lang="en">— adaptive fusion of CNN and Mamba features by local difficulty. <span class="ongoing-meta">NSTC Undergraduate Research Grant, 2026.07 – 2027.01</span></span><span lang="zh-Hant">— 依區域難度自適應融合 CNN 與 Mamba 特徵。<span class="ongoing-meta">國科會大專學生研究計畫，2026.07 – 2027.01</span></span></li>
+                <li id="streaming-lidar"><span class="ongoing-tag"><span lang="en">In progress</span><span lang="zh-Hant">進行中</span></span><strong><span lang="en">Streaming 3D point cloud segmentation</span><span lang="zh-Hant">串流三維點雲語意分割</span></strong> <span lang="en">— cross-frame memory for streaming LiDAR semantic segmentation.</span><span lang="zh-Hant">— 為串流 LiDAR 語意分割設計跨幀記憶。</span></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
 
       <!-- Publications -->
       <section id="publications" class="section">
-<h2><span lang="en">Publications</span><span lang="zh-Hant">論文著作</span></h2>
-<div class="citation-overview" aria-label="Google Scholar metrics / 學術引用指標">
-  <div><span class="citation-label">Google Scholar</span><p><span lang="en">All-time metrics · Periodically refreshed</span><span lang="zh-Hant">所有年份累計 · 定期同步</span></p></div>
-  <div class="scholar-badges">
-    <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Citations"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgoogle-scholar-badge.vercel.app%2Fcitations%3Fuser%3DGr3mhHUAAAAJ&amp;style=flat&amp;logo=googlescholar&amp;logoColor=4285F4&amp;labelColor=eeeeee&amp;color=9fc5f8" alt="Google Scholar Citations" height="24" decoding="async" /></a>
-  </div>
-</div>
-<h3 class="pub-group-title first"><span lang="en">Published &amp; Accepted Papers</span><span lang="zh-Hant">已發表／已接受論文</span></h3>
-<article class="publication-card">
-          <a href="mambapsa.html" class="paper-visual">
-            <img loading="lazy" decoding="async" width="741" height="442" src="mambapsa.png" alt="MambaPSA architecture" class="paper-img" />
-          </a>
+        <h2><span lang="en">Publications</span><span lang="zh-Hant">論文著作</span></h2>
 
+        <h3 class="pub-group-title first"><span lang="en">Published &amp; Accepted Papers</span><span lang="zh-Hant">已發表／已接受論文</span></h3>
+
+        <article class="publication-card">
+          <a href="mambapsa.html" class="paper-visual">
+            <img loading="lazy" decoding="async" width="640" height="382" src="assets/papers/mambapsa-thumb.webp" alt="MambaPSA architecture" class="paper-img" />
+          </a>
           <div class="paper-info">
             <div class="paper-meta">
               <span class="badge" lang="en">Accepted</span>
@@ -322,17 +257,13 @@
               <span class="area-label" lang="en">Object Detection</span>
               <span class="area-label" lang="zh-Hant">物件偵測</span>
             </div>
-
             <h3><a href="mambapsa.html">MambaPSA: A Mamba-based Replacement for C2PSA in YOLO26</a></h3>
-
             <p class="authors">
               <strong>Sheng-Wei Chan</strong>, Chia-Min Lin, Hsin-Jui Pan, Ching-Yu Tsai,
               Chih-Hsiang Yang, Yung-Che Wang, Jen-Shiun Chiang
             </p>
-
             <p class="venue" lang="en">Accepted at IET ICETA 2026 · September 11, 2026.</p>
             <p class="venue" lang="zh-Hant">IET ICETA 2026 · 2026 年 9 月 11 日接受。</p>
-
             <p lang="en">
               YOLO26 ends its backbone with an attention block. MambaPSA replaces it with a lightweight
               state space module, and a placement study across the neck shows where global aggregation
@@ -342,7 +273,6 @@
               YOLO26 的主幹末端接的是注意力區塊。MambaPSA 以輕量的狀態空間模組取代它，
               並透過 neck 各層的位置研究，找出全域聚合在 NMS-free 偵測器中究竟放在哪裡才划算。
             </p>
-
             <p class="result" lang="en">
               2.9% fewer parameters, 12.1% fewer FLOPs, and 17.6% faster CPU inference on PASCAL VOC,
               at a cost of 0.1 mAP.
@@ -350,27 +280,18 @@
             <p class="result" lang="zh-Hant">
               在 PASCAL VOC 上參數量減少 2.9%、FLOPs 減少 12.1%、CPU 推論速度提升 17.6%，代價為 0.1 mAP。
             </p>
-
             <div class="button-group">
-              <a href="mambapsa.html" class="btn">
-                <i class="fa-solid fa-arrow-right"></i>
-                <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span>
-              </a>
-              <a href="https://arxiv.org/abs/2607.12681" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines"></i> arXiv
-              </a>
-              <a href="https://github.com/henrychan0719/MambaPSA" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span lang="en">Code</span><span lang="zh-Hant">程式碼</span>
-              </a>
+              <a href="mambapsa.html" class="btn"><svg class="icon icon-arrow-right" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span></a>
+              <a href="https://arxiv.org/abs/2607.12681" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
+              <a href="https://github.com/henrychan0719/MambaPSA" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> <span lang="en">Code</span><span lang="zh-Hant">程式碼</span></a>
             </div>
           </div>
         </article>
-<article class="publication-card">
-          <a href="g-mamba.html" class="paper-visual">
-            <img loading="lazy" decoding="async" width="148" height="107" src="gmamba.png" alt="G-Mamba context module" class="paper-img" />
-          </a>
 
+        <article class="publication-card">
+          <a href="g-mamba.html" class="paper-visual">
+            <img loading="lazy" decoding="async" width="145" height="104" src="assets/papers/g-mamba.webp" alt="G-Mamba context module" class="paper-img paper-img-small" />
+          </a>
           <div class="paper-info">
             <div class="paper-meta">
               <span class="badge" lang="en">Accepted</span>
@@ -378,17 +299,13 @@
               <span class="area-label" lang="en">Semantic Segmentation</span>
               <span class="area-label" lang="zh-Hant">語意分割</span>
             </div>
-
             <h3>
               <a href="g-mamba.html">Generalizing Geometry-Guided Mamba as a Plug-and-Play Context
                 Module for CNN-based Semantic Segmentation</a>
             </h3>
-
             <p class="authors">Hsin-Jui Pan, <strong>Sheng-Wei Chan</strong>, Chun-Po Shen, Jen-Shiun Chiang</p>
-
             <p class="venue" lang="en">Accepted at IET ICETA 2026 · September 11, 2026.</p>
             <p class="venue" lang="zh-Hant">IET ICETA 2026 · 2026 年 9 月 11 日接受。</p>
-
             <p lang="en">
               G-Mamba is the core operator of DGM-Net, not a separate method. This short paper is a
               controlled transfer study asking whether it still works once detached: it replaces only the
@@ -400,23 +317,17 @@
               檢驗它被抽離之後是否仍然有效：只置換六個 CNN 分割網路的上下文模組，骨幹與訓練排程完全固定。
               六個全部提升，而增益最大的正是基於注意力的模組。
             </p>
-
             <div class="button-group">
-              <a href="g-mamba.html" class="btn">
-                <i class="fa-solid fa-arrow-right"></i>
-                <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span>
-              </a>
-              <a href="https://arxiv.org/abs/2606.08866" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines"></i> arXiv
-              </a>
+              <a href="g-mamba.html" class="btn"><svg class="icon icon-arrow-right" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span></a>
+              <a href="https://arxiv.org/abs/2606.08866" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
             </div>
           </div>
         </article>
-<article class="publication-card">
-          <a href="for-net.html" class="paper-visual">
-            <img loading="lazy" decoding="async" width="1120" height="382" src="fornet.png" alt="FoR-Net architecture" class="paper-img" />
-          </a>
 
+        <article class="publication-card">
+          <a href="for-net.html" class="paper-visual">
+            <img loading="lazy" decoding="async" width="640" height="242" src="assets/papers/for-net-thumb.webp" alt="FoR-Net architecture" class="paper-img" />
+          </a>
           <div class="paper-info">
             <div class="paper-meta">
               <span class="badge" lang="en">Accepted</span>
@@ -424,14 +335,10 @@
               <span class="area-label" lang="en">Semantic Segmentation</span>
               <span class="area-label" lang="zh-Hant">語意分割</span>
             </div>
-
             <h3><a href="for-net.html">FoR-Net: Focus-on-Regions Network for Semantic Segmentation</a></h3>
-
             <p class="authors"><strong>Sheng-Wei Chan</strong>, Hsin-Jui Pan, Jen-Shiun Chiang</p>
-
             <p class="venue" lang="en">Accepted at ISPACS 2026 · August 15, 2026.</p>
             <p class="venue" lang="zh-Hant">ISPACS 2026 · 2026 年 8 月 15 日接受。</p>
-
             <p lang="en">
               Most pixels in a street scene are easy. FoR-Net learns an importance map, hard-selects the
               top K% of locations, and concentrates its multi-scale reasoning there — matching CCNet and
@@ -441,49 +348,37 @@
               街景影像中大多數的像素都很好判斷。FoR-Net 學習一張重要性圖，硬選擇出前 K% 的位置，
               並把多尺度推理集中在那裡——以少 16–22% 的參數量達到與 CCNet、DNL 相同的準確度。
             </p>
-
             <div class="button-group">
-              <a href="for-net.html" class="btn">
-                <i class="fa-solid fa-arrow-right"></i>
-                <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span>
-              </a>
-              <a href="https://arxiv.org/abs/2605.02764" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines"></i> arXiv
-              </a>
-              <a href="https://github.com/henrychan0719/FoR-Net" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span lang="en">Code</span><span lang="zh-Hant">程式碼</span>
-              </a>
+              <a href="for-net.html" class="btn"><svg class="icon icon-arrow-right" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span></a>
+              <a href="https://arxiv.org/abs/2605.02764" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
+              <a href="https://github.com/henrychan0719/FoR-Net" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> <span lang="en">Code</span><span lang="zh-Hant">程式碼</span></a>
             </div>
           </div>
         </article>
-<h3 class="pub-group-title"><span lang="en">Papers Under Review</span><span lang="zh-Hant">投稿中論文</span></h3>
-<article class="publication-card">
-          <a href="dgm-net.html" class="paper-visual">
-            <img loading="lazy" decoding="async" width="1140" height="480" src="dgmnet.png" alt="DGM-Net architecture" class="paper-img" />
-          </a>
 
+        <h3 class="pub-group-title"><span lang="en">Under Review</span><span lang="zh-Hant">審查中論文</span></h3>
+
+        <article class="publication-card">
+          <a href="dgm-net.html" class="paper-visual">
+            <img loading="lazy" decoding="async" width="640" height="269" src="assets/papers/dgm-net-thumb.webp" alt="DGM-Net architecture" class="paper-img" />
+          </a>
           <div class="paper-info">
             <div class="paper-meta">
-              <span class="badge" lang="en">Under review</span>
-              <span class="badge" lang="zh-Hant">審查中</span>
+              <span class="badge" lang="en">Revision submitted</span>
+              <span class="badge" lang="zh-Hant">修訂稿再審中</span>
               <span class="area-label" lang="en">Semantic Segmentation</span>
               <span class="area-label" lang="zh-Hant">語意分割</span>
             </div>
-
             <h3>
               <a href="dgm-net.html">Breaking the Resource Wall: Geometry-Guided Sequence Modeling for
                 Efficient Semantic Segmentation</a>
             </h3>
-
             <p class="authors">
               <strong>Sheng-Wei Chan</strong>, Hsin-Jui Pan, Chun-Po Shen, Chia-Min Lin,
               Yung-Che Wang, Jen-Shiun Chiang
             </p>
-
-            <p class="venue" lang="en">Submitted to <em>Image and Vision Computing</em>, 2026.</p>
-            <p class="venue" lang="zh-Hant">投稿至 <em>Image and Vision Computing</em>，2026。</p>
-
+            <p class="venue" lang="en">Revision submitted to <em>Image and Vision Computing</em> · under review again.</p>
+            <p class="venue" lang="zh-Hant">已依審查意見修改，重新提交至 <em>Image and Vision Computing</em>，再審中。</p>
             <p lang="en">
               Sequence models scan images in a fixed order that ignores where object boundaries fall.
               DGM-Net predicts centripetal flow fields and topological skeletons and uses them to steer
@@ -493,7 +388,6 @@
               序列模型以固定順序掃描影像，完全不考慮物件邊界實際落在哪裡。
               DGM-Net 預測向心流場與拓樸骨架，並以此引導掃描路徑，用線性複雜度的運算子取代 ASPP 這類上下文模組。
             </p>
-
             <p class="result" lang="en">
               80.8% mIoU on Cityscapes and 45.24% on ADE20K with 53M parameters. Under an 8 GB memory
               budget it still reaches 79.8%, above DeepLabV3+ (77.4%) and PSPNet (77.3%) under the same
@@ -503,48 +397,35 @@
               在 Cityscapes 上 80.8% mIoU、ADE20K 上 45.24%，參數量 53M。
               在 8 GB 記憶體限制下仍達 79.8%，高於同條件的 DeepLabV3+（77.4%）與 PSPNet（77.3%）。
             </p>
-
             <div class="button-group">
-              <a href="dgm-net.html" class="btn">
-                <i class="fa-solid fa-arrow-right"></i>
-                <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span>
-              </a>
-              <a href="https://arxiv.org/abs/2604.23399" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines"></i> arXiv
-              </a>
-              <a href="https://github.com/henrychan0719/DGM-Net" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span lang="en">Code</span><span lang="zh-Hant">程式碼</span>
-              </a>
+              <a href="dgm-net.html" class="btn"><svg class="icon icon-arrow-right" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span></a>
+              <a href="https://arxiv.org/abs/2604.23399" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
+              <a href="https://github.com/henrychan0719/DGM-Net" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> <span lang="en">Code</span><span lang="zh-Hant">程式碼</span></a>
             </div>
           </div>
         </article>
-<article class="publication-card">
-          <a href="deepmine-mamba.html" class="paper-visual">
-            <img loading="lazy" decoding="async" width="1512" height="602" src="deep.png" alt="DeepMine-Mamba architecture" class="paper-img" />
-          </a>
 
+        <article class="publication-card">
+          <a href="deepmine-mamba.html" class="paper-visual">
+            <img loading="lazy" decoding="async" width="640" height="255" src="assets/papers/deepmine-mamba-thumb.webp" alt="DeepMine-Mamba architecture" class="paper-img" />
+          </a>
           <div class="paper-info">
             <div class="paper-meta">
-              <span class="badge" lang="en">Under review</span>
-              <span class="badge" lang="zh-Hant">審查中</span>
+              <span class="badge" lang="en">Revision submitted</span>
+              <span class="badge" lang="zh-Hant">修訂稿再審中</span>
               <span class="area-label" lang="en">Document Binarization</span>
               <span class="area-label" lang="zh-Hant">文件二值化</span>
             </div>
-
             <h3>
               <a href="deepmine-mamba.html">DeepMine-Mamba: Mitigating Information Dilution in
                 Mamba-Based State Space Models for Document Image Binarization</a>
             </h3>
-
             <p class="authors">
               <strong>Sheng-Wei Chan</strong>, Yung-Che Wang, Hsin-Jui Pan, Chia-Min Lin,
               Jen-Shiun Chiang
             </p>
-
-            <p class="venue" lang="en">Submitted to <em>Pattern Recognition Letters</em>, 2026.</p>
-            <p class="venue" lang="zh-Hant">投稿至 <em>Pattern Recognition Letters</em>，2026。</p>
-
+            <p class="venue" lang="en">Revision submitted to <em>Pattern Recognition Letters</em> · under review again.</p>
+            <p class="venue" lang="zh-Hant">已依審查意見修改，重新提交至 <em>Pattern Recognition Letters</em>，再審中。</p>
             <p lang="en">
               A faint stroke early in a long scan is easy to lose by the end of it. The Anti-Dilution
               Gate measures what state propagation removed and selectively restores stroke-level
@@ -554,7 +435,6 @@
               出現在掃描早期的一道微弱筆畫，很容易在掃描結束前就被稀釋殆盡。
               Anti-Dilution Gate 量測狀態傳播移除了什麼，並選擇性地修復筆畫層級的響應，同時避免連背景一起放大。
             </p>
-
             <p class="result" lang="en">
               Best average F-measure and pseudo F-measure across ten DIBCO / H-DIBCO years under a strict
               leave-one-year-out protocol, and best FM, Fps and PSNR on the out-of-distribution DIBCO 2019.
@@ -563,29 +443,21 @@
               在嚴格的 leave-one-year-out 協定下，於十個 DIBCO / H-DIBCO 年份取得最佳平均 F-measure 與 pseudo F-measure；
               在分布外的 DIBCO 2019 上，FM、Fps 與 PSNR 皆為最佳。
             </p>
-
             <div class="button-group">
-              <a href="deepmine-mamba.html" class="btn">
-                <i class="fa-solid fa-arrow-right"></i>
-                <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span>
-              </a>
-              <a href="https://arxiv.org/abs/2606.08781" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines"></i> arXiv
-              </a>
-              <a href="https://github.com/henrychan0719/DeepMine-Mamba" class="btn" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span lang="en">Code</span><span lang="zh-Hant">程式碼</span>
-              </a>
+              <a href="deepmine-mamba.html" class="btn"><svg class="icon icon-arrow-right" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> <span lang="en">Details</span><span lang="zh-Hant">詳細介紹</span></a>
+              <a href="https://arxiv.org/abs/2606.08781" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
+              <a href="https://github.com/henrychan0719/DeepMine-Mamba" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> <span lang="en">Code</span><span lang="zh-Hant">程式碼</span></a>
             </div>
           </div>
         </article>
-<p class="section-note" lang="en">
+
+        <p class="section-note" lang="en">
           This page lists selected work. A complete record is available on
-          <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+          <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
         </p>
         <p class="section-note" lang="zh-Hant">
           本頁僅列出部分研究成果，完整清單請見
-          <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer">Google Scholar</a>。
+          <a href="https://scholar.google.com/citations?user=Gr3mhHUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>。
         </p>
       </section>
 
@@ -593,184 +465,80 @@
       <section id="projects" class="section">
         <h2><span lang="en">Selected Projects</span><span lang="zh-Hant">專題成果</span></h2>
         <div class="projects-intro"><p lang="en">Two capstone projects in 3D medical image segmentation and edge object detection. Explore the methods, measured results, and complete reports.</p><p lang="zh-Hant">兩項專題聚焦三維醫學影像分割與邊緣物件偵測，整理方法設計、實驗成果與完整報告。</p></div>
-        <div class="capstone-grid"><article class="project-entry">
-      <a class="project-thumbnail" href="swin-tk.html" aria-label="Swin-TransKalman">
-        <img width="1158" height="537" src="assets/projects/swin-tk-architecture.png?v=522440b4" alt="Swin-TK: hierarchical encoder, five-stage feature and positive-state decoder, and dual outputs" loading="lazy" />
-      </a>
-      <div class="project-entry-body">
-        <p class="project-kicker"><span>01</span> <span lang="en">Multi-organ segmentation &amp; uncertainty</span><span lang="zh-Hant">多器官分割與不確定度</span></p>
-        <h3><a href="swin-tk.html">Swin-TransKalman</a></h3>
-        <p class="project-full-title"><span lang="en">A Kalman Style Decoder with Uncertainty Quantification for Abdominal Multi Organ Segmentation</span><span lang="zh-Hant">Swin TransKalman 具不確定性量化之卡爾曼濾波解碼器於腹部多器官分割</span></p>
-        <p lang="en">Propagate features and a positive state through a Kalman-style decoder, producing both multi-organ masks and an uncertainty map for ranking segmentation errors.</p><p lang="zh-Hant">以卡爾曼式解碼器同步傳播特徵與正值狀態，輸出多器官分割及可排序錯誤位置的不確定度圖。</p>
-        <div class="project-metrics"><div><strong>0.8755</strong><span><span lang="en">Mean DSC · 5 folds</span><span lang="zh-Hant">五折平均 DSC</span></span></div><div><strong>0.9063</strong><span><span lang="en">Mean surface Dice (NSD)</span><span lang="zh-Hant">平均表面重疊係數 NSD</span></span></div></div>
-        <div class="project-card-links">
-          <a href="swin-tk.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">↗</span></a>
-          <a href="reports/swin-tk-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
-        </div>
-      </div>
-    </article><article class="project-entry">
-      <a class="project-thumbnail" href="edge-yolo.html" aria-label="YOLO-CFR / YOLO-LDS">
-        <img width="1180" height="625" src="assets/projects/yolo-architecture.png" alt="YOLO-CFR and YOLO-LDS module architectures" loading="lazy" />
-      </a>
-      <div class="project-entry-body">
-        <p class="project-kicker"><span>02</span> <span lang="en">Object detection &amp; edge deployment</span><span lang="zh-Hant">物件偵測與邊緣部署</span></p>
-        <h3><a href="edge-yolo.html">YOLO-CFR / YOLO-LDS</a></h3>
-        <p class="project-full-title"><span lang="en">Latency-Oriented Lightweight YOLO for Real-Time Visual Perception on Edge Devices</span><span lang="zh-Hant">延遲導向輕量化 YOLO 於邊緣裝置之即時影像感知</span></p>
-        <p lang="en">Compare feature reuse and lightweight downsampling on Raspberry Pi 5. LDS cuts exported FLOPs by 10.9% and measured NCNN inference latency by 4.9%.</p><p lang="zh-Hant">以 Raspberry Pi 5 實測比較特徵複用與輕量下採樣；LDS 的匯出態 FLOPs 降低 10.9%，NCNN 純推論延遲降低 4.9%。</p>
-        <div class="project-metrics"><div><strong>58.14 ms</strong><span><span lang="en">LDS · NCNN inference</span><span lang="zh-Hant">LDS 的 NCNN 純推論延遲</span></span></div><div><strong>−10.9%</strong><span><span lang="en">LDS · exported FLOPs</span><span lang="zh-Hant">LDS 匯出態 FLOPs</span></span></div></div>
-        <div class="project-card-links">
-          <a href="edge-yolo.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">↗</span></a>
-          <a href="reports/edge-yolo-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
-        </div>
-      </div>
-    </article></div>
-      </section>
-      
-
-
-
-<section id="research" class="section">
-        <h2><span lang="en">Research Areas</span><span lang="zh-Hant">研究領域</span></h2>
-
-        <p class="methods-strip"><span class="methods-label" lang="en">Research approach</span><span class="methods-label" lang="zh-Hant">研究方法</span>
-<span lang="en">I study how visual models extract, fuse, and update information through convolutional representations, Transformer attention, and state space sequence modeling. My designs combine geometric priors, selective computation, and Kalman-inspired state estimation, with ablation and module placement studies to examine their contribution and computational cost.</span><span lang="zh-Hant">我研究視覺模型如何擷取、融合與更新資訊，涵蓋卷積表徵、Transformer 注意力機制與狀態空間序列建模。設計上結合幾何先驗、選擇性運算與受卡爾曼濾波啟發的狀態估計，並透過消融實驗與模組位置比較，分析各項機制的貢獻及運算成本。</span></p>
-
-        <div class="area-grid">
-
-          <div class="area-card">
-            <div class="area-name"><span lang="en">Semantic Segmentation</span><span lang="zh-Hant">語意分割</span></div>
-            <p class="area-desc" lang="en">Efficient dense prediction: geometry-guided sequence modeling, hard-region learning, and difficulty-aware fusion of CNN and state space features.</p>
-            <p class="area-desc" lang="zh-Hant">高效密集預測：幾何導引的序列建模、困難區域學習，以及 CNN 與狀態空間特徵的難度感知融合。</p>
-            <p class="area-data">Cityscapes · ADE20K · COCO-Stuff · PASCAL VOC 2012 · SBD</p>
-            <div class="area-works">
-              <a href="dgm-net.html">DGM-Net</a>
-              <a href="for-net.html">FoR-Net</a>
-              <a href="g-mamba.html">G-Mamba</a>
-              <a href="#ongoing-work">ADM-Net</a>
+        <div class="capstone-grid">
+          <article class="project-entry">
+            <a class="project-thumbnail" href="swin-tk.html" aria-label="Swin-TransKalman">
+              <img width="1158" height="537" src="assets/projects/swin-tk-architecture.webp" alt="Swin-TK: hierarchical encoder, five-stage feature and positive-state decoder, and dual outputs" loading="lazy" />
+            </a>
+            <div class="project-entry-body">
+              <p class="project-kicker"><span>01</span> <span lang="en">Multi-organ segmentation &amp; uncertainty</span><span lang="zh-Hant">多器官分割與不確定度</span></p>
+              <h3><a href="swin-tk.html">Swin-TransKalman</a></h3>
+              <p class="project-full-title"><span lang="en">A Kalman Style Decoder with Uncertainty Quantification for Abdominal Multi Organ Segmentation</span><span lang="zh-Hant">Swin TransKalman 具不確定性量化之卡爾曼濾波解碼器於腹部多器官分割</span></p>
+              <p lang="en">Propagate features and a positive state through a Kalman-style decoder, producing both multi-organ masks and an uncertainty map for ranking segmentation errors.</p><p lang="zh-Hant">以卡爾曼式解碼器同步傳播特徵與正值狀態，輸出多器官分割及可排序錯誤位置的不確定度圖。</p>
+              <div class="project-metrics"><div><strong>0.8755</strong><span><span lang="en">Mean DSC · 5 folds</span><span lang="zh-Hant">五折平均 DSC</span></span></div><div><strong>0.9063</strong><span><span lang="en">Mean surface Dice (NSD)</span><span lang="zh-Hant">平均表面重疊係數 NSD</span></span></div></div>
+              <div class="project-card-links">
+                <a href="swin-tk.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">→</span></a>
+                <a href="reports/swin-tk-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
+              </div>
             </div>
-          </div>
-
-          <div class="area-card">
-            <div class="area-name"><span lang="en">Object Detection</span><span lang="zh-Hant">物件偵測</span></div>
-            <p class="area-desc" lang="en">Lightweight YOLO detectors: replacing attention blocks with state space modules, and carrying the result through to edge hardware.</p>
-            <p class="area-desc" lang="zh-Hant">輕量化 YOLO 偵測器：以狀態空間模組取代注意力區塊，並將成果延伸至邊緣裝置。</p>
-            <p class="area-data">PASCAL VOC 2007+2012</p>
-            <div class="area-works">
-              <a href="mambapsa.html">MambaPSA</a>
-              <a href="edge-yolo.html">YOLO-CFR / LDS</a>
+          </article>
+          <article class="project-entry">
+            <a class="project-thumbnail" href="edge-yolo.html" aria-label="YOLO-CFR / YOLO-LDS">
+              <img width="860" height="456" src="assets/projects/yolo-architecture-thumb.webp" alt="YOLO-CFR and YOLO-LDS module architectures" loading="lazy" />
+            </a>
+            <div class="project-entry-body">
+              <p class="project-kicker"><span>02</span> <span lang="en">Object detection &amp; edge deployment</span><span lang="zh-Hant">物件偵測與邊緣部署</span></p>
+              <h3><a href="edge-yolo.html">YOLO-CFR / YOLO-LDS</a></h3>
+              <p class="project-full-title"><span lang="en">Latency-Oriented Lightweight YOLO for Real-Time Visual Perception on Edge Devices</span><span lang="zh-Hant">延遲導向輕量化 YOLO 於邊緣裝置之即時影像感知</span></p>
+              <p lang="en">Compare feature reuse and lightweight downsampling on Raspberry Pi 5. LDS cuts exported FLOPs by 10.9% and measured NCNN inference latency by 4.9%.</p><p lang="zh-Hant">以 Raspberry Pi 5 實測比較特徵複用與輕量下採樣；LDS 的匯出態 FLOPs 降低 10.9%，NCNN 純推論延遲降低 4.9%。</p>
+              <div class="project-metrics"><div><strong>58.14 ms</strong><span><span lang="en">LDS · NCNN inference</span><span lang="zh-Hant">LDS 的 NCNN 純推論延遲</span></span></div><div><strong>−10.9%</strong><span><span lang="en">LDS · exported FLOPs</span><span lang="zh-Hant">LDS 匯出態 FLOPs</span></span></div></div>
+              <div class="project-card-links">
+                <a href="edge-yolo.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">→</span></a>
+                <a href="reports/edge-yolo-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
+              </div>
             </div>
-          </div>
-
-          <div class="area-card">
-            <div class="area-name"><span lang="en">Document Image Analysis</span><span lang="zh-Hant">文件影像分析</span></div>
-            <p class="area-desc" lang="en">Foreground extraction from degraded documents — low contrast, bleed-through, and faint strokes that dissolve under long-range propagation.</p>
-            <p class="area-desc" lang="zh-Hant">從劣化文件中萃取前景——低對比、透印，以及在長距離傳播中逐漸消失的微弱筆畫。</p>
-            <p class="area-data">DIBCO / H-DIBCO 2009–2019</p>
-            <div class="area-works">
-              <a href="deepmine-mamba.html">DeepMine-Mamba</a>
-              
-            </div>
-          </div>
-
-          <div class="area-card">
-            <div class="area-name"><span lang="en">Medical Image Analysis</span><span lang="zh-Hant">醫學影像分析</span></div>
-            <p class="area-desc" lang="en">3D organ segmentation with state space models, Transformer encoders, and Kalman-inspired feature fusion.</p>
-            <p class="area-desc" lang="zh-Hant">三維器官分割，研究狀態空間模型、Transformer 編碼器及受卡爾曼濾波啟發的特徵融合。</p>
-            <p class="area-data">FLARE22 · BTCV</p>
-            <div class="area-works">
-              <a href="swin-tk.html">Swin-TransKalman</a>
-            </div>
-          </div>
-
-          
-
-          <div class="area-card"><div class="area-name"><span lang="en">Industrial Anomaly Detection</span><span lang="zh-Hant">工業異常檢測</span></div><p class="area-desc" lang="en">Model normal feature variation to distinguish illumination and acquisition changes from small defects.</p><p class="area-desc" lang="zh-Hant">以正常特徵的變動建模，區分光照與取像條件差異，以及真正的微小缺陷。</p><p class="area-data">MVTec AD 2</p></div>
-
-          
-
+          </article>
         </div>
       </section>
 
+      <!-- News -->
+      <section id="news" class="section">
+        <h2><span lang="en">News</span><span lang="zh-Hant">最新消息</span></h2>
+        <div class="news-box"><ul>
+          <li><strong>2026.09.11</strong><span><span lang="en">MambaPSA and G-Mamba accepted at IET ICETA 2026.</span><span lang="zh-Hant">MambaPSA 與 G-Mamba 獲 IET ICETA 2026 接受。</span></span></li>
+          <li><strong>2026.08.15</strong><span><span lang="en">FoR-Net accepted at ISPACS 2026.</span><span lang="zh-Hant">FoR-Net 獲 ISPACS 2026 接受。</span></span></li>
+          <li><strong>2026.07.14</strong><span><span lang="en">MambaPSA preprint released on arXiv, with code on GitHub.</span><span lang="zh-Hant">MambaPSA 預印本發表於 arXiv，程式碼同步釋出。</span></span></li>
+          <li><strong>2026.07.01</strong><span><span lang="en">NSTC Undergraduate Research Grant started — ADM-Net for semantic segmentation.</span><span lang="zh-Hant">國科會大專學生研究計畫開始執行——ADM-Net 語意分割。</span></span></li>
+          <li><strong>2026.06.09</strong><span><span lang="en">G-Mamba and DeepMine-Mamba preprints released on arXiv.</span><span lang="zh-Hant">G-Mamba 與 DeepMine-Mamba 預印本發表於 arXiv。</span></span></li>
+        </ul></div>
+        <details class="news-archive">
+          <summary><span lang="en">Earlier news</span><span lang="zh-Hant">較早的消息</span></summary>
+          <div class="news-box"><ul>
+            <li><strong>2026.05.04</strong><span><span lang="en">FoR-Net preprint released on arXiv and submitted to ISPACS 2026.</span><span lang="zh-Hant">FoR-Net 預印本發表於 arXiv，並投稿至 ISPACS 2026。</span></span></li>
+            <li><strong>2026.04.25</strong><span><span lang="en">DGM-Net preprint released on arXiv.</span><span lang="zh-Hant">DGM-Net 預印本發表於 arXiv。</span></span></li>
+          </ul></div>
+        </details>
+      </section>
 
-
-      <section id="ongoing-work" class="section">
-  <h2>
-    <span lang="en">Research in Progress</span>
-    <span lang="zh-Hant">正在進行的研究</span>
-  </h2>
-  <div class="project-grid current-projects">
-    <article id="adm-net" class="project-card ongoing-card">
-      <div class="ongoing-card-header">
-        <span class="ongoing-status" lang="en">NSTC grant</span>
-        <span class="ongoing-status" lang="zh-Hant">國科會計畫</span>
-        <h3>ADM-Net</h3>
-      </div>
-      <p lang="en" class="ongoing-description">A dual-stream CNN–Mamba network that adapts feature fusion to local difficulty and restores high-resolution detail for semantic segmentation.</p>
-      <p lang="zh-Hant" class="ongoing-description">結合 CNN 與 Mamba，依區域難度調整特徵融合，並以高解析度路徑保留語意分割細節。</p>
-      <details class="ongoing-details">
-        <summary>
-          <span lang="en">Method details</span>
-          <span lang="zh-Hant">方法說明</span>
-        </summary>
-        <div class="ongoing-details-body">
-          <p lang="en">
-              Adaptive Difficulty-Aware Mamba-Spatial Network. A dual-stream encoder in which CNN and
-              Mamba features are fused by a Difficulty-Aware Cross-Gate: the disagreement between the two
-              streams is itself the difficulty signal, so the model relies on CNN texture where they
-              agree and on Mamba context where they do not. Alongside it, a Stride-2 high-resolution path
-              carries stem-layer features directly to the decoder, repairing downsampling loss
-              structurally rather than by interpolation. Evaluated on PASCAL VOC 2012 and SBD, with a
-              complexity stress test across input resolutions to verify linear scaling.
-            </p>
-          <p lang="zh-Hant">
-              Adaptive Difficulty-Aware Mamba-Spatial Network。雙流編碼器架構，CNN 與 Mamba 的特徵由
-              Difficulty-Aware Cross-Gate 融合：兩條路徑之間的分歧程度本身即為難度訊號，
-              因此模型在雙方一致處依賴 CNN 的局部紋理，在意見分歧處則轉向 Mamba 的全域語義。
-              另設 Stride-2 高解析度路徑，將 Stem 層特徵直接帶至解碼端，
-              以結構方式修復下採樣造成的損失，而非依靠插值推測。
-              於 PASCAL VOC 2012 與 SBD 上評估，並以不同輸入解析度的複雜度壓力測試驗證線性擴展特性。
-            </p>
-        </div>
-      </details>
-      <div class="ongoing-tags">
-        <span class="project-tag">PASCAL VOC 2012 · SBD</span>
-        <span class="project-tag">2026.07.01 – 2027.01.31</span>
-      </div>
-    </article>
-    <article id="rano" class="project-card ongoing-card">
-      <div class="ongoing-card-header">
-        <span class="ongoing-status" lang="en">Initial evaluation</span>
-        <span class="ongoing-status" lang="zh-Hant">初步驗證中</span>
-        <h3>
-          <span lang="en">3D point cloud segmentation</span>
-          <span lang="zh-Hant">三維點雲語意分割</span>
-        </h3>
-      </div>
-      <p lang="en" class="ongoing-description">I am studying sparse node memory for streaming LiDAR segmentation. Pose alignment, geometric matching, and learned temporal updates carry information across frames and feed it back to point-level predictions. Initial ablations are in progress.</p>
-      <p lang="zh-Hant" class="ongoing-description">我正研究串流 LiDAR 的稀疏節點記憶，結合位姿對齊、幾何匹配與可學習的時序更新，將跨幀資訊回饋至逐點預測，以補足單幀觀測。目前正進行初步消融驗證。</p>
-      <div class="ongoing-tags">
-        <span class="project-tag" lang="en">Cross-frame memory</span>
-        <span class="project-tag" lang="zh-Hant">跨幀記憶</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-
-   
-      <!-- Honors -->
-      <section id="awards" class="section">
-        <h2><span lang="en">Research Funding &amp; Honors</span><span lang="zh-Hant">研究補助與榮譽</span></h2>
-
+      <!-- Honors and service -->
+      <section id="honors" class="section">
+        <h2><span lang="en">Honors &amp; Service</span><span lang="zh-Hant">榮譽與學術服務</span></h2>
         <ul class="award-list">
           <li>
             <div>
               <div class="award-name" lang="en">NSTC Undergraduate Research Grant</div>
               <div class="award-name" lang="zh-Hant">國科會大專學生研究計畫</div>
-              <div class="award-detail" lang="en">ADM-Net: Adaptive Difficulty-Aware Mamba-Spatial Network for semantic segmentation. Supported by an NSTC Undergraduate Research Grant.</div>
-              <div class="award-detail" lang="zh-Hant">基於自適應難度感知與高解析度 Mamba 融合之語義分割網路。獲國科會大專學生研究計畫補助。</div>
+              <div class="award-detail" lang="en">ADM-Net: Adaptive Difficulty-Aware Mamba-Spatial Network for semantic segmentation.</div>
+              <div class="award-detail" lang="zh-Hant">ADM-Net：基於自適應難度感知與高解析度 Mamba 融合之語義分割網路。</div>
             </div>
-            <div class="award-count">2026.07.01 – 2027.01.31</div>
+            <div class="award-count">2026.07 – 2027.01</div>
+          </li>
+          <li>
+            <div>
+              <div class="award-name" lang="en">TPC Reviewer, ISPACS 2026</div>
+              <div class="award-name" lang="zh-Hant">ISPACS 2026 TPC 審稿人</div>
+            </div>
+            <div class="award-count">2026</div>
           </li>
         </ul>
       </section>
@@ -778,7 +546,6 @@
       <!-- Education -->
       <section id="education" class="section">
         <h2><span lang="en">Education</span><span lang="zh-Hant">學歷</span></h2>
-
         <div class="timeline">
           <div class="timeline-item">
             <div class="time"><span lang="en">2023.09 – 2027.06 (expected)</span><span lang="zh-Hant">2023.09 – 2027.06（預計）</span></div>
@@ -786,80 +553,15 @@
               <h3><span lang="en">Tamkang University</span><span lang="zh-Hant">淡江大學</span></h3>
               <p lang="en">B.S. in Electrical and Computer Engineering</p>
               <p lang="zh-Hant">電機工程學系 學士班</p>
+              <p class="edu-gpa">GPA 4.27 / 4.3</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Coursework -->
-      <section id="coursework" class="section">
-        <h2><span lang="en">Relevant Coursework</span><span lang="zh-Hant">相關修習課程</span></h2>
-
-        <div class="coursework-box">
-          <div lang="en">
-            <h3>Computer Science &amp; Artificial Intelligence</h3>
-            <p>
-              Data Structures · Algorithms · Operating Systems · Computer Organization · Digital Image
-              Processing · Applications of Artificial Intelligence in Image Recognition · AI and
-              Programming Languages · Computer Programming and Applications · Python Programming ·
-              Assembly Language
-            </p>
-
-            <h3>Electrical Engineering</h3>
-            <p>
-              Signals and Systems · Engineering Mathematics · Probability · Circuit Theory · Electronics
-              · Digital System Design · Logic Design · Introduction to Microprocessors · Interface
-              Experiment · FPGA Development Platform · Physics of Semiconductors · Introduction to VLSI
-              · Electromagnetism · Special Topics in ECE Laboratory
-            </p>
-
-            <h3>Mathematics &amp; Science</h3>
-            <p>Calculus · Linear Algebra · Basic Engineering Mathematics · General Physics</p>
-          </div>
-
-          <div lang="zh-Hant">
-            <h3>資訊科學與人工智慧</h3>
-            <p>
-              資料結構 · 演算法 · 作業系統 · 計算機組織 · 數位影像處理 · 人工智慧圖像識別應用
-              · AI 與程式語言 · 程式設計實務 · Python 程式語言 · 組合語言
-            </p>
-
-            <h3>電機工程</h3>
-            <p>
-              信號與系統 · 工程數學 · 機率學 · 電路學 · 電子學 · 數位系統設計 · 邏輯設計
-              · 微處理機概論 · 介面實驗 · FPGA 開發平台概論 · 半導體物理 · 超大型積體電路概論
-              · 電磁學 · 電機專題實驗
-            </p>
-
-            <h3>數學與基礎科學</h3>
-            <p>微積分 · 線性代數 · 基礎工程數學 · 普通物理</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section class="section">
-        <h2><span lang="en">Skills</span><span lang="zh-Hant">技能</span></h2>
-
-        <div class="skill-grid">
-          <span>Python / PyTorch</span>
-          <span>OpenCV</span>
-          <span>C / C++</span>
-          <span>LaTeX</span>
-          <span>Git</span>
-          <span lang="en">CNN architectures</span><span lang="zh-Hant">CNN 架構</span>
-          <span lang="en">Transformer architectures</span><span lang="zh-Hant">Transformer 架構</span>
-          <span lang="en">Mamba / State space models</span><span lang="zh-Hant">Mamba 與狀態空間模型</span>
-          <span lang="en">Kalman filtering</span><span lang="zh-Hant">卡爾曼濾波</span>
-          <span lang="en">Feature fusion &amp; state estimation</span><span lang="zh-Hant">特徵融合與狀態估計</span>
-          <span lang="en">Edge deployment</span><span lang="zh-Hant">邊緣裝置部署</span>
         </div>
       </section>
 
       <!-- Contact -->
       <section id="contact" class="section">
         <h2><span lang="en">Contact</span><span lang="zh-Hant">聯絡方式</span></h2>
-
         <p lang="en">
           Reach me by email at
           <a href="mailto:henrychan940719@gmail.com">henrychan940719@gmail.com</a>.
@@ -870,26 +572,17 @@
           <a href="mailto:henrychan940719@gmail.com">henrychan940719@gmail.com</a>。
           若有合作機會都歡迎來信。
         </p>
-      <div class="contact-actions"><a class="hero-btn primary" href="mailto:henrychan940719@gmail.com"><span lang="en">Send an email ↗</span><span lang="zh-Hant">寄信聯絡 ↗</span></a><button class="text-button" type="button" data-copy-value="henrychan940719@gmail.com"><span lang="en">Copy email address</span><span lang="zh-Hant">複製電子郵件地址</span></button><a href="https://orcid.org/0009-0002-3983-5163" target="_blank" rel="noopener noreferrer">ORCID ↗</a></div></section>
+        <div class="contact-actions"><a class="hero-btn primary" href="mailto:henrychan940719@gmail.com"><span lang="en">Send an email</span><span lang="zh-Hant">寄信聯絡</span></a><button class="text-button" type="button" data-copy-value="henrychan940719@gmail.com"><span lang="en">Copy email address</span><span lang="zh-Hant">複製電子郵件地址</span></button></div>
+      </section>
 
       <footer>
         <p><span lang="en">© 2026 Sheng-Wei Chan.</span><span lang="zh-Hant">© 2026 詹盛惟。</span></p>
         <p><span lang="en">Last updated November 29, 2026.</span><span lang="zh-Hant">最後更新：2026 年 11 月 29 日。</span></p>
-      <a href="#home" class="back-top"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a>
+        <a href="#home" class="back-top"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a>
       </footer>
 
     </main>
   </div>
-
-  
-
-
-  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title">
-    <div class="dialog-header"><h2 id="image-dialog-title">Image</h2><button type="button" class="dialog-close" data-dialog-close autofocus><span lang="en">Close ✕</span><span lang="zh-Hant">關閉 ✕</span></button></div>
-    <img alt="" />
-    <a data-dialog-destination hidden target="_blank" rel="noopener noreferrer"></a>
-    <p><span lang="en">Press Esc or use Close to return.</span><span lang="zh-Hant">按 Esc 或「關閉」返回頁面。</span></p>
-  </dialog>
 
 </body>
 </html>

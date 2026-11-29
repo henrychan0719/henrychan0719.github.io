@@ -10,10 +10,11 @@
   <link rel="canonical" href="https://shengweichan.com/edge-yolo.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap"
-    rel="stylesheet"
-  />
+  <!-- Latin fonts from Google Fonts. Chinese body text uses system fonts (PingFang TC,
+       Microsoft JhengHei). Noto Serif TC is requested only for the characters used in serif
+       headings (text= parameter); add characters there when Chinese headings change. -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap&text=%E3%80%81%E3%80%82%E4%B8%80%E4%B8%8D%E4%B8%9F%E4%B8%AD%E4%B8%BB%E4%B9%8B%E4%BA%86%E4%BB%80%E4%BB%A3%E4%BB%A5%E4%BD%8D%E4%BD%9C%E4%BE%86%E4%BF%A1%E5%80%8B%E5%82%B3%E5%83%8F%E5%85%B7%E5%88%86%E5%88%92%E5%88%97%E5%88%A5%E5%88%B6%E5%89%B2%E5%8B%99%E5%8C%96%E5%8D%94%E5%8D%A1%E5%8D%B3%E5%8F%8A%E5%8F%96%E5%90%84%E5%90%91%E5%91%8A%E5%93%AA%E5%95%8F%E5%99%A8%E5%9C%8D%E5%9C%A8%E5%9E%8B%E5%A0%B1%E5%A2%9E%E5%A4%9A%E5%A4%B1%E5%AD%B8%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%BA%8F%E5%BB%B6%E5%BC%8F%E5%BC%95%E5%BD%B1%E6%80%A7%E6%81%AF%E6%83%9F%E6%84%9F%E6%87%89%E6%88%90%E6%88%91%E6%89%8D%E6%8D%A8%E6%91%98%E6%93%9A%E6%95%B4%E6%96%87%E6%96%B0%E6%96%B9%E6%96%BC%E6%99%82%E6%9B%BC%E6%9C%80%E6%9C%83%E6%9C%8D%E6%9E%90%E6%9E%9C%E6%A6%AE%E6%A8%A1%E6%AD%B7%E6%B3%95%E6%B3%A2%E6%B6%88%E6%BA%90%E6%BF%BE%E7%88%BE%E7%8D%BB%E7%8F%BE%E7%94%A8%E7%9A%84%E7%9B%8A%E7%9B%9B%E7%9B%B8%E7%9F%A5%E7%A0%94%E7%A2%BA%E7%A2%BC%E7%A9%B6%E7%AE%97%E7%AF%84%E7%AF%87%E7%B5%84%E7%B5%90%E7%B5%A1%E7%B7%A3%E7%BD%AE%E8%81%AF%E8%85%B9%E8%87%B4%E8%88%87%E8%8A%B1%E8%90%BD%E8%91%97%E8%99%9F%E8%A1%93%E8%A1%A8%E8%A3%9D%E8%A3%A1%E8%A6%81%E8%A6%96%E8%A6%BA%E8%A7%A3%E8%A8%88%E8%A8%8A%E8%A8%AD%E8%A9%B2%E8%A9%B9%E8%AB%96%E8%AD%89%E8%AD%BD%E8%AE%80%E8%B2%A2%E8%B3%87%E8%BB%B8%E8%BC%95%E9%80%99%E9%81%8B%E9%81%9E%E9%81%A9%E9%81%B2%E9%82%8A%E9%83%A8%E9%87%8F%E9%97%9C%E9%99%90%E9%A1%8C%E9%A1%9E%E9%A9%97%E9%BA%BC%EF%BC%8C" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Latency-Oriented Lightweight YOLO for Real-Time Visual Perception on Edge Devices" />
@@ -21,11 +22,12 @@
   <meta property="og:url" content="https://shengweichan.com/edge-yolo.html" />
   <meta property="og:image" content="https://shengweichan.com/assets/projects/yolo-architecture.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="projects.css" />
+  <link rel="stylesheet" href="style.css?v=20261129" />
+  <link rel="stylesheet" href="projects.css?v=20261129" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Latency-Oriented Lightweight YOLO for Real-Time Visual Perception on Edge Devices", "alternateName": "延遲導向輕量化 YOLO 於邊緣裝置之即時影像感知", "description": "This project investigates whether lightweight modifications to YOLO26n translate into practical speed gains on the ARM CPU of Raspberry Pi 5. Cross-stage Feature Reuse (CFR) combines Ghost bottlenecks with branch fusion; Lightweight Downsampling (LDS) uses GhostConv followed by ECA at selected downsampling stages. The main models are trained on PASCAL VOC for 100 epochs with three random seeds and exported through ONNX and NCNN FP32 workflows. CFR reaches mean mAP50–95 of 0.5014 versus 0.4854 for baseline, but NCNN inference latency rises from 61.11 to 74.74 ms. LDS reaches 0.4851 mAP50–95, reduces exported FLOPs by 10.9%, and lowers NCNN latency by 4.9% to 58.14 ms. The results distinguish theoretical computation from measured deployment cost.", "url": "https://shengweichan.com/edge-yolo.html", "author": [{"@type": "Person", "name": "Hsin-Jui Pan"}, {"@type": "Person", "name": "Sheng-Wei Chan"}, {"@type": "Person", "name": "Chun-Po Shen"}], "inLanguage": ["en", "zh-Hant"], "genre": "Undergraduate capstone project report", "dateModified": "2026-09-28", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://shengweichan.com/reports/edge-yolo-report.pdf"}}</script>
-  <link rel="stylesheet" href="enhancements.css" />
+  <link rel="stylesheet" href="enhancements.css?v=20261129" />
   <script src="site.js" defer></script>
+  <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 <body>
   <a href="#main" class="skip-link"><span lang="en">Skip to content</span><span lang="zh-Hant">跳至內容</span></a>
@@ -34,10 +36,10 @@
       <a href="index.html" class="brand"><span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></a>
 
       <nav id="primary-nav" aria-label="Main navigation / 主要導覽">
+        <a href="index.html#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
         <a href="index.html#publications"><span lang="en">Publications</span><span lang="zh-Hant">論文</span></a>
         <a href="index.html#projects"><span lang="en">Projects</span><span lang="zh-Hant">專題</span></a>
-        <a href="index.html#about"><span lang="en">About</span><span lang="zh-Hant">關於</span></a>
-        <a href="index.html#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
+        <a href="index.html#news"><span lang="en">News</span><span lang="zh-Hant">消息</span></a>
         <a href="index.html#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
       </nav>
 
@@ -49,6 +51,7 @@
     </div>
   </header>
   <div class="paper-page project-page">
+    <main id="main">
     <a href="index.html#projects" class="back-link">← <span lang="en">All projects</span><span lang="zh-Hant">回到專題成果</span></a>
     <header class="paper-header">
       <div class="paper-meta"><span class="badge"><span lang="en">Capstone report</span><span lang="zh-Hant">專題成果報告</span></span><span class="area-label">2026</span></div>
@@ -62,7 +65,6 @@
       </div>
       <div class="tag-group project-tags"><span>YOLO26n</span><span>Raspberry Pi 5</span><span>NCNN / ONNX</span></div>
     </header>
-    <main id="main">
       <nav class="project-toc" aria-label="On this page / 本頁導覽">
         <a href="#abstract"><span lang="en">Abstract</span><span lang="zh-Hant">摘要</span></a><a href="#method"><span lang="en">Method</span><span lang="zh-Hant">方法</span></a>
         <a href="#results"><span lang="en">Results</span><span lang="zh-Hant">成果</span></a><a href="#scope"><span lang="en">Scope</span><span lang="zh-Hant">適用範圍</span></a><a href="#report"><span lang="en">Report</span><span lang="zh-Hant">完整報告</span></a>
@@ -71,8 +73,8 @@
       <div class="project-metrics"><div><strong>58.14 ms</strong><span><span lang="en">LDS · NCNN inference</span><span lang="zh-Hant">LDS 的 NCNN 純推論延遲</span></span></div><div><strong>−10.9%</strong><span><span lang="en">LDS · exported FLOPs</span><span lang="zh-Hant">LDS 匯出態 FLOPs</span></span></div><div><strong>0.4851</strong><span><span lang="en">LDS · mean mAP50–95</span><span lang="zh-Hant">LDS 平均 mAP50–95</span></span></div></div>
       <section class="paper-section" id="abstract"><h2><span lang="en">Project abstract</span><span lang="zh-Hant">專題摘要</span></h2><p lang="en">This project investigates whether lightweight modifications to YOLO26n translate into practical speed gains on the ARM CPU of Raspberry Pi 5. Cross-stage Feature Reuse (CFR) combines Ghost bottlenecks with branch fusion; Lightweight Downsampling (LDS) uses GhostConv followed by ECA at selected downsampling stages. The main models are trained on PASCAL VOC for 100 epochs with three random seeds and exported through ONNX and NCNN FP32 workflows. CFR reaches mean mAP50–95 of 0.5014 versus 0.4854 for baseline, but NCNN inference latency rises from 61.11 to 74.74 ms. LDS reaches 0.4851 mAP50–95, reduces exported FLOPs by 10.9%, and lowers NCNN latency by 4.9% to 58.14 ms. The results distinguish theoretical computation from measured deployment cost.</p><p lang="zh-Hant">本專題以 YOLO26n 與 Raspberry Pi 5 ARM CPU 為基礎，探討輕量化架構的理論成本是否能轉換為實際部署加速。CFR 結合 Ghost bottleneck 與分支融合；LDS 以 GhostConv 接續 ECA，取代部分下採樣卷積。主要模型於 PASCAL VOC 以三個隨機種子訓練 100 epochs，再透過 ONNX 與 NCNN 進行 FP32 部署量測。CFR 的平均 mAP50–95 由基準的 0.4854 提升至 0.5014，但 NCNN 推論延遲由 61.11 ms 增至 74.74 ms；LDS 的平均精度為 0.4851，匯出態 FLOPs 降低 10.9%，NCNN 延遲降低 4.9% 至 58.14 ms。結果呈現理論計算量與實機成本的差異，並支持依目標裝置選擇精度與速度的取捨。</p></section>
       <section class="paper-section" id="method"><h2><span lang="en">Method</span><span lang="zh-Hant">方法設計</span></h2><ol class="method-list"><li><h3><span lang="en">CFR: feature reuse</span><span lang="zh-Hant">CFR：特徵複用</span></h3><p lang="en">Combine a split branch with Ghost bottleneck features. The tested nano instance uses one bottleneck (n=1), so cross-unit propagation is inactive.</p><p lang="zh-Hant">結合切分支路與 Ghost bottleneck 特徵；本次 nano 實例僅有一個單元（n=1），未啟用跨單元傳遞。</p></li><li><h3><span lang="en">LDS: lightweight downsampling</span><span lang="zh-Hant">LDS：輕量下採樣</span></h3><p lang="en">Replace selected downsampling stages with GhostConv followed by ECA, and compare the complete configuration with the baseline.</p><p lang="zh-Hant">在選定下採樣位置使用 GhostConv 接續 ECA，並以完整配置與基準比較。</p></li><li><h3><span lang="en">Accuracy and device measurements</span><span lang="zh-Hant">精度與實機量測</span></h3><p lang="en">Use three training seeds for accuracy and 60 timed inference samples per model for latency summaries on Raspberry Pi 5.</p><p lang="zh-Hant">以三個訓練種子整理精度，在 Raspberry Pi 5 對各模型取樣 60 次推論，彙整延遲中位數。</p></li></ol><figure class="paper-figure project-figure">
-      <a data-enlarge href="assets/projects/yolo-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open original figure / 開啟原圖">
-        <img width="1180" height="625" src="assets/projects/yolo-architecture.png" alt="Figure 3 · The tested nano CFR path and the GhostConv → ECA order in LDS." loading="lazy" />
+      <a data-enlarge href="assets/projects/yolo-architecture.webp" target="_blank" rel="noopener noreferrer" aria-label="Open original figure / 開啟原圖">
+        <img width="1180" height="625" src="assets/projects/yolo-architecture.webp" alt="Figure 3 · The tested nano CFR path and the GhostConv → ECA order in LDS." loading="lazy" />
       </a>
       <figcaption><span lang="en">Figure 3 · The tested nano CFR path and the GhostConv → ECA order in LDS.</span><span lang="zh-Hant">圖 3：本次 nano CFR 的特徵路徑，以及 LDS 的 GhostConv → ECA 運算順序。</span>
         <a href="reports/edge-yolo-report.pdf#page=17" target="_blank" rel="noopener noreferrer"><span lang="en">Report PDF p. 17</span><span lang="zh-Hant">報告 PDF 第 17 頁</span></a>
@@ -84,8 +86,8 @@
         <div class="table-note"><p lang="en">Report Tables 16–17. FLOPs use the PNNX export summary. The accuracy standard deviation is not a latency error bar; deployment-format accuracy equivalence has not been fully evaluated.</p><p lang="zh-Hant">取自報告表 16–17。FLOPs 採 PNNX 匯出摘要；精度標準差不是延遲誤差，且尚未完整驗證不同部署格式的精度一致性。</p><a href="reports/edge-yolo-report.pdf#page=31" target="_blank" rel="noopener noreferrer"><span lang="en">View source tables →</span><span lang="zh-Hant">查看原始表格 →</span></a></div>
         
         <figure class="paper-figure project-figure">
-      <a data-enlarge href="assets/projects/yolo-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open original figure / 開啟原圖">
-        <img width="1180" height="553" src="assets/projects/yolo-results.png" alt="Figure 9 · Accuracy versus NCNN inference latency. Error bars show training-seed accuracy variation; CFR-deep is a single-seed supplemental configuration." loading="lazy" />
+      <a data-enlarge href="assets/projects/yolo-results.webp" target="_blank" rel="noopener noreferrer" aria-label="Open original figure / 開啟原圖">
+        <img width="1180" height="553" src="assets/projects/yolo-results.webp" alt="Figure 9 · Accuracy versus NCNN inference latency. Error bars show training-seed accuracy variation; CFR-deep is a single-seed supplemental configuration." loading="lazy" />
       </a>
       <figcaption><span lang="en">Figure 9 · Accuracy versus NCNN inference latency. Error bars show training-seed accuracy variation; CFR-deep is a single-seed supplemental configuration.</span><span lang="zh-Hant">圖 9：精度與 NCNN 推論延遲的取捨。誤差棒為訓練種子的精度變異；CFR-deep 為單種子補充配置。</span>
         <a href="reports/edge-yolo-report.pdf#page=32" target="_blank" rel="noopener noreferrer"><span lang="en">Report PDF p. 32</span><span lang="zh-Hant">報告 PDF 第 32 頁</span></a>
