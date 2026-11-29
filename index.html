@@ -7,7 +7,7 @@
 
   <meta
     name="description"
-    content="Sheng-Wei Chan (詹盛惟), computer vision researcher at Tamkang University: state space models, selective computation, and Kalman-style fusion for segmentation and detection."
+    content="Sheng-Wei Chan (詹盛惟), computer vision researcher at Tamkang University focusing on efficient model design for segmentation, document binarization and 3D point clouds."
   />
 
   <title>Sheng-Wei Chan (詹盛惟) | Academic Homepage</title>
@@ -19,20 +19,20 @@
        Microsoft JhengHei). Noto Serif TC is requested only for the characters used in serif
        headings (text= parameter); add characters there when Chinese headings change. -->
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap&text=%E3%80%81%E3%80%82%E4%B8%80%E4%B8%8B%E4%B8%8D%E4%B8%9F%E4%B9%8B%E4%BA%8C%E4%BB%80%E4%BB%A3%E4%BB%A5%E4%BB%B6%E4%BD%8D%E4%BD%9C%E4%BE%86%E4%BF%A1%E5%80%8B%E5%80%BC%E5%81%B5%E5%83%8F%E5%85%B7%E5%88%86%E5%88%92%E5%88%A5%E5%88%B6%E5%89%B2%E5%8B%99%E5%8C%96%E5%8D%94%E5%8D%A1%E5%8D%B3%E5%8F%8A%E5%8F%96%E5%90%84%E5%90%91%E5%91%8A%E5%93%AA%E5%95%8F%E5%99%A8%E5%9C%8D%E5%9C%A8%E5%9E%8B%E5%9F%9F%E5%A0%B1%E5%A2%9E%E5%A4%9A%E5%A4%B1%E5%AD%B8%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%BB%B6%E5%BC%8F%E5%BC%95%E5%BD%B1%E6%80%A7%E6%81%AF%E6%83%9F%E6%84%8F%E6%84%9F%E6%87%89%E6%88%90%E6%88%91%E6%89%8D%E6%8D%A8%E6%91%98%E6%93%9A%E6%95%B4%E6%96%87%E6%96%B0%E6%96%B9%E6%96%BC%E6%99%82%E6%9B%BC%E6%9C%80%E6%9C%83%E6%9C%8D%E6%9E%90%E6%9E%9C%E6%A6%AE%E6%A8%A1%E6%AD%A5%E6%AD%B7%E6%B3%95%E6%B3%A2%E6%B6%88%E6%B8%AC%E6%BA%90%E6%BF%BE%E7%88%BE%E7%89%A9%E7%8D%BB%E7%8F%BE%E7%94%A8%E7%9A%84%E7%9B%8A%E7%9B%9B%E7%9B%B8%E7%9F%A5%E7%A0%94%E7%A2%BA%E7%A2%BC%E7%A9%B6%E7%AE%97%E7%AF%84%E7%AF%87%E7%B5%84%E7%B5%90%E7%B5%A1%E7%B7%A3%E7%BD%AE%E7%BD%B2%E8%81%AF%E8%85%B9%E8%87%B4%E8%88%87%E8%8A%B1%E8%90%BD%E8%91%97%E8%A1%93%E8%A1%A8%E8%A3%9D%E8%A3%A1%E8%A6%81%E8%A6%96%E8%A6%BA%E8%A7%A3%E8%A8%88%E8%A8%8A%E8%A8%AD%E8%A9%B2%E8%A9%B9%E8%AA%9E%E8%AB%96%E8%AD%89%E8%AD%BD%E8%AE%80%E8%B2%A2%E8%B3%87%E8%BC%95%E9%80%99%E9%81%8B%E9%81%A9%E9%81%B2%E9%82%8A%E9%83%A8%E9%86%AB%E9%87%8F%E9%97%9C%E9%99%90%E9%A0%98%E9%A1%8C%E9%A1%9E%E9%A9%97%E9%BA%BC%EF%BC%8C" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap&text=%E4%B8%8D%E4%B9%8B%E4%BA%8C%E4%BB%A3%E4%BB%B6%E4%BD%8D%E4%BD%9C%E5%80%BC%E5%81%B5%E5%83%8F%E5%85%B7%E5%88%86%E5%88%A5%E5%88%B6%E5%89%B2%E5%8B%99%E5%8C%96%E5%8D%94%E5%8D%A1%E5%8D%B3%E5%8F%96%E5%90%84%E5%90%91%E5%91%8A%E5%93%AA%E5%95%8F%E5%99%A8%E5%9C%8D%E5%9C%A8%E5%9E%8B%E5%9F%9F%E5%A0%B1%E5%A2%9E%E5%A4%9A%E5%AD%B8%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%BB%B6%E5%BC%8F%E5%BC%95%E5%BD%B1%E6%80%A7%E6%81%AF%E6%83%9F%E6%84%8F%E6%84%9F%E6%87%89%E6%88%90%E6%8D%A8%E6%8E%A8%E6%91%98%E6%93%9A%E6%95%88%E6%95%B4%E6%96%87%E6%96%B0%E6%96%B9%E6%96%BC%E6%99%82%E6%9B%BC%E6%9C%80%E6%9C%8D%E6%9E%90%E6%9E%9C%E6%A1%88%E6%A6%AE%E6%A8%A1%E6%AA%94%E6%AD%B7%E6%B3%95%E6%B3%A2%E6%B6%88%E6%B8%AC%E6%BF%BE%E7%88%BE%E7%89%A9%E7%8D%BB%E7%8E%87%E7%8F%BE%E7%94%84%E7%94%A8%E7%9A%84%E7%9B%8A%E7%9B%9B%E7%9F%A5%E7%A0%94%E7%A2%BA%E7%A2%BC%E7%A9%B6%E7%AF%84%E7%AF%87%E7%B5%84%E7%B5%90%E7%B5%A1%E7%B7%A3%E7%B8%BD%E7%BD%AE%E7%BD%B2%E8%81%AF%E8%85%A6%E8%85%B9%E8%88%87%E8%90%BD%E8%91%97%E8%A1%93%E8%A1%A8%E8%A3%9D%E8%A3%A1%E8%A6%81%E8%A6%96%E8%A6%BA%E8%A7%A3%E8%A8%88%E8%A8%AD%E8%A9%B9%E8%AA%9E%E8%AB%96%E8%AD%89%E8%AD%BD%E8%AE%80%E8%B2%A2%E8%BC%95%E9%80%99%E9%81%A9%E9%81%B2%E9%82%8A%E9%83%A8%E9%86%AB%E9%87%8F%E9%97%9C%E9%99%90%E9%9B%BB%E9%A0%98%E9%A1%8C%E9%A1%9E%E9%A9%97%E9%AB%98" rel="stylesheet" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <!-- Link previews -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Sheng-Wei Chan (詹盛惟) | Academic Homepage" />
-  <meta property="og:description" content="Computer vision researcher at Tamkang University: what vision models lose, where computation pays off, and which signal to trust." />
+  <meta property="og:description" content="Computer vision researcher at Tamkang University focusing on efficient computer vision model design." />
   <meta property="og:image" content="https://shengweichan.com/assets/profile/profile.jpg" />
   <meta property="og:url" content="https://shengweichan.com/" />
   <meta name="twitter:card" content="summary" />
 
-  <link rel="stylesheet" href="style.css?v=20261129" />
-  <link rel="stylesheet" href="projects.css?v=20261129" />
+  <link rel="stylesheet" href="style.css?v=20261129c" />
+  <link rel="stylesheet" href="projects.css?v=20261129c" />
 
   <!-- Structured data, so search engines resolve the name to the right person -->
   <script type="application/ld+json">
@@ -72,8 +72,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261129" />
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="enhancements.css?v=20261129c" />
+  <script src="site.js?v=20261129c" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -160,9 +160,9 @@
 
       <!-- Hero: research statement and short bio -->
       <section class="hero hero-overview" aria-labelledby="hero-heading">
-        <p class="hero-label"><span class="overview-rule" aria-hidden="true"></span><span lang="en">Computer vision · Deep learning</span><span lang="zh-Hant">電腦視覺 · 深度學習</span></p>
-        <h2 id="hero-heading" class="hero-statement"><span lang="en">I study what vision models lose, where computation pays off, and which signal to trust.</span><span lang="zh-Hant">我研究視覺模型會丟失什麼資訊、運算花在哪裡才划算，以及資訊來源不一致時該相信哪一個。</span></h2>
-        <p class="hero-intro"><span lang="en">I am a fourth-year undergraduate in the AMOS Laboratory at Tamkang University, advised by Prof. Jen-Shiun Chiang. My work spans semantic segmentation, document image binarization, 3D medical image segmentation, and edge object detection. I find research questions through literature comparisons and experimental observations, then test each design with implementation, ablation, and module-placement studies. I am currently working on adaptive CNN–Mamba feature fusion and streaming 3D point cloud segmentation.</span><span lang="zh-Hant">我是淡江大學電機工程學系四年級學生，在江正雄教授指導下於 AMOS 實驗室進行研究，方向涵蓋語意分割、文件影像二值化、三維醫學影像分割與邊緣物件偵測。我習慣從文獻比較與實驗觀察中找出研究問題，再透過實作、消融實驗與模組位置比較檢驗設計。目前專注於 CNN–Mamba 自適應特徵融合，以及串流三維點雲語意分割。</span></p>
+        <p class="hero-label"><span class="overview-rule" aria-hidden="true"></span><span lang="en">Research focus</span><span lang="zh-Hant">研究方向</span></p>
+        <h2 id="hero-heading" class="hero-statement"><span lang="en">Efficient computer vision model design</span><span lang="zh-Hant">高效率電腦視覺模型設計</span></h2>
+        <p class="hero-intro"><span lang="en">I am a fourth-year undergraduate in the AMOS Laboratory at Tamkang University, advised by Prof. Jen-Shiun Chiang. My work spans semantic segmentation, document image binarization, 3D medical image segmentation, and edge object detection. I find research questions through literature comparisons and experimental observations, then test each design with implementation, ablation, and module-placement studies. I am currently working on adaptive CNN–Mamba feature fusion and streaming 3D point cloud segmentation, and have recently begun moving toward circuit design layout optimization and DP.</span><span lang="zh-Hant">我是淡江大學電機工程學系四年級學生，在江正雄教授指導下於 AMOS 實驗室進行研究，方向涵蓋語意分割、文件影像二值化、三維醫學影像分割與邊緣物件偵測。我習慣從文獻比較與實驗觀察中找出研究問題，再透過實作、消融實驗與模組位置比較檢驗設計。目前專注於 CNN–Mamba 自適應特徵融合，以及串流三維點雲語意分割；近期也正往電路設計布局最佳化與 DP 的方向發展。</span></p>
         <div class="hero-buttons">
           <a href="#publications" class="hero-btn primary"><span lang="en">Publications ↓</span><span lang="zh-Hant">論文著作 ↓</span></a>
           <a href="reports/Sheng-Wei-Chan-Academic-CV.pdf" class="overview-project-link" target="_blank" rel="noopener noreferrer"><span lang="en">CV (PDF) ↗</span><span lang="zh-Hant">履歷（PDF）↗</span></a>
@@ -223,6 +223,7 @@
           <ul class="ongoing-list">
             <li id="adm-net"><strong>ADM-Net</strong> · <span lang="en">Semantic segmentation — adaptive fusion of CNN and Mamba features by local difficulty. <span class="ongoing-meta">NSTC Undergraduate Research Grant, 2026.07 – 2027.01</span></span><span lang="zh-Hant">語意分割——依區域難度自適應融合 CNN 與 Mamba 特徵。<span class="ongoing-meta">國科會大專學生研究計畫，2026.07 – 2027.01</span></span></li>
             <li id="streaming-lidar"><strong><span lang="en">Streaming 3D point cloud segmentation</span><span lang="zh-Hant">串流三維點雲語意分割</span></strong> · <span lang="en">Cross-frame memory for streaming LiDAR semantic segmentation.</span><span lang="zh-Hant">為串流 LiDAR 語意分割設計跨幀記憶。</span></li>
+            <li id="new-directions"><strong><span lang="en">New directions</span><span lang="zh-Hant">近期方向</span></strong> · <span lang="en">Moving toward circuit design layout optimization, as well as DP.</span><span lang="zh-Hant">正往電路設計布局最佳化，以及 DP 的方向發展。</span></li>
           </ul>
         </div>
       </section>
@@ -507,40 +508,38 @@
         </details>
       </section>
 
-      <!-- Education and next step -->
+      <!-- Education -->
       <section id="education" class="section">
-        <h2><span lang="en">Education &amp; Next Step</span><span lang="zh-Hant">學歷與下一步</span></h2>
+        <h2><span lang="en">Education</span><span lang="zh-Hant">學歷</span></h2>
         <div class="timeline">
           <div class="timeline-item">
-            <div class="time"><span lang="en">2023.09 – 2027.06 <span class="nowrap">(expected)</span></span><span lang="zh-Hant">2023.09 – 2027.06<span class="nowrap">（預計）</span></span></div>
+            <div class="time">2023.09 – 2027.02</div>
             <div>
               <p class="edu-level"><span lang="en">Bachelor’s</span><span lang="zh-Hant">學士班</span></p>
               <h3><span lang="en">Tamkang University</span><span lang="zh-Hant">淡江大學</span></h3>
               <p lang="en">B.S. in Electrical and Computer Engineering</p>
               <p lang="zh-Hant">電機工程學系</p>
               <p class="edu-gpa">GPA 4.27 / 4.3</p>
+              <p class="edu-rank"><span lang="en">Ranked <strong>3rd</strong> in the department (top 2.7%)</span><span lang="zh-Hant">系排第 <strong>3</strong> 名（前 2.7%）</span></p>
             </div>
           </div>
           <div class="timeline-item next-step">
-            <div class="time"><span class="next-label"><span lang="en">Next</span><span lang="zh-Hant">下一步</span></span> <span lang="en">2027 –</span><span lang="zh-Hant">2027 起</span></div>
+            <div class="time">2027.09 –</div>
             <div>
               <p class="edu-level"><span lang="en">Master’s</span><span lang="zh-Hant">碩士班</span> <span class="status-badge"><span class="status-dot" aria-hidden="true"></span><span lang="en">Deciding</span><span lang="zh-Hant">正在決定中</span></span></p>
-              <ul class="offer-stats" aria-label="Admissions summary / 推甄結果摘要">
-                <li><strong>6</strong><span lang="en">programs admitted</span><span lang="zh-Hant">個系所錄取</span></li>
-                <li><strong>2</strong><span lang="en">finalists</span><span lang="zh-Hant">所最後決選</span></li>
-              </ul>
-              <p class="next-lead"><span lang="en">Admitted to six master’s programs for 2027. The final choice is between:</span><span lang="zh-Hant">116 學年度碩士班推甄共獲 6 個系所錄取，最後在這兩所之間做決定：</span></p>
               <div class="finalists">
-                  <article class="finalist">
-                    <h4><span lang="en">National Taiwan University</span><span lang="zh-Hant">國立臺灣大學</span></h4>
-                    <p><span lang="en">Graduate Institute of Communication Engineering (Group C)</span><span lang="zh-Hant">電信工程學研究所丙組</span></p>
-                    <span class="finalist-tag"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span>
-                  </article>
-                  <article class="finalist">
-                    <h4><span lang="en">National Yang Ming Chiao Tung University</span><span lang="zh-Hant">國立陽明交通大學</span></h4>
-                    <p><span lang="en">Institute of Data Science and Engineering</span><span lang="zh-Hant">數據科學與工程研究所</span></p>
-                    <span class="finalist-tag"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span>
-                  </article>
+                <article class="finalist">
+                  <svg class="flame" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M153.6 29.9l16-21.3C173.6 3.2 180 0 186.7 0C198.4 0 208 9.6 208 21.3V43.5c0 13.1 5.4 25.7 14.9 34.7L307.6 159C356.4 205.6 384 270.2 384 337.7C384 434 306 512 209.7 512H192C86 512 0 426 0 320v-3.8c0-48.8 19.4-95.6 53.9-130.1l3.5-3.5c4.2-4.2 10-6.6 16-6.6C85.9 176 96 186.1 96 198.6V288c0 35.3 28.7 64 64 64s64-28.7 64-64v-3.9c0-18-7.2-35.3-19.9-48l-38.6-38.6c-24-24-37.5-56.7-37.5-90.7c0-27.7 9-54.8 25.6-76.9z"/></svg>
+                  <h4><span lang="en">National Taiwan University</span><span lang="zh-Hant">國立臺灣大學</span></h4>
+                  <p><span lang="en">Graduate Institute of Communication Engineering (Group C)</span><span lang="zh-Hant">電信工程學研究所丙組</span></p>
+                  <span class="finalist-tag"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span>
+                </article>
+                <article class="finalist">
+                  <svg class="flame" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M153.6 29.9l16-21.3C173.6 3.2 180 0 186.7 0C198.4 0 208 9.6 208 21.3V43.5c0 13.1 5.4 25.7 14.9 34.7L307.6 159C356.4 205.6 384 270.2 384 337.7C384 434 306 512 209.7 512H192C86 512 0 426 0 320v-3.8c0-48.8 19.4-95.6 53.9-130.1l3.5-3.5c4.2-4.2 10-6.6 16-6.6C85.9 176 96 186.1 96 198.6V288c0 35.3 28.7 64 64 64s64-28.7 64-64v-3.9c0-18-7.2-35.3-19.9-48l-38.6-38.6c-24-24-37.5-56.7-37.5-90.7c0-27.7 9-54.8 25.6-76.9z"/></svg>
+                  <h4><span lang="en">National Yang Ming Chiao Tung University</span><span lang="zh-Hant">國立陽明交通大學</span></h4>
+                  <p><span lang="en">Institute of Data Science and Engineering</span><span lang="zh-Hant">數據科學與工程研究所</span></p>
+                  <span class="finalist-tag"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span>
+                </article>
               </div>
               <div class="declined">
                 <p class="declined-title"><span lang="en">Declined</span><span lang="zh-Hant">放棄</span></p>
@@ -598,6 +597,65 @@
           若有合作機會都歡迎來信。
         </p>
         <div class="contact-actions"><a class="hero-btn primary" href="mailto:henrychan940719@gmail.com"><span lang="en">Send an email</span><span lang="zh-Hant">寄信聯絡</span></a><button class="text-button" type="button" data-copy-value="henrychan940719@gmail.com"><span lang="en">Copy email address</span><span lang="zh-Hant">複製電子郵件地址</span></button></div>
+      </section>
+
+      <!-- Graduate admissions archive -->
+      <section id="admissions-archive" class="section">
+        <h2><span lang="en">Graduate Admissions Archive</span><span lang="zh-Hant">推甄總檔案</span></h2>
+        <p class="section-note"><span lang="en">Master’s programs, 2027 entry.</span><span lang="zh-Hant">116 學年度碩士班推薦甄試。</span></p>
+        <div class="archive-grid">
+          <article class="archive-school">
+            <h3><span lang="en">National Taiwan University</span><span lang="zh-Hant">國立臺灣大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Graduate Institute of Communication Engineering (Group C)</span><span lang="zh-Hant">電信工程學研究所丙組</span></span><span class="archive-result admit"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Artificial Intelligence</span><span lang="zh-Hant">人工智慧研究所</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Yang Ming Chiao Tung University</span><span lang="zh-Hant">國立陽明交通大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Institute of Data Science and Engineering</span><span lang="zh-Hant">數據科學與工程研究所</span></span><span class="archive-result admit"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Artificial Intelligence and Green Energy Technology</span><span lang="zh-Hant">人工智慧與綠能科技研究所</span></span><span class="archive-result admit"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Chung Cheng University</span><span lang="zh-Hant">國立中正大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering: Signal and Intelligent Computing</span><span lang="zh-Hant">電機工程學系 信號與智慧計算組</span></span><span class="archive-result priority"><span lang="en">Priority admission</span><span lang="zh-Hant">優先錄取</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering: Interdisciplinary Intelligent Technology (AI)</span><span lang="zh-Hant">電機工程學系 跨領域智慧科技（AI）組</span></span><span class="archive-result priority"><span lang="en">Priority admission</span><span lang="zh-Hant">優先錄取</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering: Computer Engineering</span><span lang="zh-Hant">電機工程學系 計算機工程組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Taiwan University of Science and Technology</span><span lang="zh-Hant">國立臺灣科技大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">AI Cross-disciplinary Technology</span><span lang="zh-Hant">人工智慧跨域科技研究所</span></span><span class="archive-result priority"><span lang="en">Priority admission</span><span lang="zh-Hant">優先錄取</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (Group C)</span><span lang="zh-Hant">電機工程系丙組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (Group E)</span><span lang="zh-Hant">電機工程系戊組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (AI Group)</span><span lang="zh-Hant">電機工程系 AI 組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Computer Science and Information Engineering</span><span lang="zh-Hant">資訊工程系</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Sun Yat-sen University</span><span lang="zh-Hant">國立中山大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (Group C)</span><span lang="zh-Hant">電機工程學系丙組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Chung Hsing University</span><span lang="zh-Hant">國立中興大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (Group A)</span><span lang="zh-Hant">電機工程學系甲組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+          <article class="archive-school">
+            <h3><span lang="en">National Taipei University of Technology</span><span lang="zh-Hant">國立臺北科技大學</span></h3>
+            <ul>
+              <li><span class="archive-program"><span lang="en">Electrical Engineering (Group E)</span><span lang="zh-Hant">電機工程系戊組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+              <li><span class="archive-program"><span lang="en">Electronic Engineering (Group A)</span><span lang="zh-Hant">電子工程系甲組</span></span><span class="archive-result interview"><span lang="en">Interview</span><span lang="zh-Hant">面試資格</span></span></li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <footer>

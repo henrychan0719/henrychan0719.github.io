@@ -91,18 +91,12 @@ html:not(.js) [data-copy-value], html:not(.js) [data-copy-target], html:not(.js)
 .timeline-item + .timeline-item { margin-top: 34px; }
 .timeline .edu-level { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; font: 600 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; }
-.next-label { display: block; margin-bottom: 2px; font-weight: 600; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
-html[data-lang="zh"] .next-label { font-family: var(--sans); }
 .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #fff4e5; color: #9a4b00; font: 600 11.5px/1.7 var(--sans); letter-spacing: .02em; text-transform: none; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e07b00; box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); animation: status-pulse 2s ease-out infinite; }
 @keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); } 70%, 100% { box-shadow: 0 0 0 7px rgb(224 123 0 / 0%); } }
-.offer-stats { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; margin: 10px 0 8px; padding: 0; }
-.offer-stats li { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--muted); }
-.offer-stats strong { font: 600 28px/1.1 var(--mono); color: var(--ink); }
-.timeline .next-lead { margin: 6px 0 14px; font-size: 14.5px; color: var(--text); }
-.finalists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.finalists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .finalist { position: relative; padding: 16px 18px 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; }
-.finalist h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.finalist h4 { margin: 0 0 4px; padding-right: 26px; font-size: 15px; line-height: 1.45; color: var(--ink); }
 .timeline .finalist p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
 .finalist-tag { display: inline-block; padding: 1px 9px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font: 600 11.5px/1.8 var(--sans); }
 .declined { margin-top: 16px; padding: 14px 18px 6px; border: 1px dashed #e8c4c0; border-radius: 8px; background: #fffbfa; }
@@ -183,3 +177,39 @@ html[data-lang="zh"] .section .ongoing-heading { font-family: var(--sans); font-
 
 /* Education */
 .section .edu-gpa { margin-top: 4px; font: 500 13px var(--mono); color: var(--muted); }
+
+/* Department rank under the GPA */
+.timeline .edu-rank { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.edu-rank strong { color: var(--accent); font-weight: 700; font-size: 15px; }
+
+/* Finalists flare up in turn, every few seconds: the "still deciding" feel */
+.finalist { animation: finalist-heat 6s ease-in-out infinite; }
+.finalist + .finalist, .finalist + .finalist .flame { animation-delay: 3s; }
+.finalist .flame { position: absolute; top: 12px; right: 14px; width: 18px; height: 22px; fill: #ff6a00; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 0 6px rgb(255 122 0 / 55%)); animation: flame-flare 6s ease-in-out infinite; }
+@keyframes finalist-heat {
+  0%, 30%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
+  9%, 19% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
+}
+@keyframes flame-flare {
+  0%, 28%, 100% { opacity: 0; transform: translateY(5px) scale(.55); }
+  7% { opacity: 1; transform: translateY(0) scale(1.18) rotate(-5deg); }
+  11% { transform: scale(.94) rotate(4deg); }
+  15% { opacity: 1; transform: scale(1.1) rotate(-3deg); }
+  20% { opacity: .9; transform: scale(1) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) { .finalist .flame { opacity: 1; transform: none; } }
+
+/* Scroll reveal: site.js adds .reveal only to content below the fold, so nothing is hidden without JS. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+/* Graduate admissions archive */
+.archive-grid { columns: 2 300px; column-gap: 14px; }
+.archive-school { break-inside: avoid; margin: 0 0 14px; padding: 16px 18px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.archive-school h3 { margin: 0 0 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.archive-school ul { list-style: none; margin: 0; padding: 0; }
+.archive-school li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 14px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.archive-school li:first-child { border-top: 0; }
+.archive-result { font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.archive-result.interview { font-weight: 500; color: var(--muted); }

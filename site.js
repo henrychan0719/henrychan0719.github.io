@@ -138,6 +138,35 @@
     dialog.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
+  // Fade content in as it scrolls into view. Only content that starts below the fold is
+  // hidden, so the first screen never flickers and nothing is hidden when JS is off.
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealSelector = [
+      'main .section > h2', '.section-note', '.area-card', '.ongoing-block', '.pub-group-title',
+      '.publication-card', '.projects-intro', '.project-entry', '#news > .news-box', '.news-archive',
+      '.timeline-item', '.award-list > li', '#contact > p', '.contact-actions', '.archive-school',
+      '.paper-section', '.paper-figure'
+    ].join(', ');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    var fold = window.innerHeight;
+    var siblingCount = new Map();
+    document.querySelectorAll(revealSelector).forEach(function (el) {
+      if (el.getBoundingClientRect().top < fold) return;
+      var index = siblingCount.get(el.parentNode) || 0;
+      siblingCount.set(el.parentNode, index + 1);
+      el.style.transitionDelay = (index % 4) * 70 + 'ms';
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
+  }
+
   // Highlight a section only on the homepage, without hijacking anchor navigation.
   if ('IntersectionObserver' in window && document.querySelector('main.content')) {
     var sectionObserver = new IntersectionObserver(function (entries) {
