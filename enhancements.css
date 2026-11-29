@@ -87,13 +87,35 @@ html:not(.js) [data-copy-value], html:not(.js) [data-copy-target], html:not(.js)
   .text-button, .menu-toggle, .back-top, .site-status, .image-dialog, .skip-link { display: none !important; }
 }
 
-/* Graduate admissions */
-#admissions > .section-note { margin: -5px 0 16px; }
-.admissions-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.admissions-list li { padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.75; color: var(--text); }
-.admissions-list strong { color: var(--ink); font-weight: 600; }
-.admit-outcome { color: var(--accent); font-weight: 600; }
-.admissions-list li.interview .admit-outcome { color: var(--muted); font-weight: 500; }
+/* Education & next step: bachelor's, then the master's decision */
+.timeline-item + .timeline-item { margin-top: 34px; }
+.timeline .edu-level { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; font: 600 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; }
+.next-label { display: block; margin-bottom: 2px; font-weight: 600; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+html[data-lang="zh"] .next-label { font-family: var(--sans); }
+.status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #fff4e5; color: #9a4b00; font: 600 11.5px/1.7 var(--sans); letter-spacing: .02em; text-transform: none; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e07b00; box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); animation: status-pulse 2s ease-out infinite; }
+@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); } 70%, 100% { box-shadow: 0 0 0 7px rgb(224 123 0 / 0%); } }
+.offer-stats { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; margin: 10px 0 8px; padding: 0; }
+.offer-stats li { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--muted); }
+.offer-stats strong { font: 600 28px/1.1 var(--mono); color: var(--ink); }
+.timeline .next-lead { margin: 6px 0 14px; font-size: 14.5px; color: var(--text); }
+.finalists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.finalist { position: relative; padding: 16px 18px 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; }
+.finalist h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.timeline .finalist p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.finalist-tag { display: inline-block; padding: 1px 9px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font: 600 11.5px/1.8 var(--sans); }
+.declined { margin-top: 16px; padding: 14px 18px 6px; border: 1px dashed #e8c4c0; border-radius: 8px; background: #fffbfa; }
+.timeline .declined-title { margin: 0 0 6px; font: 700 12px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #b42318; }
+html[data-lang="zh"] .timeline .declined-title { font-family: var(--sans); font-size: 14px; letter-spacing: .2em; }
+.declined-list { list-style: none; margin: 0; padding: 0; }
+.declined-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 8px 0; border-top: 1px solid #f3e4e2; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.declined-list li:first-child { border-top: 0; }
+.declined-result { flex: 0 0 auto; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) {
+  .finalists { grid-template-columns: minmax(0, 1fr); }
+  .declined { padding: 12px 14px 4px; }
+}
 
 /* News archive */
 .news-archive { margin-top: 14px; }
