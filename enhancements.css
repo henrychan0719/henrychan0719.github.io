@@ -182,12 +182,12 @@ html[data-lang="zh"] .section .ongoing-heading { font-family: var(--sans); font-
 .timeline .edu-rank { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
 .edu-rank strong { color: var(--accent); font-weight: 700; font-size: 15px; }
 
-/* Finalists warm up in turn, one every 8 s with a slow fade: the "still deciding" feel */
-.finalist { animation: finalist-heat 16s ease-in-out infinite; }
-.finalist + .finalist { animation-delay: 8s; }
+/* Finalists flare up in turn, switching every 4.5 s; each flare lasts 1.8 s: the "still deciding" feel */
+.finalist { animation: finalist-heat 9s ease-in-out infinite; }
+.finalist + .finalist { animation-delay: 4.5s; }
 @keyframes finalist-heat {
-  0%, 26%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
-  9%, 16% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
+  0%, 20%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
+  6%, 12.67% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
 }
 
 /* Scroll reveal: site.js adds .reveal only to content below the fold, so nothing is hidden without JS. */
