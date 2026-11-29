@@ -143,7 +143,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduceMotion) {
     var revealSelector = [
-      'main .section > h2', '.section-note', '.area-card', '.ongoing-block', '.pub-group-title',
+      'main .section > h2', '.about-subhead', '.section-note', '.area-card', '.ongoing-block', '.pub-group-title',
       '.publication-card', '.projects-intro', '.project-entry', '#news > .news-box', '.news-archive',
       '.timeline-item', '.award-list > li', '#contact > p', '.contact-actions', '.archive-school',
       '.paper-section', '.paper-figure'

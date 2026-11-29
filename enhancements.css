@@ -159,8 +159,9 @@ html[data-lang="zh"] .area-data-label { font-family: var(--sans); font-size: 11p
 .work-chips a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font: 500 12px/1.6 var(--mono); color: var(--ink); text-decoration: none; }
 .work-chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .ongoing-block { margin-top: 16px; padding: 18px 24px; border: 1px dashed var(--line); border-radius: 10px; }
-.section .ongoing-heading { margin: 0 0 10px; font: 600 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-html[data-lang="zh"] .section .ongoing-heading { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; }
+.section .ongoing-heading, .section .about-subhead { margin: 0 0 10px; font: 600 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .about-subhead { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; }
+.section .about-subhead { margin-bottom: 14px; scroll-margin-top: 84px; }
 .ongoing-list { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
 .ongoing-list li { font-size: 14px; line-height: 1.75; color: var(--text); }
 .ongoing-list strong { color: var(--ink); font-weight: 600; }
@@ -182,12 +183,12 @@ html[data-lang="zh"] .section .ongoing-heading { font-family: var(--sans); font-
 .timeline .edu-rank { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
 .edu-rank strong { color: var(--accent); font-weight: 700; font-size: 15px; }
 
-/* Finalists flare up in turn, switching every 4.5 s; each flare lasts 1.8 s: the "still deciding" feel */
-.finalist { animation: finalist-heat 9s ease-in-out infinite; }
-.finalist + .finalist { animation-delay: 4.5s; }
+/* Finalists flare up in turn, switching every 3 s; each flare lasts 1.8 s: the "still deciding" feel */
+.finalist { animation: finalist-heat 6s ease-in-out infinite; }
+.finalist + .finalist { animation-delay: 3s; }
 @keyframes finalist-heat {
-  0%, 20%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
-  6%, 12.67% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
+  0%, 30%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
+  9%, 19% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
 }
 
 /* Scroll reveal: site.js adds .reveal only to content below the fold, so nothing is hidden without JS. */
