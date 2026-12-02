@@ -163,6 +163,9 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 
 /* Department rank under the GPA */
 .timeline .edu-rank { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+
+/* Lab and advisor under the master's program */
+.timeline .edu-lab { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 .edu-rank strong { color: var(--accent); font-weight: 700; font-size: 15px; }
 
 /* Scroll reveal: site.js adds .reveal only to content below the fold, so nothing is hidden without JS. */
