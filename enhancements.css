@@ -87,21 +87,11 @@ html:not(.js) [data-copy-value], html:not(.js) [data-copy-target], html:not(.js)
   .text-button, .menu-toggle, .back-top, .site-status, .image-dialog, .skip-link { display: none !important; }
 }
 
-/* Education & next step: bachelor's, then the master's decision */
+/* Education & next step: bachelor's, then the incoming master's program */
 .timeline-item + .timeline-item { margin-top: 34px; }
 .timeline .edu-level { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; font: 600 11px/1.8 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; }
-.status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #fff4e5; color: #9a4b00; font: 600 11.5px/1.7 var(--sans); letter-spacing: .02em; text-transform: none; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e07b00; box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); animation: status-pulse 2s ease-out infinite; }
-@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgb(224 123 0 / 45%); } 70%, 100% { box-shadow: 0 0 0 7px rgb(224 123 0 / 0%); } }
-.finalists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.finalist { position: relative; padding: 16px 18px 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; }
-.finalist h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.45; color: var(--ink); }
-.timeline .finalist p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
-.finalist-tag { display: inline-block; padding: 1px 9px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font: 600 11.5px/1.8 var(--sans); }
-@media (max-width: 760px) {
-  .finalists { grid-template-columns: minmax(0, 1fr); }
-}
+.status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 11.5px/1.7 var(--sans); letter-spacing: .02em; text-transform: none; }
 
 /* News archive */
 .news-archive { margin-top: 14px; }
@@ -175,14 +165,6 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 .timeline .edu-rank { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
 .edu-rank strong { color: var(--accent); font-weight: 700; font-size: 15px; }
 
-/* Finalists flare up in turn, switching every 3 s; each flare lasts 1.8 s: the "still deciding" feel */
-.finalist { animation: finalist-heat 6s ease-in-out infinite; }
-.finalist + .finalist { animation-delay: 3s; }
-@keyframes finalist-heat {
-  0%, 30%, 100% { border-top-color: var(--accent); box-shadow: 0 0 0 0 rgb(255 106 0 / 0%); }
-  9%, 19% { border-top-color: #ff6a00; box-shadow: 0 0 0 1px #ffd4ad, 0 12px 28px -8px rgb(255 106 0 / 38%); }
-}
-
 /* Scroll reveal: site.js adds .reveal only to content below the fold, so nothing is hidden without JS. */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -199,6 +181,7 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 .archive-result.interview, .archive-result.waitlist { font-weight: 500; color: var(--muted); }
 .archive-status { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .declined-tag { display: inline-block; padding: 0 6px; border: 1px solid #efb3ab; border-radius: 3px; background: #fff6f5; color: #b42318; font: 600 11px/1.65 var(--sans); }
+.enrolling-tag { display: inline-block; padding: 0 6px; border: 1px solid #b9c6f1; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font: 600 11px/1.65 var(--sans); }
 
 /* News ticker (marquee) above the top bar. It keeps moving even with reduced-motion
    settings, as requested; hovering pauses it so the links can be clicked. */
