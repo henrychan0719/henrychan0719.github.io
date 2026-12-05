@@ -219,18 +219,18 @@ html[data-lang="zh"] .news-ticker-track { animation-duration: 48s; }
 
 /* Keep the sidebar pinned on laptop-height screens by compacting it in steps; only very short windows unpin it.
    Each step is sized so the whole card (both role blocks and every link) stays inside the viewport. */
-@media (max-height: 959px) and (min-width: 981px) {
+@media (max-height: 979px) and (min-width: 981px) {
   .profile-img { width: 124px; height: 124px; margin-bottom: 14px; }
   .profile-card .social-list { margin-top: 14px; padding-top: 10px; }
   .profile-card .social-list li { margin: 7px 0; }
 }
-@media (max-height: 879px) and (min-width: 981px) {
+@media (max-height: 889px) and (min-width: 981px) {
   .profile-card .social-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 16px; }
   .profile-card .social-list li { margin: 0; font-size: 12.5px; }
   .profile-card .social-list li:first-child { display: none; }
 }
-@media (max-height: 749px) and (min-width: 981px) {
+@media (max-height: 769px) and (min-width: 981px) {
   .profile-img { width: 84px; height: 84px; margin-bottom: 10px; }
   .profile-card .next-role { margin-top: 10px; padding-top: 9px; }
 }
-@media (max-height: 699px) and (min-width: 981px) { .profile-card { position: static; } }
+@media (max-height: 719px) and (min-width: 981px) { .profile-card { position: static; } }
