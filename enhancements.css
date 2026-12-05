@@ -131,7 +131,9 @@ html[data-lang="zh"] .area-card h3 { line-height: 1.5; }
 .area-data-label { margin-right: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 html[data-lang="zh"] .area-data-label { font-family: var(--sans); font-size: 11px; letter-spacing: .04em; }
 .work-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
-.work-chips a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font: 500 12px/1.6 var(--mono); color: var(--ink); text-decoration: none; }
+.work-chips a, .work-chips span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font: 500 12px/1.6 var(--mono); color: var(--ink); text-decoration: none; }
+/* A working name with no project page yet: same chip, dashed edge, not a link. */
+.work-chips span { border-style: dashed; }
 .work-chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section .ongoing-heading.area-subhead { margin: 28px 0 12px; }
 .section h2 + .ongoing-heading.area-subhead { margin-top: 0; }
