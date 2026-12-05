@@ -90,7 +90,7 @@ html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size:
 .news-archive { margin-top: 14px; }
 .news-archive > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .news-archive .news-box { margin-top: 12px; }
-#news .news-box { max-height: none; overflow: visible; }
+#news .news-box, .paper-section .news-box { max-height: none; overflow: visible; }
 @media print {
   .news-archive > :not(summary), .archive-details > :not(summary) { display: block; }
 }
@@ -234,3 +234,7 @@ html[data-lang="zh"] .news-ticker-track { animation-duration: 48s; }
   .profile-card .next-role { margin-top: 10px; padding-top: 9px; }
 }
 @media (max-height: 719px) and (min-width: 981px) { .profile-card { position: static; } }
+
+/* Lab names link to the lab's own site */
+.profile-card .lab-line a, .timeline .edu-lab a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.profile-card .lab-line a:hover, .timeline .edu-lab a:hover { color: var(--accent); text-decoration-color: currentColor; }
