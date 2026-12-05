@@ -90,13 +90,13 @@
         kv('now', '淡江大學電機系，前瞻性混合作業型系統實驗室', 9);
         kv('next', '陽明交大數據所，資料智慧實驗室，2027 年 9 月起', 9);
         kv('papers', '3 篇接受，2 篇期刊修訂審查中', 9);
-        kv('studies', '模型怎麼讀一張影像', 9);
+        kv('studies', '深度學習模型設計，從電腦視覺出發', 9);
       } else {
         kv('name', 'Sheng-Wei Chan (詹盛惟)', 9);
         kv('now', 'Tamkang University, Advanced Mixed Operating System Lab', 9);
         kv('next', 'NYCU, Data Intelligence Lab, from September 2027', 9);
         kv('papers', '3 accepted, 2 in journal revision', 9);
-        kv('studies', 'how a model reads an image', 9);
+        kv('studies', 'deep learning model design, starting from computer vision', 9);
       }
       gap();
       say('Type help, or tap a command below.', '輸入 help，或點下面的指令。');
@@ -122,8 +122,8 @@
         ]);
       },
       whoami: function () {
-        say('Sheng-Wei Chan (詹盛惟)\nFourth-year undergraduate at Tamkang University, Advanced Mixed Operating System Lab.\nIncoming M.S. student at NYCU, Data Intelligence Lab, from September 2027.\nWorks on semantic segmentation, document image binarization, medical image segmentation and edge detection.',
-            '詹盛惟（Sheng-Wei Chan）\n淡江大學電機工程學系四年級，前瞻性混合作業型系統實驗室。\n2027 年 9 月起就讀陽明交大數據科學與工程研究所，資料智慧實驗室。\n研究語意分割、文件影像二值化、醫學影像分割與邊緣物件偵測。');
+        say('Sheng-Wei Chan (詹盛惟)\nFourth-year undergraduate at Tamkang University, Advanced Mixed Operating System Lab.\nIncoming M.S. student at NYCU, Data Intelligence Lab, from September 2027.\nPapers in semantic segmentation, document image binarization, medical image segmentation and edge object detection.\nRecently also circuit layout optimization, 3D reconstruction, anomaly detection and biomedical signals.',
+            '詹盛惟（Sheng-Wei Chan）\n淡江大學電機工程學系四年級，前瞻性混合作業型系統實驗室。\n2027 年 9 月起就讀陽明交大數據科學與工程研究所，資料智慧實驗室。\n論文涵蓋語意分割、文件影像二值化、醫學影像分割與邊緣物件偵測。\n近期也研究電路設計布局最佳化、三維重建、異常檢測與生醫訊號。');
       },
       papers: function () {
         table(Object.keys(PAGES).map(function (k) { return [k, PAGES[k][0] + ' — ' + (isZh() ? PAGES[k][2] : PAGES[k][1])]; }));
