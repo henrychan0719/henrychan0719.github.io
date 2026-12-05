@@ -182,6 +182,10 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 .archive-summary p { margin: 0; }
 .archive-chosen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); }
 .archive-summary .archive-counts { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.archive-notes-link { margin: 14px 0 0; font-size: 14px; font-weight: 600; }
+.archive-notes-link a { color: var(--accent); text-decoration: none; }
+.archive-notes-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.timeline .edu-archive-link .sep { color: var(--muted); }
 .archive-details { margin-top: 12px; }
 .archive-details > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
 .archive-details:not([open]) .when-open, .archive-details[open] .when-closed { display: none; }
