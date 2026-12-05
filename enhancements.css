@@ -128,6 +128,7 @@ html[data-lang="zh"] .hero-statement { font-size: clamp(23px, 2.2vw, 30px); line
 html[data-lang="zh"] .area-card h3 { line-height: 1.5; }
 .area-card > p { margin: 0; font-size: 14.5px; line-height: 1.75; }
 .section .area-data { margin-top: 12px; font: 12px/1.7 var(--mono); color: var(--muted); }
+.section .area-data + .area-data { margin-top: 2px; }
 .area-data-label { margin-right: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 html[data-lang="zh"] .area-data-label { font-family: var(--sans); font-size: 11px; letter-spacing: .04em; }
 .work-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
@@ -137,19 +138,13 @@ html[data-lang="zh"] .area-data-label { font-family: var(--sans); font-size: 11p
 .work-chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section .ongoing-heading.area-subhead { margin: 28px 0 12px; }
 .section h2 + .ongoing-heading.area-subhead { margin-top: 0; }
-.ongoing-block { margin-top: 16px; padding: 18px 24px; border: 1px dashed var(--line); border-radius: 10px; }
 .section .ongoing-heading, .section .about-subhead { margin: 0 0 10px; font: 600 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .about-subhead { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; }
 .section .about-subhead { margin-bottom: 14px; scroll-margin-top: 84px; }
-.ongoing-list { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
-.ongoing-list li { font-size: 14px; line-height: 1.75; color: var(--text); }
-.ongoing-list strong { color: var(--ink); font-weight: 600; }
-.ongoing-meta { display: block; font-size: 12px; color: var(--muted); }
 @media (max-width: 760px) {
   .area-grid { grid-template-columns: minmax(0, 1fr); }
   .area-card { padding: 18px; }
-  .ongoing-block { padding: 16px 18px; }
-}
+  }
 
 /* Publications: keep tiny source images at their own size instead of upscaling them. */
 .paper-img.paper-img-small { width: auto; height: auto; max-width: 100%; max-height: 100%; }
