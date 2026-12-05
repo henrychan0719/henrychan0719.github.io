@@ -19,8 +19,10 @@
   <meta property="og:image" content="https://shengweichan.com/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0a1233" />
-  <link rel="stylesheet" href="cool.css?v=20261205a" />
-  <script src="cool.js?v=20261205a" defer></script>
+  <link rel="stylesheet" href="cool.css?v=20261205b" />
+  <link rel="stylesheet" href="/terminal.css?v=20261205a" />
+  <script src="/terminal.js?v=20261205a" defer></script>
+  <script src="cool.js?v=20261205b" defer></script>
 </head>
 <body>
   <a href="#exhibits" class="skip"><span lang="en">Skip to the demos</span><span lang="zh-Hant">跳到互動展示</span></a>
@@ -120,16 +122,16 @@
       </dl>
     </section>
 
-    <section class="term" id="terminal" aria-labelledby="term-title">
+    <section class="term" id="terminal" aria-labelledby="term-title" data-terminal="cool">
       <h2 id="term-title"><span lang="en">Or just ask the machine</span><span lang="zh-Hant">不然直接問機器</span></h2>
       <div class="term-window">
-        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
-        <form class="term-form" id="term-form" autocomplete="off">
+        <div class="term-out" role="log" aria-live="polite"></div>
+        <form class="term-form" autocomplete="off">
           <label for="term-in" class="term-prompt">visitor@shengweichan:~$</label>
           <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" />
         </form>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Commands / 指令">
+      <div class="term-chips" role="group" aria-label="Commands / 指令">
         <button type="button" data-cmd="help">help</button>
         <button type="button" data-cmd="whoami">whoami</button>
         <button type="button" data-cmd="papers">papers</button>

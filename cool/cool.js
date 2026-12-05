@@ -1,5 +1,6 @@
-/* The loud version: a point cloud that is read in an order you choose, three small
-   hands-on demos, and a terminal. No libraries; everything is drawn on 2D canvases. */
+/* The loud version: a point cloud that is read in an order you choose and three small
+   hands-on demos. No libraries; everything is drawn on 2D canvases. The terminal at the
+   bottom of the page is the shared one in /terminal.js. */
 (function () {
   'use strict';
 
@@ -534,104 +535,6 @@
     canvas.addEventListener('pointercancel', function () { dragging = false; });
     rIn.addEventListener('input', draw); pIn.addEventListener('input', draw);
     onResize(canvas, draw); langListeners.push(draw); draw();
-  })();
-
-  // ---------------------------------------------------------------- terminal
-  (function terminal() {
-    var out = document.getElementById('term-out'), form = document.getElementById('term-form'), input = document.getElementById('term-in');
-    if (!out || !form) return;
-    var EMAIL = 'henrychan940719@gmail.com';
-    var PAGES = {
-      'dgm-net': ['DGM-Net', 'Image and Vision Computing, revision under review', 'Image and Vision Computing，修訂稿審查中'],
-      'deepmine-mamba': ['DeepMine-Mamba', 'Pattern Recognition Letters, revision under review', 'Pattern Recognition Letters，修訂稿審查中'],
-      'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
-      'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-      'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-      'swin-tk': ['Swin-TransKalman', 'capstone project', '專題'],
-      'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
-    };
-    var history = [], hIndex = 0;
-
-    function line(text, cls) { var p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; out.appendChild(p); return p; }
-    function linkLine(before, label, href) {
-      var p = document.createElement('p'); p.appendChild(document.createTextNode(before));
-      var a = document.createElement('a'); a.href = href; a.textContent = label; p.appendChild(a); out.appendChild(p);
-    }
-    function gap() { var d = document.createElement('div'); d.className = 'gap'; out.appendChild(d); }
-    function say(en, zh) { (isZh() ? zh : en).split('\n').forEach(function (s) { line(s); }); }
-
-    var commands = {
-      help: function () {
-        say('help             this list\nwhoami           who this is\npapers           papers and projects\nopen <name>      open one of them, e.g. open dgm-net\nnumbers          the figures\ncv               the CV (PDF)\nnotes            admissions notes for juniors (Chinese)\ncontact          how to reach me\nlang en|zh       switch language\nformal           back to the formal site\nclear            clear the screen',
-            'help             這份清單\nwhoami           這是誰\npapers           論文與專題\nopen <名稱>      打開其中一篇，例如 open dgm-net\nnumbers          數字\ncv               履歷（PDF）\nnotes            給學弟妹的推甄心得\ncontact          聯絡方式\nlang en|zh       切換語言\nformal           回正式版\nclear            清空畫面');
-      },
-      whoami: function () {
-        say('Sheng-Wei Chan (詹盛惟)\nFourth-year undergraduate at Tamkang University, Advanced Mixed Operating System Lab.\nIncoming M.S. student at NYCU, Data Intelligence Lab, from September 2027.\nWorks on semantic segmentation, document image binarization, medical image segmentation and edge detection.',
-            '詹盛惟（Sheng-Wei Chan）\n淡江大學電機工程學系四年級，前瞻性混合作業型系統實驗室。\n2027 年 9 月起就讀陽明交大數據科學與工程研究所，資料智慧實驗室。\n研究語意分割、文件影像二值化、醫學影像分割與邊緣物件偵測。');
-      },
-      papers: function () {
-        Object.keys(PAGES).forEach(function (k) {
-          var p = PAGES[k]; line((k + '                ').slice(0, 17) + p[0] + ' — ' + (isZh() ? p[2] : p[1]));
-        });
-        say('Type open <name> to read one.', '輸入 open <名稱> 打開其中一篇。');
-      },
-      open: function (arg) {
-        var key = (arg || '').toLowerCase();
-        if (!PAGES[key]) { line(t('Nothing called "' + (arg || '') + '". Type papers to see the names.', '找不到「' + (arg || '') + '」。輸入 papers 看有哪些名稱。'), 'warn'); return; }
-        say('Opening ' + PAGES[key][0] + '…', '正在打開 ' + PAGES[key][0] + '…');
-        setTimeout(function () { location.href = '/' + key + '.html'; }, 450);
-      },
-      numbers: function () {
-        say('80.8   % mIoU on Cityscapes — DGM-Net, 53M parameters\n5      papers in 2026 — 3 accepted, 2 journal revisions under review\n17.6   % faster CPU inference — MambaPSA inside YOLO26\n3rd    in the department — GPA 4.27 / 4.3',
-            '80.8   % mIoU，Cityscapes — DGM-Net，5300 萬參數\n5      篇論文，2026 年 — 3 篇接受，2 篇期刊修訂審查中\n17.6   % CPU 推論加速 — MambaPSA 放進 YOLO26\n第 3   系排 — GPA 4.27 / 4.3');
-      },
-      cv: function () { linkLine(t('CV, two pages: ', '履歷，兩頁：'), 'Sheng-Wei-Chan-Academic-CV.pdf', '/reports/Sheng-Wei-Chan-Academic-CV.pdf'); },
-      notes: function () { linkLine(t('Admissions notes for juniors (in Chinese): ', '給學弟妹的推甄心得：'), 'admissions.html', '/admissions.html'); },
-      contact: function () { linkLine(t('Write to ', '來信：'), EMAIL, 'mailto:' + EMAIL); },
-      lang: function (arg) {
-        if (arg !== 'en' && arg !== 'zh') { line(t('Use lang en or lang zh.', '用法：lang en 或 lang zh。'), 'warn'); return; }
-        setLanguage(arg, true); say('Language set to English.', '語言已切換為中文。');
-      },
-      formal: function () { say('Going back to the formal site…', '回正式版…'); setTimeout(function () { location.href = '/'; }, 450); },
-      ls: function () { line('papers/  projects/  cv.pdf  notes.html'); },
-      clear: function () { out.textContent = ''; },
-      sudo: function (arg) {
-        if ((arg || '').toLowerCase().replace(/\s+/g, ' ') === 'hire henry') {
-          line('[sudo] password for visitor: ********');
-          say('Access granted. Good call.', '權限通過。眼光不錯。');
-          linkLine(t('Next step: write to ', '下一步：寫信到 '), EMAIL, 'mailto:' + EMAIL);
-        } else {
-          line(t('visitor is not in the sudoers file. The only sudo command that works here is: sudo hire henry', 'visitor 不在 sudoers 名單裡。這裡唯一有效的 sudo 指令是：sudo hire henry'), 'warn');
-        }
-      }
-    };
-    commands.exit = commands.formal;
-
-    function run(raw) {
-      var text = raw.trim();
-      if (!text) return;
-      line(text, 'echo');
-      history.push(text); hIndex = history.length;
-      var parts = text.split(/\s+/), name = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
-      if (Object.prototype.hasOwnProperty.call(commands, name)) commands[name](arg);
-      else line(t('Unknown command: ' + name + '. Type help to see what works.', '沒有這個指令：' + name + '。輸入 help 看有哪些可用。'), 'warn');
-      if (name !== 'clear') gap();
-      out.scrollTop = out.scrollHeight;
-    }
-
-    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(input.value); input.value = ''; });
-    input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'ArrowUp' && history.length) { ev.preventDefault(); hIndex = Math.max(0, hIndex - 1); input.value = history[hIndex]; }
-      else if (ev.key === 'ArrowDown' && history.length) { ev.preventDefault(); hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] || ''; }
-    });
-    document.querySelector('.term-window').addEventListener('click', function (ev) {
-      if (ev.target.tagName !== 'A' && !String(window.getSelection())) input.focus({ preventScroll: true });
-    });
-    document.querySelectorAll('#chips [data-cmd]').forEach(function (b) {
-      b.addEventListener('click', function () { run(b.dataset.cmd); });
-    });
-    say('This terminal knows everything on this site.\nType help, or tap a command below.', '這台終端機知道這個網站上的所有東西。\n輸入 help，或點下面的指令。');
-    gap();
   })();
 
   setLanguage(root.dataset.lang, false);
