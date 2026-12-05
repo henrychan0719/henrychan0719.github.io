@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/preferences.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sheng-Wei Chan (詹盛惟) | The loud version</title>
+  <meta name="description" content="The playable version of Sheng-Wei Chan's homepage: a point cloud you can re-read in different orders, three hands-on research demos, and a terminal." />
+  <link rel="canonical" href="https://shengweichan.com/cool/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Unbounded:wght@500;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sheng-Wei Chan (詹盛惟) | The loud version" />
+  <meta property="og:description" content="A point cloud you can re-read in different orders, three hands-on research demos, and a terminal." />
+  <meta property="og:url" content="https://shengweichan.com/cool/" />
+  <meta property="og:image" content="https://shengweichan.com/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a1233" />
+  <link rel="stylesheet" href="cool.css?v=20261205a" />
+  <script src="cool.js?v=20261205a" defer></script>
+</head>
+<body>
+  <a href="#exhibits" class="skip"><span lang="en">Skip to the demos</span><span lang="zh-Hant">跳到互動展示</span></a>
+
+  <header class="bar">
+    <a class="bar-back" href="/"><span lang="en">Back to the formal site</span><span lang="zh-Hant">回正式版</span></a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">中</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="cloud" aria-hidden="true"></canvas>
+    <h1 class="sr-only">Sheng-Wei Chan 詹盛惟</h1>
+    <div class="hero-copy">
+      <p class="hero-line" lang="en">I study how a model reads an image: where it looks first, what it keeps, and what it trusts.</p>
+      <p class="hero-line" lang="zh-Hant">我研究模型怎麼讀一張影像：先看哪裡、記住什麼、該相信誰。</p>
+      <div class="hero-controls">
+        <p class="hero-hint" id="order-label"><span lang="en">This point cloud is being read right now. Change the order:</span><span lang="zh-Hant">這團點雲正在被「讀」。換一種順序：</span></p>
+        <div class="seg" role="group" aria-labelledby="order-label">
+          <button type="button" data-order="stroke" aria-pressed="true"><span lang="en">Along the strokes</span><span lang="zh-Hant">沿著筆畫</span></button>
+          <button type="button" data-order="raster" aria-pressed="false"><span lang="en">Row by row</span><span lang="zh-Hant">逐列掃描</span></button>
+          <button type="button" data-order="snake" aria-pressed="false"><span lang="en">Snake</span><span lang="zh-Hant">蛇行</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="exhibits">
+    <div class="rail" aria-hidden="true"><span class="rail-head"></span></div>
+
+    <section class="exhibit" id="order">
+      <div class="exhibit-text">
+        <h2><span lang="en">Where it looks first</span><span lang="zh-Hant">先看哪裡</span></h2>
+        <p lang="en">A state space model unrolls an image into one long sequence. Read row by row, a curved structure gets chopped into pieces scattered across that sequence. Read along the structure, it stays in one piece. DGM-Net decides the reading order from predicted flow fields and skeletons.</p>
+        <p lang="zh-Hant">狀態空間模型把影像攤成一條長序列來讀。逐列掃描時，一條彎曲的結構會被切成很多段，散落在序列各處；沿著結構讀，它在序列裡就是連在一起的。DGM-Net 用預測的流場與骨架來決定這個順序。</p>
+        <p class="more"><a href="/dgm-net.html"><span lang="en">Read the DGM-Net page</span><span lang="zh-Hant">看 DGM-Net 的完整介紹</span></a></p>
+      </div>
+      <div class="exhibit-demo">
+        <div class="seg" role="group" aria-label="Reading order / 讀取順序">
+          <button type="button" data-scan="raster" aria-pressed="true"><span lang="en">Row by row</span><span lang="zh-Hant">逐列掃描</span></button>
+          <button type="button" data-scan="guided" aria-pressed="false"><span lang="en">Follow the structure</span><span lang="zh-Hant">沿著結構</span></button>
+        </div>
+        <canvas id="demo-order" role="img" aria-label="A grid with a curved structure, coloured by the order in which each cell is read"></canvas>
+        <p class="readout" id="order-readout" aria-live="polite"></p>
+        <p class="fineprint"><span lang="en">A simplified illustration. The number is computed live from this toy grid; it is not a result from the paper.</span><span lang="zh-Hant">簡化示意。數字是這個玩具格點當場算出來的，不是論文結果。</span></p>
+      </div>
+    </section>
+
+    <section class="exhibit" id="memory">
+      <div class="exhibit-text">
+        <h2><span lang="en">What it keeps</span><span lang="zh-Hant">記住什麼</span></h2>
+        <p lang="en">As the state is passed along, thin strokes get washed out by the background around them. The Anti-Dilution Gate in DeepMine-Mamba measures what the propagation removed and puts the stroke-level response back.</p>
+        <p lang="zh-Hant">狀態一路往後傳，細的筆畫會被周圍的背景沖淡。DeepMine-Mamba 的 Anti-Dilution Gate 量出傳遞過程拿掉了什麼，再把筆畫等級的反應補回來。</p>
+        <p class="more"><a href="/deepmine-mamba.html"><span lang="en">Read the DeepMine-Mamba page</span><span lang="zh-Hant">看 DeepMine-Mamba 的完整介紹</span></a></p>
+      </div>
+      <div class="exhibit-demo">
+        <div class="controls">
+          <label for="mix"><span lang="en">How strongly the state mixes</span><span lang="zh-Hant">狀態混合的強度</span></label>
+          <input type="range" id="mix" min="50" max="97" value="88" />
+          <label class="check"><input type="checkbox" id="gate" /> <span lang="en">Turn the gate on</span><span lang="zh-Hant">打開 Gate</span></label>
+        </div>
+        <canvas id="demo-memory" role="img" aria-label="Three signals: the input strokes, the diluted state, and the output with or without the gate"></canvas>
+        <p class="readout" id="memory-readout" aria-live="polite"></p>
+        <p class="fineprint"><span lang="en">A simplified illustration with a one-line recurrence standing in for the real model.</span><span lang="zh-Hant">簡化示意，用一行遞迴式代替真正的模型。</span></p>
+      </div>
+    </section>
+
+    <section class="exhibit" id="trust">
+      <div class="exhibit-text">
+        <h2><span lang="en">What it trusts</span><span lang="zh-Hant">該相信誰</span></h2>
+        <p lang="en">When two sources disagree, the Kalman gain decides whom to listen to, based on how uncertain each one is. Swin-TransKalman writes decoding as this predict-and-update step, and reuses the propagated state as an uncertainty map.</p>
+        <p lang="zh-Hant">兩個來源說法不同時，卡爾曼增益依照各自的不確定度決定要聽誰的。Swin-TransKalman 把解碼寫成這樣的預測與更新，並把一路傳下來的狀態當成不確定度圖。</p>
+        <p class="more"><a href="/swin-tk.html"><span lang="en">Read the Swin-TransKalman page</span><span lang="zh-Hant">看 Swin-TransKalman 的完整介紹</span></a></p>
+      </div>
+      <div class="exhibit-demo">
+        <div class="controls">
+          <label for="noise-r"><span lang="en">How noisy the new evidence is</span><span lang="zh-Hant">新證據有多吵</span></label>
+          <input type="range" id="noise-r" min="5" max="300" value="60" />
+          <label for="noise-p"><span lang="en">How unsure the prior is</span><span lang="zh-Hant">原本的判斷有多不確定</span></label>
+          <input type="range" id="noise-p" min="5" max="300" value="120" />
+        </div>
+        <canvas id="demo-trust" role="img" aria-label="Two bell curves, the prior and the new evidence, and the fused estimate between them"></canvas>
+        <p class="readout" id="trust-readout" aria-live="polite"></p>
+        <p class="fineprint"><span lang="en">The scalar Kalman update, computed live.</span><span lang="zh-Hant">純量卡爾曼更新，當場計算。</span></p>
+      </div>
+    </section>
+
+    <section class="figures" aria-labelledby="figures-title">
+      <h2 id="figures-title"><span lang="en">The numbers, loudly</span><span lang="zh-Hant">數字，大聲講</span></h2>
+      <dl>
+        <div><dt>80.8</dt><dd><span lang="en">% mIoU on Cityscapes, DGM-Net with 53M parameters</span><span lang="zh-Hant">% mIoU，Cityscapes，DGM-Net，5300 萬參數</span></dd></div>
+        <div><dt>5</dt><dd><span lang="en">papers in 2026: three accepted, two journal revisions under review</span><span lang="zh-Hant">篇論文，2026 年：3 篇接受，2 篇期刊修訂審查中</span></dd></div>
+        <div><dt>17.6</dt><dd><span lang="en">% faster CPU inference, MambaPSA inside YOLO26</span><span lang="zh-Hant">% CPU 推論加速，MambaPSA 放進 YOLO26</span></dd></div>
+        <div><dt>3<span class="unit" lang="en">rd</span></dt><dd><span lang="en">in the department, GPA 4.27 out of 4.3</span><span lang="zh-Hant">系排第三，GPA 4.27 / 4.3</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="term" id="terminal" aria-labelledby="term-title">
+      <h2 id="term-title"><span lang="en">Or just ask the machine</span><span lang="zh-Hant">不然直接問機器</span></h2>
+      <div class="term-window">
+        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+        <form class="term-form" id="term-form" autocomplete="off">
+          <label for="term-in" class="term-prompt">visitor@shengweichan:~$</label>
+          <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" />
+        </form>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Commands / 指令">
+        <button type="button" data-cmd="help">help</button>
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="papers">papers</button>
+        <button type="button" data-cmd="numbers">numbers</button>
+        <button type="button" data-cmd="cv">cv</button>
+        <button type="button" data-cmd="contact">contact</button>
+        <button type="button" data-cmd="sudo hire henry">sudo hire henry</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p lang="en">This is the loud version. The papers, the numbers behind them and everything else live on the <a href="/">formal site</a>.</p>
+    <p lang="zh-Hant">這一頁是酷炫版。論文、數據的出處和其他內容都在<a href="/">正式版</a>。</p>
+    <p class="foot-meta">© 2026 <span lang="en">Sheng-Wei Chan</span><span lang="zh-Hant">詹盛惟</span></p>
+  </footer>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d8603a8115674d1faa64c6a0a0fb73eb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

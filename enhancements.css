@@ -242,3 +242,7 @@ html[data-lang="zh"] .news-ticker-track { animation-duration: 48s; }
 /* Lab names link to the lab's own site */
 .profile-card .lab-line a, .timeline .edu-lab a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .profile-card .lab-line a:hover, .timeline .edu-lab a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* Switch to the loud version of the site */
+.topbar nav .nav-cool { padding: 4px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; }
+.topbar nav .nav-cool:hover { background: var(--accent); color: #fff; }
