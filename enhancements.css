@@ -134,6 +134,7 @@ html[data-lang="zh"] .area-data-label { font-family: var(--sans); font-size: 11p
 .work-chips a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font: 500 12px/1.6 var(--mono); color: var(--ink); text-decoration: none; }
 .work-chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section .ongoing-heading.area-subhead { margin: 28px 0 12px; }
+.section h2 + .ongoing-heading.area-subhead { margin-top: 0; }
 .ongoing-block { margin-top: 16px; padding: 18px 24px; border: 1px dashed var(--line); border-radius: 10px; }
 .section .ongoing-heading, .section .about-subhead { margin: 0 0 10px; font: 600 11px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .about-subhead { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; }
