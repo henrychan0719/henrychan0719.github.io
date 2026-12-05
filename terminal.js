@@ -38,8 +38,15 @@
     win.insertBefore(bar, win.firstChild);
 
     // Output is queued and released line by line, so the screen "prints".
-    var queue = [], timer = 0, follow = false;   // follow: keep the newest line in view
-    function show(node) { out.appendChild(node); if (follow) out.scrollTop = out.scrollHeight; }
+    // follow: keep the newest line in view, but never scroll the command that produced it off the
+    // top, so a long answer starts at its first line.
+    var queue = [], timer = 0, follow = false, anchor = null;
+    function show(node) {
+      out.appendChild(node);
+      if (!follow) return;
+      var bottom = out.scrollHeight - out.clientHeight;
+      out.scrollTop = anchor && anchor.parentNode === out ? Math.min(bottom, anchor.offsetTop - out.offsetTop - 12) : bottom;
+    }
     function pump() {
       if (timer) return;
       if (reduceMotion) { while (queue.length) show(queue.shift()); return; }
@@ -106,14 +113,14 @@
     var commands = {
       help: function () {
         table(isZh() ? [
-          ['help', '這份清單'], ['whoami', '這是誰'], ['papers', '論文與專題'],
+          ['help', '這份清單'], ['whoami', '這是誰'], ['research', '我的研究方向'], ['papers', '論文與專題'],
           ['open <名稱>', '打開其中一篇，例如 open dgm-net'],
           ['goto <區塊>', '跳到 research、publications、projects、news、about 或 contact'],
           ['numbers', '數字'], ['cv', '履歷（PDF）'], ['notes', '給學弟妹的推甄心得'], ['contact', '聯絡方式'],
           ['lang en|zh', '切換語言'],
           ['banner', '再看一次開機畫面'], ['clear', '清空畫面']
         ] : [
-          ['help', 'this list'], ['whoami', 'who this is'], ['papers', 'papers and projects'],
+          ['help', 'this list'], ['whoami', 'who this is'], ['research', 'my research directions'], ['papers', 'papers and projects'],
           ['open <name>', 'open one of them, e.g. open dgm-net'],
           ['goto <section>', 'jump to research, publications, projects, news, about or contact'],
           ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['notes', 'admissions notes for juniors (Chinese)'], ['contact', 'how to reach me'],
@@ -142,17 +149,37 @@
         say('Jumping to ' + key + '…', '跳到 ' + key + '…');
         if (target) setTimeout(function () { target.scrollIntoView(); }, 300); else go('/#' + key);
       },
+      research: function () {
+        var groups = isZh() ? [
+          ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA, YOLO-CFR / LDS']]],
+          ['近期研究', [['電路設計布局最佳化', 'Ganana-IC'], ['三維重建', 'SKF-VGGT'], ['異常檢測', ''], ['生醫訊號與序列資料', '']]],
+          ['進行中的研究', [['語意分割', 'ADM-Net'], ['三維語意分割', 'Scene-SSM']]]
+        ] : [
+          ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA, YOLO-CFR / LDS']]],
+          ['Recent research', [['Circuit Design Layout Optimization', 'Ganana-IC'], ['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', ''], ['Biomedical Signals & Sequential Data', '']]],
+          ['In progress', [['Semantic Segmentation', 'ADM-Net'], ['3D Semantic Segmentation', 'Scene-SSM']]]
+        ];
+        var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
+        say('Deep learning model design, starting from computer vision.', '從電腦視覺出發的深度學習模型設計。');
+        groups.forEach(function (g) {
+          gap(); line(g[0], 'h');
+          g[1].forEach(function (r) {
+            if (narrow || !r[1]) { line('  ' + r[0], 'k'); if (r[1]) line('    ' + r[1]); }
+            else kv('  ' + r[0], r[1], width);
+          });
+        });
+        gap();
+        say('Type goto research for the full descriptions.', '輸入 goto research 看完整說明。');
+      },
       numbers: function () {
         table(isZh() ? [
-          ['80.8', '% mIoU，Cityscapes — DGM-Net，5300 萬參數'],
           ['5', '篇論文，2026 年 — 3 篇接受，2 篇期刊修訂審查中'],
-          ['17.6', '% CPU 推論加速 — MambaPSA 放進 YOLO26'],
-          ['第 3', '系排 — GPA 4.27 / 4.3']
+          ['第 3', '系排 — GPA 4.27 / 4.3'],
+          ['880', '分，多益（TOEIC）']
         ] : [
-          ['80.8', '% mIoU on Cityscapes — DGM-Net, 53M parameters'],
           ['5', 'papers in 2026 — 3 accepted, 2 journal revisions under review'],
-          ['17.6', '% faster CPU inference — MambaPSA inside YOLO26'],
-          ['3rd', 'in the department — GPA 4.27 / 4.3']
+          ['3rd', 'in the department — GPA 4.27 / 4.3'],
+          ['880', 'TOEIC score']
         ], 7);
       },
       cv: function () { linkLine(t('CV, two pages: ', '履歷，兩頁：'), 'Sheng-Wei-Chan-Academic-CV.pdf', '/reports/Sheng-Wei-Chan-Academic-CV.pdf'); },
@@ -166,7 +193,7 @@
       },
       banner: function () { banner(); },
       ls: function () { line('papers/  projects/  cv.pdf  notes.html'); },
-      clear: function () { queue.length = 0; out.textContent = ''; },
+      clear: function () { queue.length = 0; anchor = null; out.textContent = ''; },
       sudo: function (arg) {
         if ((arg || '').toLowerCase().trim() === 'contact') {
           line('[sudo] password for visitor: ********');
@@ -177,14 +204,14 @@
         }
       }
     };
-    var VISIBLE = ['help', 'whoami', 'papers', 'open', 'goto', 'numbers', 'cv', 'notes', 'contact', 'lang', 'banner', 'clear', 'sudo'];
+    var VISIBLE = ['help', 'whoami', 'research', 'papers', 'open', 'goto', 'numbers', 'cv', 'notes', 'contact', 'lang', 'banner', 'clear', 'sudo'];
     var TAKES_ARG = { open: 1, goto: 1, lang: 1, sudo: 1 };
 
     function run(raw) {
       var text = raw.trim();
       if (!text) return;
       follow = true;
-      line(text, 'echo');
+      anchor = line(text, 'echo');
       history.push(text); hIndex = history.length;
       var parts = text.split(/\s+/), name = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
       if (Object.prototype.hasOwnProperty.call(commands, name)) commands[name](arg);
