@@ -180,4 +180,14 @@
     }, { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
     document.querySelectorAll('main.content > section[id]').forEach(function (section) { sectionObserver.observe(section); });
   }
+
+  // Admissions archive: open the collapsed list when a link or the URL hash points at it.
+  var archiveDetails = document.querySelector('.archive-details');
+  if (archiveDetails) {
+    var openArchive = function () { archiveDetails.open = true; };
+    document.querySelectorAll('a[href="#admissions-archive"]').forEach(function (link) {
+      link.addEventListener('click', openArchive);
+    });
+    if (location.hash === '#admissions-archive') openArchive();
+  }
 })();

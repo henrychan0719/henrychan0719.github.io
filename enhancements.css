@@ -40,13 +40,6 @@ html:not(.js) [data-copy-value], html:not(.js) [data-copy-target], html:not(.js)
 .paper-figure > a[data-enlarge] { display: block; cursor: zoom-in; }
 .paper-page img { max-width: 100%; height: auto; }
 
-/* Keep the sidebar pinned on laptop-height screens by compacting it; only very short windows unpin it. */
-@media (max-height: 820px) and (min-width: 981px) {
-  .profile-img { width: 124px; height: 124px; margin-bottom: 14px; }
-  .profile-card .social-list { margin-top: 14px; padding-top: 10px; }
-  .profile-card .social-list li { margin: 7px 0; }
-}
-@media (max-height: 640px) and (min-width: 981px) { .profile-card { position: static; } }
 .nowrap { white-space: nowrap; }
 @media (max-width: 1100px) { .page { gap: 36px; grid-template-columns: 230px minmax(0, 1fr); } }
 @media (max-width: 980px) {
@@ -99,7 +92,7 @@ html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size:
 .news-archive .news-box { margin-top: 12px; }
 #news .news-box { max-height: none; overflow: visible; }
 @media print {
-  .news-archive > :not(summary) { display: block; }
+  .news-archive > :not(summary), .archive-details > :not(summary) { display: block; }
 }
 
 /* Inline SVG icons (replacing the Font Awesome web font). */
@@ -185,6 +178,18 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 .archive-status { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .declined-tag { display: inline-block; padding: 0 6px; border: 1px solid #efb3ab; border-radius: 3px; background: #fff6f5; color: #b42318; font: 600 11px/1.65 var(--sans); }
 .enrolling-tag { display: inline-block; padding: 0 6px; border: 1px solid #b9c6f1; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font: 600 11px/1.65 var(--sans); }
+.archive-summary { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.archive-summary p { margin: 0; }
+.archive-chosen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.archive-summary .archive-counts { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.archive-details { margin-top: 12px; }
+.archive-details > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.archive-details:not([open]) .when-open, .archive-details[open] .when-closed { display: none; }
+.archive-details .archive-grid { margin-top: 12px; }
+.archive-school li.is-chosen .archive-program { font-weight: 600; color: var(--ink); }
+.timeline .edu-archive-link { margin-top: 8px; font-size: 12.5px; }
+.timeline .edu-archive-link a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.timeline .edu-archive-link a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* News ticker (marquee) above the top bar. It keeps moving even with reduced-motion
    settings, as requested; hovering pauses it so the links can be clicked. */
@@ -208,3 +213,24 @@ html[data-lang="zh"] .news-ticker-track { animation-duration: 48s; }
 }
 @media (max-width: 800px) { .news-ticker-label { padding-left: 20px; } .news-ticker-group i { padding: 0 18px; } }
 @media print { .news-ticker { display: none; } }
+
+/* Sidebar: second role block for the incoming master's program */
+.profile-card .next-role { margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line); }
+
+/* Keep the sidebar pinned on laptop-height screens by compacting it in steps; only very short windows unpin it.
+   Each step is sized so the whole card (both role blocks and every link) stays inside the viewport. */
+@media (max-height: 959px) and (min-width: 981px) {
+  .profile-img { width: 124px; height: 124px; margin-bottom: 14px; }
+  .profile-card .social-list { margin-top: 14px; padding-top: 10px; }
+  .profile-card .social-list li { margin: 7px 0; }
+}
+@media (max-height: 879px) and (min-width: 981px) {
+  .profile-card .social-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 16px; }
+  .profile-card .social-list li { margin: 0; font-size: 12.5px; }
+  .profile-card .social-list li:first-child { display: none; }
+}
+@media (max-height: 749px) and (min-width: 981px) {
+  .profile-img { width: 84px; height: 84px; margin-bottom: 10px; }
+  .profile-card .next-role { margin-top: 10px; padding-top: 9px; }
+}
+@media (max-height: 699px) and (min-width: 981px) { .profile-card { position: static; } }
