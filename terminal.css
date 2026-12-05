@@ -1,12 +1,9 @@
-/* The site terminal: shared by the homepage ("Ask the machine") and /cool.
-   It keeps its own dark look on both, like a screen set into the page.
-   Colours: phosphor green for output, and the site's reading-order ramp
-   (blue -> teal -> yellow) for the top edge and the start-up banner. */
+/* The site terminal ("Ask the machine" on the homepage).
+   It keeps its own dark look, like a screen set into the page.
+   Colours: phosphor green for output, and a blue -> teal -> yellow ramp
+   for the top edge and the start-up banner. */
 .term-window { position: relative; max-width: 920px; border: 1px solid #1e3a2a; border-radius: 10px; background: #020503 linear-gradient(90deg, #5b7cff, #2fe3c5, #ffe45c) 0 0 / 100% 2px no-repeat; color: #7dffa5; font: 400 14.5px/1.7 "IBM Plex Mono", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-monospace, monospace; letter-spacing: 0; text-align: left; text-shadow: 0 0 7px rgba(125, 255, 165, 0.28); overflow: hidden; box-shadow: 0 14px 30px -22px rgba(2, 5, 3, 0.6); transition: border-color 0.2s, box-shadow 0.2s; }
 .term-window:focus-within { border-color: #7dffa5; box-shadow: 0 0 0 1px rgba(125, 255, 165, 0.25), 0 14px 30px -22px rgba(2, 5, 3, 0.6); }
-/* On the dark /cool page the screen throws light onto the page around it. */
-[data-terminal="cool"] .term-window { box-shadow: 0 18px 50px -24px rgba(47, 227, 197, 0.45); }
-[data-terminal="cool"] .term-window:focus-within { box-shadow: 0 0 0 1px rgba(125, 255, 165, 0.25), 0 18px 60px -20px rgba(47, 227, 197, 0.6); }
 /* Scanlines and a soft vignette. Purely decorative, never in the way of a click. */
 .term-window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.42) 100%); }
 .term-window ::selection { background: #7dffa5; color: #020503; text-shadow: none; }

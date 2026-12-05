@@ -1,5 +1,5 @@
-/* The site terminal. It starts itself on any element marked data-terminal="formal" or
-   data-terminal="cool", and answers in whichever language the page is showing. */
+/* The site terminal ("Ask the machine" on the homepage). It starts itself on any element
+   marked data-terminal, and answers in whichever language the page is showing. */
 (function () {
   'use strict';
 
@@ -23,7 +23,6 @@
   var BANNERS = [["   _____ __                         _       __     _    ________              ", "  / ___// /_  ___  ____  ____ _    | |     / /__  (_)  / ____/ /_  ____ _____ ", "  \\__ \\/ __ \\/ _ \\/ __ \\/ __ `/____| | /| / / _ \\/ /  / /   / __ \\/ __ `/ __ \\", " ___/ / / / /  __/ / / / /_/ /_____/ |/ |/ /  __/ /  / /___/ / / / /_/ / / / /", "/____/_/ /_/\\___/_/ /_/\\__, /      |__/|__/\\___/_/   \\____/_/ /_/\\__,_/_/ /_/ ", "                      /____/                                                  "], ["   ______                    _      __    _   _______           ", "  / __/ /  ___ ___  ___ ____| | /| / /__ (_) / ___/ /  ___ ____ ", " _\\ \\/ _ \\/ -_) _ \\/ _ `/___/ |/ |/ / -_) / / /__/ _ \\/ _ `/ _ \\", "/___/_//_/\\__/_//_/\\_, /    |__/|__/\\__/_/  \\___/_//_/\\_,_/_//_/", "                  /___/                                         "], ["   ______       ________", "  / ___/ |     / / ____/", "  \\__ \\| | /| / / /     ", " ___/ /| |/ |/ / /___   ", "/____/ |__/|__/\\____/   "]];
 
   function init(box) {
-    var onFormal = box.dataset.terminal === 'formal';
     var win = box.querySelector('.term-window'), out = box.querySelector('.term-out');
     var form = box.querySelector('.term-form'), input = form && form.querySelector('input');
     if (!win || !out || !form || !input) return;
@@ -111,14 +110,14 @@
           ['open <名稱>', '打開其中一篇，例如 open dgm-net'],
           ['goto <區塊>', '跳到 research、publications、projects、news、about 或 contact'],
           ['numbers', '數字'], ['cv', '履歷（PDF）'], ['notes', '給學弟妹的推甄心得'], ['contact', '聯絡方式'],
-          ['lang en|zh', '切換語言'], onFormal ? ['cool', '這個網站的酷炫版'] : ['formal', '回正式版'],
+          ['lang en|zh', '切換語言'],
           ['banner', '再看一次開機畫面'], ['clear', '清空畫面']
         ] : [
           ['help', 'this list'], ['whoami', 'who this is'], ['papers', 'papers and projects'],
           ['open <name>', 'open one of them, e.g. open dgm-net'],
           ['goto <section>', 'jump to research, publications, projects, news, about or contact'],
           ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['notes', 'admissions notes for juniors (Chinese)'], ['contact', 'how to reach me'],
-          ['lang en|zh', 'switch language'], onFormal ? ['cool', 'the loud version of this site'] : ['formal', 'back to the formal site'],
+          ['lang en|zh', 'switch language'],
           ['banner', 'show the start-up screen again'], ['clear', 'clear the screen']
         ]);
       },
@@ -139,7 +138,7 @@
       goto: function (arg) {
         var key = (arg || '').toLowerCase();
         if (SECTIONS.indexOf(key) < 0) { line(t('Use goto with one of: ', '用法：goto 加上其中一個：') + SECTIONS.join(', '), 'warn'); return; }
-        var target = onFormal && document.getElementById(key);
+        var target = document.getElementById(key);
         say('Jumping to ' + key + '…', '跳到 ' + key + '…');
         if (target) setTimeout(function () { target.scrollIntoView(); }, 300); else go('/#' + key);
       },
@@ -165,14 +164,6 @@
         button.click();
         say('Language set to English.', '語言已切換為中文。');
       },
-      cool: function () {
-        if (onFormal) { say('Switching to the loud version…', '切換到酷炫版…'); go('/cool/'); }
-        else say('You are already on the loud version.', '你已經在酷炫版了。');
-      },
-      formal: function () {
-        if (onFormal) say('You are already on the formal site.', '你已經在正式版了。');
-        else { say('Going back to the formal site…', '回正式版…'); go('/'); }
-      },
       banner: function () { banner(); },
       ls: function () { line('papers/  projects/  cv.pdf  notes.html'); },
       clear: function () { queue.length = 0; out.textContent = ''; },
@@ -186,8 +177,7 @@
         }
       }
     };
-    commands.exit = commands.formal;
-    var VISIBLE = ['help', 'whoami', 'papers', 'open', 'goto', 'numbers', 'cv', 'notes', 'contact', 'lang', onFormal ? 'cool' : 'formal', 'banner', 'clear', 'sudo'];
+    var VISIBLE = ['help', 'whoami', 'papers', 'open', 'goto', 'numbers', 'cv', 'notes', 'contact', 'lang', 'banner', 'clear', 'sudo'];
     var TAKES_ARG = { open: 1, goto: 1, lang: 1, sudo: 1 };
 
     function run(raw) {
