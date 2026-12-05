@@ -1,5 +1,6 @@
-/* The site terminal ("Ask the machine" on the homepage). It starts itself on any element
-   marked data-terminal, and answers in whichever language the page is showing. */
+/* The site terminal ("Ask the machine"). It starts itself on any element marked data-terminal
+   and answers in whichever language the page is showing. On the homepage it lives in a dock:
+   a launcher in the bottom-right corner that opens the terminal as a panel. */
 (function () {
   'use strict';
 
@@ -36,6 +37,26 @@
       + '<span class="term-keys"><span><kbd>Tab</kbd> <span lang="en">completes</span><span lang="zh-Hant">補全</span></span>'
       + '<span><kbd>↑</kbd><kbd>↓</kbd> <span lang="en">history</span><span lang="zh-Hant">歷史</span></span></span>';
     win.insertBefore(bar, win.firstChild);
+
+    // Dock: the launcher opens the panel, the close button or Esc puts it away again.
+    var launch = box.querySelector('.term-launch'), panel = box.querySelector('.term-panel'), hide = null;
+    if (launch && panel) {
+      var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+      var close = document.createElement('button');
+      close.type = 'button'; close.className = 'term-close'; close.setAttribute('aria-label', 'Close / 關閉'); close.textContent = '×';
+      bar.appendChild(close);
+      hide = function (returnFocus) {
+        panel.hidden = true; launch.hidden = false; launch.setAttribute('aria-expanded', 'false');
+        if (returnFocus) launch.focus();
+      };
+      launch.addEventListener('click', function () {
+        panel.hidden = false; launch.hidden = true; launch.setAttribute('aria-expanded', 'true');
+        boot();
+        if (!touch) input.focus({ preventScroll: true });   // on a phone, wait for a tap before raising the keyboard
+      });
+      close.addEventListener('click', function () { hide(true); });
+      panel.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(true); });
+    }
 
     // Output is queued and released line by line, so the screen "prints".
     // follow: keep the newest line in view, but never scroll the command that produced it off the
@@ -147,7 +168,7 @@
         if (SECTIONS.indexOf(key) < 0) { line(t('Use goto with one of: ', '用法：goto 加上其中一個：') + SECTIONS.join(', '), 'warn'); return; }
         var target = document.getElementById(key);
         say('Jumping to ' + key + '…', '跳到 ' + key + '…');
-        if (target) setTimeout(function () { target.scrollIntoView(); }, 300); else go('/#' + key);
+        if (target) setTimeout(function () { if (hide) hide(false); target.scrollIntoView(); }, 300); else go('/#' + key);
       },
       research: function () {
         var groups = isZh() ? [
@@ -255,7 +276,8 @@
     // Start up the first time the terminal is actually on screen.
     var booted = false;
     function boot() { if (!booted) { booted = true; banner(); } }
-    if ('IntersectionObserver' in window) {
+    if (launch && panel) { /* the dock starts up when it is first opened */ }
+    else if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { io.disconnect(); boot(); }
       }, { threshold: 0.2 });

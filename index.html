@@ -77,9 +77,9 @@
   }
   </script>
   <link rel="stylesheet" href="enhancements.css?v=20261206a" />
-  <link rel="stylesheet" href="terminal.css?v=20261206c" />
+  <link rel="stylesheet" href="terminal.css?v=20261206d" />
   <script src="site.js?v=20261205a" defer></script>
-  <script src="terminal.js?v=20261206c" defer></script>
+  <script src="terminal.js?v=20261206d" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -657,27 +657,6 @@
         <div class="contact-actions"><a class="hero-btn primary" href="mailto:henrychan940719@gmail.com"><span lang="en">Send an email</span><span lang="zh-Hant">寄信聯絡</span></a><button class="text-button" type="button" data-copy-value="henrychan940719@gmail.com"><span lang="en">Copy email address</span><span lang="zh-Hant">複製電子郵件地址</span></button></div>
       </section>
 
-      <section id="ask" class="section term-section" data-terminal="formal">
-        <h2><span lang="en">Ask the machine</span><span lang="zh-Hant">問機器</span></h2>
-        <p class="section-note"><span lang="en">Everything on this site, by command. Type help to start, or tap a command.</span><span lang="zh-Hant">用指令查這個網站上的東西。輸入 help 開始，或直接點指令。</span></p>
-        <div class="term-window">
-          <div class="term-out" role="log" aria-live="polite"></div>
-          <form class="term-form" autocomplete="off">
-            <label for="term-in" class="term-prompt">visitor@shengweichan:~$</label>
-            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" />
-          </form>
-        </div>
-        <div class="term-chips" role="group" aria-label="Commands / 指令">
-          <button type="button" data-cmd="help">help</button>
-          <button type="button" data-cmd="whoami">whoami</button>
-          <button type="button" data-cmd="research">research</button>
-          <button type="button" data-cmd="papers">papers</button>
-          <button type="button" data-cmd="numbers">numbers</button>
-          <button type="button" data-cmd="cv">cv</button>
-          <button type="button" data-cmd="contact">contact</button>
-          <button type="button" data-cmd="sudo contact">sudo contact</button>
-        </div>
-      </section>
 
       <!-- Graduate admissions archive -->
       <section id="admissions-archive" class="section">
@@ -760,6 +739,33 @@
       </footer>
 
     </main>
+  </div>
+
+  <!-- Ask the machine: a launcher in the corner that opens the site terminal -->
+  <div class="term-dock" data-terminal="dock">
+    <button type="button" class="term-launch" aria-expanded="false" aria-controls="term-panel">
+      <span class="term-launch-icon" aria-hidden="true">&gt;<span class="term-caret">_</span></span>
+      <span class="term-launch-label"><span lang="en">Ask the machine</span><span lang="zh-Hant">問機器</span></span>
+    </button>
+    <div class="term-panel" id="term-panel" role="dialog" aria-label="Ask the machine / 問機器" hidden>
+      <div class="term-window">
+        <div class="term-out" role="log" aria-live="polite"></div>
+        <form class="term-form" autocomplete="off">
+          <label for="term-in" class="term-prompt">visitor@shengweichan:~$</label>
+          <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" />
+        </form>
+        <div class="term-chips" role="group" aria-label="Commands / 指令">
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="research">research</button>
+          <button type="button" data-cmd="papers">papers</button>
+          <button type="button" data-cmd="numbers">numbers</button>
+          <button type="button" data-cmd="cv">cv</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="sudo contact">sudo contact</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d8603a8115674d1faa64c6a0a0fb73eb"}'></script><!-- End Cloudflare Web Analytics -->
