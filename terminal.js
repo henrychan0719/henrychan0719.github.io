@@ -16,7 +16,7 @@
     'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
     'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-    'swin-tk': ['Swin-TransKalman', 'journal manuscript, to be submitted', '期刊稿件，準備投稿'],
+    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中'],
     'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
   };
   var SECTIONS = ['research', 'publications', 'projects', 'news', 'about', 'contact'];
@@ -117,13 +117,13 @@
         kv('name', '詹盛惟（Sheng-Wei Chan）', 9);
         kv('now', '淡江大學電機系，前瞻性混合作業型系統實驗室', 9);
         kv('next', '陽明交大數據所，資料智慧實驗室，2027 年 9 月起', 9);
-        kv('papers', '3 篇接受，2 篇期刊修訂審查中', 9);
+        kv('papers', '3 篇接受，2 篇期刊修訂審查中，1 篇投稿中', 9);
         kv('studies', '深度學習模型設計，從電腦視覺出發', 9);
       } else {
         kv('name', 'Sheng-Wei Chan (詹盛惟)', 9);
         kv('now', 'Tamkang University, Advanced Mixed Operating System Lab', 9);
         kv('next', 'NYCU, Data Intelligence Lab, from September 2027', 9);
-        kv('papers', '3 accepted, 2 in journal revision', 9);
+        kv('papers', '3 accepted, 2 in journal revision, 1 submitted', 9);
         kv('studies', 'deep learning model design, starting from computer vision', 9);
       }
       gap();
@@ -194,11 +194,11 @@
       },
       numbers: function () {
         table(isZh() ? [
-          ['5', '篇論文，2026 年 — 3 篇接受，2 篇期刊修訂審查中'],
+          ['6', '篇論文，2026 年 — 3 篇接受，2 篇期刊修訂審查中，1 篇投稿中'],
           ['第 3', '系排 — GPA 4.27 / 4.3'],
           ['880', '分，多益（TOEIC）']
         ] : [
-          ['5', 'papers in 2026 — 3 accepted, 2 journal revisions under review'],
+          ['6', 'papers in 2026 — 3 accepted, 2 journal revisions under review, 1 submitted'],
           ['3rd', 'in the department — GPA 4.27 / 4.3'],
           ['880', 'TOEIC score']
         ], 7);
