@@ -16,10 +16,10 @@
     'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
     'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine (PESM), submitted', 'Physical and Engineering Sciences in Medicine（PESM），投稿中'],
+    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中'],
     'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
   };
-  var SECTIONS = ['research', 'publications', 'projects', 'news', 'about', 'contact'];
+  var SECTIONS = ['research', 'news', 'publications', 'projects', 'about', 'contact'];
   // The name as ASCII art (figlet "slant"), widest first; the terminal picks the one that fits.
   var BANNERS = [["   _____ __                         _       __     _    ________              ", "  / ___// /_  ___  ____  ____ _    | |     / /__  (_)  / ____/ /_  ____ _____ ", "  \\__ \\/ __ \\/ _ \\/ __ \\/ __ `/____| | /| / / _ \\/ /  / /   / __ \\/ __ `/ __ \\", " ___/ / / / /  __/ / / / /_/ /_____/ |/ |/ /  __/ /  / /___/ / / / /_/ / / / /", "/____/_/ /_/\\___/_/ /_/\\__, /      |__/|__/\\___/_/   \\____/_/ /_/\\__,_/_/ /_/ ", "                      /____/                                                  "], ["   ______                    _      __    _   _______           ", "  / __/ /  ___ ___  ___ ____| | /| / /__ (_) / ___/ /  ___ ____ ", " _\\ \\/ _ \\/ -_) _ \\/ _ `/___/ |/ |/ / -_) / / /__/ _ \\/ _ `/ _ \\", "/___/_//_/\\__/_//_/\\_, /    |__/|__/\\__/_/  \\___/_//_/\\_,_/_//_/", "                  /___/                                         "], ["   ______       ________", "  / ___/ |     / / ____/", "  \\__ \\| | /| / / /     ", " ___/ /| |/ |/ / /___   ", "/____/ |__/|__/\\____/   "]];
 
@@ -136,14 +136,14 @@
         table(isZh() ? [
           ['help', '這份清單'], ['whoami', '這是誰'], ['research', '我的研究方向'], ['papers', '論文與專題'],
           ['open <名稱>', '打開其中一篇，例如 open dgm-net'],
-          ['goto <區塊>', '跳到 research、publications、projects、news、about 或 contact'],
+          ['goto <區塊>', '跳到 research、news、publications、projects、about 或 contact'],
           ['numbers', '數字'], ['cv', '履歷（PDF）'], ['notes', '給學弟妹的推甄心得'], ['contact', '聯絡方式'],
           ['lang en|zh', '切換語言'],
           ['banner', '再看一次開機畫面'], ['clear', '清空畫面']
         ] : [
           ['help', 'this list'], ['whoami', 'who this is'], ['research', 'my research directions'], ['papers', 'papers and projects'],
           ['open <name>', 'open one of them, e.g. open dgm-net'],
-          ['goto <section>', 'jump to research, publications, projects, news, about or contact'],
+          ['goto <section>', 'jump to research, news, publications, projects, about or contact'],
           ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['notes', 'admissions notes for juniors (Chinese)'], ['contact', 'how to reach me'],
           ['lang en|zh', 'switch language'],
           ['banner', 'show the start-up screen again'], ['clear', 'clear the screen']
