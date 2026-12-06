@@ -16,7 +16,7 @@
     'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
     'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中'],
+    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine (PESM), submitted', 'Physical and Engineering Sciences in Medicine（PESM），投稿中'],
     'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
   };
   var SECTIONS = ['research', 'publications', 'projects', 'news', 'about', 'contact'];
