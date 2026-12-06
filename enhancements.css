@@ -243,3 +243,16 @@ html[data-lang="zh"] .news-ticker-track { animation-duration: 48s; }
 .profile-card .lab-line a:hover, .timeline .edu-lab a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* Switch to the loud version of the site */
+
+/* Project tables with more than three columns: the highlighted column is marked, not "the last one". */
+.project-data.wide-data tbody td:last-child { background: none; color: inherit; font-weight: inherit; }
+.project-data.wide-data tbody td.hl { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.project-data.wide-data th, .project-data.wide-data td { padding: 10px 12px; }
+.project-data.wide-data thead th { white-space: normal; vertical-align: bottom; letter-spacing: 0.04em; }
+.project-data.wide-data tbody th { white-space: normal; min-width: 150px; }
+.project-data.wide-data th:first-child, .project-data.wide-data td:first-child { padding-left: 18px; }
+/* Two small figures side by side */
+.figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin-top: 32px; }
+.figure-pair .paper-figure { margin: 0; }
+@media (max-width: 760px) { .figure-pair { grid-template-columns: minmax(0, 1fr); } }
+.paper-section .paper-figure + p, .paper-section .figure-pair + p { margin-top: 24px; }

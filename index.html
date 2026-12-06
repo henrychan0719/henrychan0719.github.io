@@ -76,10 +76,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261206a" />
+  <link rel="stylesheet" href="enhancements.css?v=20261207a" />
   <link rel="stylesheet" href="terminal.css?v=20261206d" />
   <script src="site.js?v=20261205a" defer></script>
-  <script src="terminal.js?v=20261206d" defer></script>
+  <script src="terminal.js?v=20261207a" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -233,7 +233,7 @@
             <p lang="en">3D multi-organ segmentation with Transformer encoders and a Kalman-style decoder that also outputs uncertainty maps.</p>
             <p lang="zh-Hant">以 Transformer 編碼器與卡爾曼式解碼器進行三維多器官分割，並同時輸出不確定度圖。</p>
             <p class="area-data"><span class="area-data-label"><span lang="en">Benchmarks</span><span lang="zh-Hant">資料集</span></span>FLARE22</p>
-            <p class="area-data"><span class="area-data-label"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件</span></span><span lang="en">In preparation for <em>Physical and Engineering Sciences in Medicine</em></span><span lang="zh-Hant">準備中，預計投稿 <em>Physical and Engineering Sciences in Medicine</em></span></p>
+            <p class="area-data"><span class="area-data-label"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件</span></span><span lang="en">Completed; to be submitted to <em>Physical and Engineering Sciences in Medicine</em></span><span lang="zh-Hant">已完成，預計投稿 <em>Physical and Engineering Sciences in Medicine</em></span></p>
             <div class="work-chips">
               <a href="swin-tk.html">Swin-TransKalman</a>
             </div>
@@ -532,17 +532,17 @@
         <div class="capstone-grid">
           <article class="project-entry">
             <a class="project-thumbnail" href="swin-tk.html" aria-label="Swin-TransKalman">
-              <img width="1158" height="537" src="assets/projects/swin-tk-architecture.webp" alt="Swin-TK: hierarchical encoder, five-stage feature and positive-state decoder, and dual outputs" loading="lazy" />
+              <img width="1158" height="614" src="assets/projects/swin-tk-thumb.webp" alt="Swin-TK: the SwinUNETR encoder with a Kalman-filter decoder that carries a feature state and a variance, giving a segmentation and an uncertainty map" loading="lazy" />
             </a>
             <div class="project-entry-body">
               <p class="project-kicker"><span>01</span> <span lang="en">Multi-organ segmentation &amp; uncertainty</span><span lang="zh-Hant">多器官分割與不確定度</span></p>
               <h3><a href="swin-tk.html">Swin-TransKalman</a></h3>
-              <p class="project-full-title"><span lang="en">A Kalman Style Decoder with Uncertainty Quantification for Abdominal Multi Organ Segmentation</span><span lang="zh-Hant">Swin TransKalman 具不確定性量化之卡爾曼濾波解碼器於腹部多器官分割</span></p>
-              <p lang="en">Propagate features and a positive state through a Kalman-style decoder, producing both multi-organ masks and an uncertainty map for ranking segmentation errors.</p><p lang="zh-Hant">以卡爾曼式解碼器同步傳播特徵與正值狀態，輸出多器官分割及可排序錯誤位置的不確定度圖。</p>
-              <div class="project-metrics"><div><strong>0.8755</strong><span><span lang="en">Mean DSC · 5 folds</span><span lang="zh-Hant">五折平均 DSC</span></span></div><div><strong>0.9063</strong><span><span lang="en">Mean surface Dice (NSD)</span><span lang="zh-Hant">平均表面重疊係數 NSD</span></span></div></div>
+              <p class="project-full-title"><span lang="en">A Kalman-filter decoder for abdominal multi-organ segmentation in CT</span><span lang="zh-Hant">用於腹部 CT 多器官分割的卡爾曼濾波解碼器</span></p>
+              <p lang="en">Replace the concatenation decoder of SwinUNETR with Kalman-filter fusion blocks that weigh upsampled context against skip detail voxel by voxel, and read out the propagated variance as an uncertainty map. Journal manuscript completed.</p><p lang="zh-Hant">把 SwinUNETR 的串接解碼器換成卡爾曼濾波融合區塊，逐體素衡量上採樣語意與跳接細節，並把傳遞下來的變異數讀出成不確定度圖。期刊稿件已完成。</p>
+              <div class="project-metrics"><div><strong>0.8750</strong><span><span lang="en">Mean DSC · 5 folds</span><span lang="zh-Hant">五折平均 DSC</span></span></div><div><strong>0.9043</strong><span><span lang="en">Mean surface Dice (NSD)</span><span lang="zh-Hant">平均表面重疊係數 NSD</span></span></div></div>
               <div class="project-card-links">
                 <a href="swin-tk.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">→</span></a>
-                <a href="reports/swin-tk-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
+                <a href="reports/swin-transkalman-manuscript.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件全文</span> <span class="file-format">PDF</span></a>
               </div>
             </div>
           </article>
@@ -734,7 +734,7 @@
 
       <footer>
         <p><span lang="en">© 2026 Sheng-Wei Chan.</span><span lang="zh-Hant">© 2026 詹盛惟。</span></p>
-        <p><span lang="en">Last updated December 6, 2026.</span><span lang="zh-Hant">最後更新：2026 年 12 月 6 日。</span></p>
+        <p><span lang="en">Last updated December 7, 2026.</span><span lang="zh-Hant">最後更新：2026 年 12 月 7 日。</span></p>
         <a href="#home" class="back-top"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a>
       </footer>
 

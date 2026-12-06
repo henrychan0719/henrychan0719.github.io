@@ -16,7 +16,7 @@
     'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
     'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-    'swin-tk': ['Swin-TransKalman', 'capstone project', '專題'],
+    'swin-tk': ['Swin-TransKalman', 'journal manuscript, to be submitted', '期刊稿件，準備投稿'],
     'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
   };
   var SECTIONS = ['research', 'publications', 'projects', 'news', 'about', 'contact'];
