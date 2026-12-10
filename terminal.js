@@ -137,14 +137,14 @@
           ['help', '這份清單'], ['whoami', '這是誰'], ['research', '我的研究方向'], ['papers', '論文與專題'],
           ['open <名稱>', '打開其中一篇，例如 open dgm-net'],
           ['goto <區塊>', '跳到 research、news、publications、projects、about 或 contact'],
-          ['numbers', '數字'], ['cv', '履歷（PDF）'], ['notes', '給學弟妹的推甄心得'], ['contact', '聯絡方式'],
+          ['numbers', '數字'], ['cv', '履歷（PDF）'], ['contact', '聯絡方式'],
           ['lang en|zh', '切換語言'],
           ['banner', '再看一次開機畫面'], ['clear', '清空畫面']
         ] : [
           ['help', 'this list'], ['whoami', 'who this is'], ['research', 'my research directions'], ['papers', 'papers and projects'],
           ['open <name>', 'open one of them, e.g. open dgm-net'],
           ['goto <section>', 'jump to research, news, publications, projects, about or contact'],
-          ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['notes', 'admissions notes for juniors (Chinese)'], ['contact', 'how to reach me'],
+          ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['contact', 'how to reach me'],
           ['lang en|zh', 'switch language'],
           ['banner', 'show the start-up screen again'], ['clear', 'clear the screen']
         ]);
@@ -204,7 +204,6 @@
         ], 7);
       },
       cv: function () { linkLine(t('CV, two pages: ', '履歷，兩頁：'), 'Sheng-Wei-Chan-Academic-CV.pdf', '/reports/Sheng-Wei-Chan-Academic-CV.pdf'); },
-      notes: function () { linkLine(t('Admissions notes for juniors (in Chinese): ', '給學弟妹的推甄心得：'), 'admissions.html', '/admissions.html'); },
       contact: function () { linkLine(t('Write to ', '來信：'), EMAIL, 'mailto:' + EMAIL); },
       lang: function (arg) {
         var button = (arg === 'en' || arg === 'zh') && document.querySelector('[data-set-lang="' + arg + '"]');
@@ -213,7 +212,7 @@
         say('Language set to English.', '語言已切換為中文。');
       },
       banner: function () { banner(); },
-      ls: function () { line('papers/  projects/  cv.pdf  notes.html'); },
+      ls: function () { line('papers/  projects/  cv.pdf'); },
       clear: function () { queue.length = 0; anchor = null; out.textContent = ''; },
       sudo: function (arg) {
         if ((arg || '').toLowerCase().trim() === 'contact') {
@@ -225,7 +224,7 @@
         }
       }
     };
-    var VISIBLE = ['help', 'whoami', 'research', 'papers', 'open', 'goto', 'numbers', 'cv', 'notes', 'contact', 'lang', 'banner', 'clear', 'sudo'];
+    var VISIBLE = ['help', 'whoami', 'research', 'papers', 'open', 'goto', 'numbers', 'cv', 'contact', 'lang', 'banner', 'clear', 'sudo'];
     var TAKES_ARG = { open: 1, goto: 1, lang: 1, sudo: 1 };
 
     function run(raw) {
