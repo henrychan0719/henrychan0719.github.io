@@ -89,7 +89,6 @@ html[data-lang="zh"] .timeline .edu-level { font-family: var(--sans); font-size:
 /* News archive */
 .news-archive { margin-top: 14px; }
 .news-archive > summary { width: fit-content; cursor: pointer; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.news-archive .news-box { margin-top: 12px; }
 #news .news-box, .paper-section .news-box { max-height: none; overflow: visible; }
 @media print {
   .news-archive > :not(summary), .archive-details > :not(summary) { display: block; }
