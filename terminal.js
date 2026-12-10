@@ -173,11 +173,11 @@
       research: function () {
         var groups = isZh() ? [
           ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['近期研究', [['電路設計布局最佳化', 'Ganana-IC'], ['三維重建', 'SKF-VGGT'], ['異常檢測', ''], ['生醫訊號與序列資料', '研究中']]],
+          ['近期研究', [['電路設計布局最佳化', 'Ganana-IC'], ['三維重建', 'SKF-VGGT'], ['異常檢測', 'DAT'], ['生醫訊號與序列資料', 'ARC-SSM']]],
           ['進行中的研究', [['語意分割', 'ADM-Net'], ['三維語意分割', 'Scene-SSM']]]
         ] : [
           ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['Recent research', [['Circuit Design Layout Optimization', 'Ganana-IC'], ['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', ''], ['Biomedical Signals & Sequential Data', 'ongoing']]],
+          ['Recent research', [['Circuit Design Layout Optimization', 'Ganana-IC'], ['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', 'DAT'], ['Biomedical Signals & Sequential Data', 'ARC-SSM']]],
           ['In progress', [['Semantic Segmentation', 'ADM-Net'], ['3D Semantic Segmentation', 'Scene-SSM']]]
         ];
         var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
