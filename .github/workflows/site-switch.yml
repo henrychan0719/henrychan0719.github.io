@@ -1,0 +1,93 @@
+# 網站開關 / Site switch
+#
+# Turn shengweichan.com on or off from the Actions tab:
+#   Actions → 網站開關 Site switch → Run workflow → online / offline
+# Only accounts with write access to this repository can run it.
+#
+# The current state is kept in the file `site-mode` (online or offline).
+# Every push to main is published according to that state, so editing the
+# site while it is off does not turn it back on.
+
+name: 網站開關 Site switch
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "online = 開啟網站，offline = 關閉網站"
+        required: true
+        type: choice
+        options:
+          - online
+          - offline
+  push:
+    branches: [main]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # record the new state in site-mode
+      pages: write      # deploy to GitHub Pages
+      id-token: write   # required by deploy-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Decide whether the site is on or off
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          REQUESTED: ${{ inputs.mode }}
+        run: |
+          CURRENT="$(tr -d '[:space:]' < site-mode)"
+          if [ "$EVENT" = "workflow_dispatch" ]; then MODE="$REQUESTED"; else MODE="$CURRENT"; fi
+          case "$MODE" in
+            online|offline) ;;
+            *) echo "::error::site-mode must be online or offline, not '$MODE'"; exit 1 ;;
+          esac
+          if [ "$MODE" != "$CURRENT" ]; then
+            echo "$MODE" > site-mode
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site-mode
+            git commit -m "Site switch: $MODE"
+            git push origin HEAD:main
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "online" ]; then STATE="開啟 (online)"; else STATE="關閉 (offline)"; fi
+          echo "### 網站狀態：$STATE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Assemble the files to publish
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          mkdir _site
+          if [ "$MODE" = "online" ]; then
+            git ls-files -z | grep -z -v -E '^(\.github/|offline/|site-mode$|README\.md$)' | xargs -0 cp --parents -t _site
+          else
+            cp offline/index.html _site/index.html
+            cp offline/index.html _site/404.html
+            cp favicon.svg _site/favicon.svg
+          fi
+          echo "Publishing $(find _site -type f | wc -l) files ($MODE)"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
