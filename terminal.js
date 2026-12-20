@@ -118,13 +118,13 @@
         kv('now', '淡江大學電機系，前瞻性混合作業型系統實驗室', 9);
         kv('next', '陽明交大數據所，資料智慧實驗室，2027 年 7 月起', 9);
         kv('papers', '3 篇接受，2 篇期刊修訂審查中，1 篇投稿中', 9);
-        kv('studies', '深度學習模型設計，從電腦視覺出發', 9);
+        kv('studies', '更高效率與精準度的電腦視覺模型設計', 9);
       } else {
         kv('name', 'Sheng-Wei Chan (詹盛惟)', 9);
         kv('now', 'Tamkang University, Advanced Mixed Operating System Lab', 9);
         kv('next', 'NYCU, Data Intelligence Lab, from July 2027', 9);
         kv('papers', '3 accepted, 2 in journal revision, 1 submitted', 9);
-        kv('studies', 'deep learning model design, starting from computer vision', 9);
+        kv('studies', 'more efficient and accurate computer vision models', 9);
       }
       gap();
       say('Type help, or tap a command below.', '輸入 help，或點下面的指令。');
@@ -181,7 +181,7 @@
           ['In progress', [['Semantic Segmentation', 'ADM-Net'], ['3D Semantic Segmentation', 'Scene-SSM']]]
         ];
         var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
-        say('Deep learning model design, starting from computer vision.', '從電腦視覺出發的深度學習模型設計。');
+        say('Designing more efficient and accurate computer vision models.', '更高效率與精準度的電腦視覺模型設計。');
         groups.forEach(function (g) {
           gap(); line(g[0], 'h');
           g[1].forEach(function (r) {
