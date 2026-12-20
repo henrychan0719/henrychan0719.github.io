@@ -122,6 +122,7 @@ html[data-lang="zh"] .hero-statement { font-size: clamp(23px, 2.2vw, 30px); line
 
 /* Research areas: one card per task, plus work in progress */
 .area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.area-grid > .area-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .area-card { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .area-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 19px; line-height: 1.35; color: var(--ink); }
 html[data-lang="zh"] .area-card h3 { line-height: 1.5; }

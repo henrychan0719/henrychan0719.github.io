@@ -76,10 +76,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261207a" />
+  <link rel="stylesheet" href="enhancements.css?v=20261220a" />
   <link rel="stylesheet" href="terminal.css?v=20261206d" />
   <script src="site.js?v=20261205a" defer></script>
-  <script src="terminal.js?v=20261220a" defer></script>
+  <script src="terminal.js?v=20261220b" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -252,15 +252,6 @@
 
         <h3 class="ongoing-heading area-subhead"><span lang="en">Recent research</span><span lang="zh-Hant">近期研究</span></h3>
         <div class="area-grid">
-          <article class="area-card">
-            <h3><span lang="en">Circuit Design Layout Optimization</span><span lang="zh-Hant">電路設計布局最佳化</span></h3>
-            <p lang="en">Device and wire placement shapes a layout's parasitics and the chip's performance, and is still tuned by hand. Deep learning models learn that link and point to what to change.</p>
-            <p lang="zh-Hant">元件與走線怎麼擺會影響寄生效應，進而改變晶片表現，目前多靠工程師憑經驗反覆修改。這個方向讓深度學習模型學習布局與電性表現的關係，協助找出值得調整的地方。</p>
-            <p class="area-data"><span class="area-data-label"><span lang="en">Data</span><span lang="zh-Hant">資料集</span></span>SKY130</p>
-            <div class="work-chips">
-              <span>Ganana-IC</span>
-            </div>
-          </article>
 
           <article class="area-card">
             <h3><span lang="en">3D Reconstruction</span><span lang="zh-Hant">三維重建</span></h3>
@@ -293,21 +284,6 @@
           </article>
         </div>
 
-        <h3 class="ongoing-heading area-subhead"><span lang="en">In progress</span><span lang="zh-Hant">進行中的研究</span></h3>
-        <div class="area-grid">
-          <article class="area-card" id="adm-net">
-            <h3><span lang="en">ADM-Net (Semantic Segmentation)</span><span lang="zh-Hant">ADM-Net（語意分割）</span></h3>
-            <p lang="en">CNNs capture local detail, Mamba long-range context, and each region needs a different mix. ADM-Net, a dual-stream segmentation network, adapts the fusion to local difficulty and keeps a high-resolution path.</p>
-            <p lang="zh-Hant">語意分割中，CNN 擅長局部細節，Mamba 擅長長距離關係，但每個區域需要的比例不同。ADM-Net 以雙流架構依區域難度調整兩者的融合，並保留一條高解析度路徑。</p>
-            <p class="area-data"><span class="area-data-label"><span lang="en">Grant</span><span lang="zh-Hant">計畫</span></span><span lang="en">NSTC Undergraduate Research Grant, 2026.07 – 2027.01</span><span lang="zh-Hant">國科會大專學生研究計畫，2026.07 – 2027.01</span></p>
-          </article>
-
-          <article class="area-card" id="streaming-lidar">
-            <h3><span lang="en">Scene-SSM (3D Semantic Segmentation)</span><span lang="zh-Hant">Scene-SSM（三維語意分割）</span></h3>
-            <p lang="en">LiDAR point clouds arrive frame by frame, and one frame alone carries limited information. Scene-SSM gives streaming semantic segmentation a cross-frame memory, using pose alignment and geometric matching to carry earlier frames forward.</p>
-            <p lang="zh-Hant">LiDAR 點雲是一幀一幀連續進來的，只看單一幀能用的資訊有限。Scene-SSM 為串流點雲語意分割設計跨幀記憶，結合位姿對齊與幾何比對，把先前幾幀的資訊帶到目前這一幀。</p>
-          </article>
-        </div>
       </section>
 
       <!-- News -->
