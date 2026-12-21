@@ -173,10 +173,10 @@
       research: function () {
         var groups = isZh() ? [
           ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['近期研究', [['三維重建', 'SKF-VGGT'], ['異常檢測', 'DAT'], ['生醫訊號分析與處理', 'ARC-SSM']]]
+          ['近期研究', [['三維重建', 'SKF-VGGT'], ['三維串流分割', 'Scene-SSM'], ['異常檢測', 'DAT'], ['生醫訊號分析與處理', 'ARC-SSM']]]
         ] : [
           ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['Recent research', [['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', 'DAT'], ['Biomedical Signal Analysis & Processing', 'ARC-SSM']]]
+          ['Recent research', [['3D Reconstruction', 'SKF-VGGT'], ['3D Streaming Segmentation', 'Scene-SSM'], ['Anomaly Detection', 'DAT'], ['Biomedical Signal Analysis & Processing', 'ARC-SSM']]]
         ];
         var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
         say('Designing more efficient and accurate computer vision models.', '更高效率與精準度的電腦視覺模型設計。');
