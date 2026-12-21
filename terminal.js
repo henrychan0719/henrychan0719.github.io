@@ -150,8 +150,8 @@
         ]);
       },
       whoami: function () {
-        say('Sheng-Wei Chan (詹盛惟)\nFourth-year undergraduate at Tamkang University, Advanced Mixed Operating System Lab.\nIncoming M.S. student at NYCU, Data Intelligence Lab, from July 2027.\nPapers in semantic segmentation, document image binarization, medical image segmentation and edge object detection.\nRecently also anomaly detection, biomedical signals and sequential data, and 3D vision.',
-            '詹盛惟（Sheng-Wei Chan）\n淡江大學電機工程學系四年級，前瞻性混合作業型系統實驗室。\n2027 年 7 月起就讀陽明交大數據科學與工程研究所，資料智慧實驗室。\n論文涵蓋語意分割、文件影像二值化、醫學影像分割與邊緣物件偵測。\n近期也研究異常檢測、生醫訊號與序列資料，以及三維視覺。');
+        say('Sheng-Wei Chan (詹盛惟)\nFourth-year undergraduate at Tamkang University, Advanced Mixed Operating System Lab.\nIncoming M.S. student at NYCU, Data Intelligence Lab, from July 2027.\nPapers in semantic segmentation, document image binarization, medical image segmentation and edge object detection.\nRecently also anomaly detection, biomedical signal analysis and processing, and 3D vision.',
+            '詹盛惟（Sheng-Wei Chan）\n淡江大學電機工程學系四年級，前瞻性混合作業型系統實驗室。\n2027 年 7 月起就讀陽明交大數據科學與工程研究所，資料智慧實驗室。\n論文涵蓋語意分割、文件影像二值化、醫學影像分割與邊緣物件偵測。\n近期也研究異常檢測、生醫訊號分析與處理，以及三維視覺。');
       },
       papers: function () {
         table(Object.keys(PAGES).map(function (k) { return [k, PAGES[k][0] + ' — ' + (isZh() ? PAGES[k][2] : PAGES[k][1])]; }));
@@ -173,10 +173,10 @@
       research: function () {
         var groups = isZh() ? [
           ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['近期研究', [['三維重建', 'SKF-VGGT'], ['異常檢測', 'DAT'], ['生醫訊號與序列資料', 'ARC-SSM']]]
+          ['近期研究', [['三維重建', 'SKF-VGGT'], ['異常檢測', 'DAT'], ['生醫訊號分析與處理', 'ARC-SSM']]]
         ] : [
           ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA, YOLO-CFR / LDS']]],
-          ['Recent research', [['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', 'DAT'], ['Biomedical Signals & Sequential Data', 'ARC-SSM']]]
+          ['Recent research', [['3D Reconstruction', 'SKF-VGGT'], ['Anomaly Detection', 'DAT'], ['Biomedical Signal Analysis & Processing', 'ARC-SSM']]]
         ];
         var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
         say('Designing more efficient and accurate computer vision models.', '更高效率與精準度的電腦視覺模型設計。');
