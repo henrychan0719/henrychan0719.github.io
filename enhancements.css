@@ -176,7 +176,7 @@ html[data-lang="zh"] .section .ongoing-heading, html[data-lang="zh"] .section .a
 .archive-result.interview, .archive-result.waitlist { font-weight: 500; color: var(--muted); }
 .archive-status { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .declined-tag { display: inline-block; padding: 0 6px; border: 1px solid #efb3ab; border-radius: 3px; background: #fff6f5; color: #b42318; font: 600 11px/1.65 var(--sans); }
-.enrolling-tag { display: inline-block; padding: 0 6px; border: 1px solid #b9c6f1; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font: 600 11px/1.65 var(--sans); }
+.enrolling-tag { display: inline-block; padding: 0 6px; border: 1px solid #efb3ab; border-radius: 3px; background: #fff6f5; color: #b42318; font: 600 11px/1.65 var(--sans); }
 .archive-summary { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .archive-summary p { margin: 0; }
 .archive-chosen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); }

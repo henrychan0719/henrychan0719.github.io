@@ -76,10 +76,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261220a" />
+  <link rel="stylesheet" href="enhancements.css?v=20261224a" />
   <link rel="stylesheet" href="terminal.css?v=20261206d" />
   <script src="site.js?v=20261205a" defer></script>
-  <script src="terminal.js?v=20261221b" defer></script>
+  <script src="terminal.js?v=20261224a" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -106,7 +106,6 @@
         <a href="#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
         <a href="#news"><span lang="en">News</span><span lang="zh-Hant">消息</span></a>
         <a href="#publications"><span lang="en">Publications</span><span lang="zh-Hant">論文</span></a>
-        <a href="#projects"><span lang="en">Projects</span><span lang="zh-Hant">專題</span></a>
         <a href="#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
       </nav>
 
@@ -245,7 +244,6 @@
             <p class="area-data"><span class="area-data-label"><span lang="en">Benchmarks</span><span lang="zh-Hant">資料集</span></span>PASCAL VOC 2007+2012</p>
             <div class="work-chips">
               <a href="mambapsa.html">MambaPSA</a>
-              <a href="edge-yolo.html">YOLO-CFR / LDS</a>
             </div>
           </article>
         </div>
@@ -575,45 +573,6 @@
         </p>
       </section>
 
-      <!-- Capstone projects -->
-      <section id="projects" class="section">
-        <h2><span lang="en">Selected Projects</span><span lang="zh-Hant">專題成果</span></h2>
-        <div class="projects-intro"><p lang="en">Two capstone projects in 3D medical image segmentation and edge object detection. Explore the methods, measured results, and complete reports.</p><p lang="zh-Hant">兩項專題聚焦三維醫學影像分割與邊緣物件偵測，整理方法設計、實驗成果與完整報告。</p></div>
-        <div class="capstone-grid">
-          <article class="project-entry">
-            <a class="project-thumbnail" href="swin-tk.html" aria-label="Swin-TransKalman">
-              <img width="1158" height="614" src="assets/projects/swin-tk-thumb.webp" alt="Swin-TK: the SwinUNETR encoder with a Kalman-filter decoder that carries a feature state and a variance, giving a segmentation and an uncertainty map" loading="lazy" />
-            </a>
-            <div class="project-entry-body">
-              <p class="project-kicker"><span>01</span> <span lang="en">Multi-organ segmentation &amp; uncertainty</span><span lang="zh-Hant">多器官分割與不確定度</span></p>
-              <h3><a href="swin-tk.html">Swin-TransKalman</a></h3>
-              <p class="project-full-title"><span lang="en">A Kalman-filter decoder for abdominal multi-organ segmentation in CT</span><span lang="zh-Hant">用於腹部 CT 多器官分割的卡爾曼濾波解碼器</span></p>
-              <p lang="en">Replace the concatenation decoder of SwinUNETR with Kalman-filter fusion blocks that weigh upsampled context against skip detail voxel by voxel, and read out the propagated variance as an uncertainty map. Journal manuscript submitted.</p><p lang="zh-Hant">把 SwinUNETR 的串接解碼器換成卡爾曼濾波融合區塊，逐體素衡量上採樣語意與跳接細節，並把傳遞下來的變異數讀出成不確定度圖。期刊稿件已投稿。</p>
-              <div class="project-metrics"><div><strong>0.8750</strong><span><span lang="en">Mean DSC · 5 folds</span><span lang="zh-Hant">五折平均 DSC</span></span></div><div><strong>0.9043</strong><span><span lang="en">Mean surface Dice (NSD)</span><span lang="zh-Hant">平均表面重疊係數 NSD</span></span></div></div>
-              <div class="project-card-links">
-                <a href="swin-tk.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">→</span></a>
-                <a href="reports/swin-transkalman-manuscript.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件全文</span> <span class="file-format">PDF</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="project-entry">
-            <a class="project-thumbnail" href="edge-yolo.html" aria-label="YOLO-CFR / YOLO-LDS">
-              <img width="860" height="468" src="assets/projects/yolo-architecture-thumb.webp" alt="YOLO-CFR and YOLO-LDS module architectures" loading="lazy" />
-            </a>
-            <div class="project-entry-body">
-              <p class="project-kicker"><span>02</span> <span lang="en">Object detection &amp; edge deployment</span><span lang="zh-Hant">物件偵測與邊緣部署</span></p>
-              <h3><a href="edge-yolo.html">YOLO-CFR / YOLO-LDS</a></h3>
-              <p class="project-full-title"><span lang="en">Latency-Oriented Lightweight YOLO for Real-Time Visual Perception on Edge Devices</span><span lang="zh-Hant">延遲導向輕量化 YOLO 於邊緣裝置之即時影像感知</span></p>
-              <p lang="en">Compare feature reuse and lightweight downsampling on Raspberry Pi 5. LDS cuts exported FLOPs by 10.9% and measured NCNN inference latency by 4.9%.</p><p lang="zh-Hant">以 Raspberry Pi 5 實測比較特徵複用與輕量下採樣；LDS 的匯出態 FLOPs 降低 10.9%，NCNN 純推論延遲降低 4.9%。</p>
-              <div class="project-metrics"><div><strong>58.14 ms</strong><span><span lang="en">LDS · NCNN inference</span><span lang="zh-Hant">LDS 的 NCNN 純推論延遲</span></span></div><div><strong>−10.9%</strong><span><span lang="en">LDS · exported FLOPs</span><span lang="zh-Hant">LDS 匯出態 FLOPs</span></span></div></div>
-              <div class="project-card-links">
-                <a href="edge-yolo.html" class="btn"><span lang="en">Summary &amp; results</span><span lang="zh-Hant">摘要與精華</span> <span aria-hidden="true">→</span></a>
-                <a href="reports/edge-yolo-report.pdf" target="_blank" rel="noopener noreferrer" class="project-pdf-link"><span lang="en">Full report</span><span lang="zh-Hant">完整報告</span> <span class="file-format">PDF</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
 
       <!-- About me: education and next step -->
       <section id="about" class="section">
@@ -707,7 +666,7 @@
             <article class="archive-school">
               <h3><span lang="en">National Yang Ming Chiao Tung University</span><span lang="zh-Hant">國立陽明交通大學</span></h3>
               <ul>
-                <li class="is-chosen"><span class="archive-program"><span lang="en">Institute of Data Science and Engineering</span><span lang="zh-Hant">數據科學與工程研究所</span></span><span class="archive-status"><span class="archive-result admit"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span><span class="enrolling-tag"><span lang="en">Enrolling</span><span lang="zh-Hant">就讀</span></span></span></li>
+                <li class="is-chosen"><span class="archive-program"><span lang="en">Institute of Data Science and Engineering</span><span lang="zh-Hant">數據科學與工程研究所</span></span><span class="archive-status"><span class="enrolling-tag"><span lang="en">Enrolling</span><span lang="zh-Hant">就讀</span></span></span></li>
                 <li><span class="archive-program"><span lang="en">Artificial Intelligence and Green Energy Technology</span><span lang="zh-Hant">人工智慧與綠能科技研究所</span></span><span class="archive-status"><span class="archive-result admit"><span lang="en">Admitted</span><span lang="zh-Hant">錄取資格</span></span></span></li>
                 <li><span class="archive-program"><span lang="en">Institute of Artificial Intelligence Innovation</span><span lang="zh-Hant">智能系統研究所</span></span><span class="archive-status"><span class="archive-result waitlist"><span lang="en">Waitlisted</span><span lang="zh-Hant">備取資格</span></span></span></li>
               </ul>
@@ -761,7 +720,7 @@
 
       <footer>
         <p><span lang="en">© 2026 Sheng-Wei Chan.</span><span lang="zh-Hant">© 2026 詹盛惟。</span></p>
-        <p><span lang="en">Last updated December 21, 2026.</span><span lang="zh-Hant">最後更新：2026 年 12 月 21 日。</span></p>
+        <p><span lang="en">Last updated December 24, 2026.</span><span lang="zh-Hant">最後更新：2026 年 12 月 24 日。</span></p>
         <a href="#home" class="back-top"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a>
       </footer>
 

@@ -16,10 +16,9 @@
     'for-net': ['FoR-Net', 'ISPACS 2026, accepted', 'ISPACS 2026，已接受'],
     'g-mamba': ['G-Mamba', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
-    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中'],
-    'edge-yolo': ['YOLO-CFR / YOLO-LDS', 'edge deployment project', '邊緣部署專題']
+    'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中']
   };
-  var SECTIONS = ['research', 'news', 'publications', 'projects', 'about', 'contact'];
+  var SECTIONS = ['research', 'news', 'publications', 'about', 'contact'];
   // The name as ASCII art (figlet "slant"), widest first; the terminal picks the one that fits.
   var BANNERS = [["   _____ __                         _       __     _    ________              ", "  / ___// /_  ___  ____  ____ _    | |     / /__  (_)  / ____/ /_  ____ _____ ", "  \\__ \\/ __ \\/ _ \\/ __ \\/ __ `/____| | /| / / _ \\/ /  / /   / __ \\/ __ `/ __ \\", " ___/ / / / /  __/ / / / /_/ /_____/ |/ |/ /  __/ /  / /___/ / / / /_/ / / / /", "/____/_/ /_/\\___/_/ /_/\\__, /      |__/|__/\\___/_/   \\____/_/ /_/\\__,_/_/ /_/ ", "                      /____/                                                  "], ["   ______                    _      __    _   _______           ", "  / __/ /  ___ ___  ___ ____| | /| / /__ (_) / ___/ /  ___ ____ ", " _\\ \\/ _ \\/ -_) _ \\/ _ `/___/ |/ |/ / -_) / / /__/ _ \\/ _ `/ _ \\", "/___/_//_/\\__/_//_/\\_, /    |__/|__/\\__/_/  \\___/_//_/\\_,_/_//_/", "                  /___/                                         "], ["   ______       ________", "  / ___/ |     / / ____/", "  \\__ \\| | /| / / /     ", " ___/ /| |/ |/ / /___   ", "/____/ |__/|__/\\____/   "]];
 
@@ -134,16 +133,16 @@
     var commands = {
       help: function () {
         table(isZh() ? [
-          ['help', '這份清單'], ['whoami', '這是誰'], ['research', '我的研究方向'], ['papers', '論文與專題'],
+          ['help', '這份清單'], ['whoami', '這是誰'], ['research', '我的研究方向'], ['papers', '論文'],
           ['open <名稱>', '打開其中一篇，例如 open dgm-net'],
-          ['goto <區塊>', '跳到 research、news、publications、projects、about 或 contact'],
+          ['goto <區塊>', '跳到 research、news、publications、about 或 contact'],
           ['numbers', '數字'], ['cv', '履歷（PDF）'], ['contact', '聯絡方式'],
           ['lang en|zh', '切換語言'],
           ['banner', '再看一次開機畫面'], ['clear', '清空畫面']
         ] : [
-          ['help', 'this list'], ['whoami', 'who this is'], ['research', 'my research directions'], ['papers', 'papers and projects'],
+          ['help', 'this list'], ['whoami', 'who this is'], ['research', 'my research directions'], ['papers', 'papers'],
           ['open <name>', 'open one of them, e.g. open dgm-net'],
-          ['goto <section>', 'jump to research, news, publications, projects, about or contact'],
+          ['goto <section>', 'jump to research, news, publications, about or contact'],
           ['numbers', 'the figures'], ['cv', 'the CV (PDF)'], ['contact', 'how to reach me'],
           ['lang en|zh', 'switch language'],
           ['banner', 'show the start-up screen again'], ['clear', 'clear the screen']
@@ -172,10 +171,10 @@
       },
       research: function () {
         var groups = isZh() ? [
-          ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA, YOLO-CFR / LDS']]],
+          ['過往研究', [['語意分割', 'DGM-Net, FoR-Net, G-Mamba'], ['文件影像二值化', 'DeepMine-Mamba'], ['醫學影像分割', 'Swin-TransKalman'], ['物件偵測與邊緣部署', 'MambaPSA']]],
           ['近期研究', [['三維重建', 'SKF-VGGT'], ['三維串流分割', 'Scene-SSM'], ['異常檢測', 'DAT'], ['生醫訊號分析與處理', 'ARC-SSM']]]
         ] : [
-          ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA, YOLO-CFR / LDS']]],
+          ['Earlier research', [['Semantic Segmentation', 'DGM-Net, FoR-Net, G-Mamba'], ['Document Image Binarization', 'DeepMine-Mamba'], ['Medical Image Segmentation', 'Swin-TransKalman'], ['Object Detection & Edge Deployment', 'MambaPSA']]],
           ['Recent research', [['3D Reconstruction', 'SKF-VGGT'], ['3D Streaming Segmentation', 'Scene-SSM'], ['Anomaly Detection', 'DAT'], ['Biomedical Signal Analysis & Processing', 'ARC-SSM']]]
         ];
         var narrow = out.clientWidth < 560, width = isZh() ? 22 : 40;
@@ -210,7 +209,7 @@
         say('Language set to English.', '語言已切換為中文。');
       },
       banner: function () { banner(); },
-      ls: function () { line('papers/  projects/  cv.pdf'); },
+      ls: function () { line('papers/  cv.pdf'); },
       clear: function () { queue.length = 0; anchor = null; out.textContent = ''; },
       sudo: function (arg) {
         if ((arg || '').toLowerCase().trim() === 'contact') {

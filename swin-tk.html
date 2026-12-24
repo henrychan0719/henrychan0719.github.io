@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="style.css?v=20261130b" />
   <link rel="stylesheet" href="projects.css?v=20261130b" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Swin-TransKalman: a Kalman-filter decoder for abdominal multi-organ segmentation in CT", "name": "Swin-TransKalman: a Kalman-filter decoder for abdominal multi-organ segmentation in CT", "alternateName": "Swin-TransKalman：用於腹部 CT 多器官分割的卡爾曼濾波解碼器", "description": "U-shaped segmentation networks merge encoder skip features into the decoder by concatenation, so the balance between upsampled context and fine detail is fixed after training and the same at every voxel. Swin-TransKalman (Swin-TK) keeps the Swin transformer encoder of SwinUNETR and replaces its five concatenation decoder blocks with Kalman-filter fusion blocks. Each block carries a feature state and a per-voxel, per-channel variance from coarse to fine scales: it predicts the state at the next scale, treats the skip features as a noisy measurement with a learned noise level, fuses the two with a Kalman gain, and passes on the updated variance, which is finally read out as an uncertainty map. Both networks were trained with the same nnU-Net-style recipe and compared by five-fold cross-validation on the 50 labelled abdominal CT scans of FLARE22 (13 organs). Swin-TK raised the mean Dice similarity coefficient from 0.8649 to 0.8750 (+1.01 percentage points; 95% CI 0.53 to 1.58; Wilcoxon p = 0.0002) and the mean normalized surface Dice from 0.892 to 0.904, with 1% more parameters and no additional computation. The uncertainty map detects misclassified voxels with an AUROC of 0.862, below softmax entropy (0.894), and mainly highlights organ boundaries.", "url": "https://shengweichan.com/swin-tk.html", "author": [{"@type": "Person", "name": "Sheng-Wei Chan"}, {"@type": "Person", "name": "Hsin-Jui Pan"}, {"@type": "Person", "name": "Chun-Po Shen"}, {"@type": "Person", "name": "Chia-Min Lin"}, {"@type": "Person", "name": "Yung-Che Wang"}, {"@type": "Person", "name": "Jen-Shiun Chiang"}], "inLanguage": ["en", "zh-Hant"], "creativeWorkStatus": "Submitted manuscript, not yet peer reviewed", "keywords": ["Abdominal organ segmentation", "Computed tomography", "Kalman filter", "Swin transformer", "Uncertainty estimation", "Deep learning"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://shengweichan.com/reports/swin-transkalman-manuscript.pdf"}, "codeRepository": "https://github.com/henrychan0719/Swin-TransKalman", "image": "https://shengweichan.com/assets/projects/swin-tk-fig1-architecture.webp"}</script>
-  <link rel="stylesheet" href="enhancements.css?v=20261220a" />
+  <link rel="stylesheet" href="enhancements.css?v=20261224a" />
   <script src="site.js?v=20261130b" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
@@ -39,7 +39,6 @@
         <a href="index.html#research"><span lang="en">Research</span><span lang="zh-Hant">研究</span></a>
         <a href="index.html#news"><span lang="en">News</span><span lang="zh-Hant">消息</span></a>
         <a href="index.html#publications"><span lang="en">Publications</span><span lang="zh-Hant">論文</span></a>
-        <a href="index.html#projects"><span lang="en">Projects</span><span lang="zh-Hant">專題</span></a>
         <a href="index.html#contact"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
       </nav>
 
@@ -52,7 +51,7 @@
   </header>
   <div class="paper-page project-page">
     <main id="main">
-    <a href="index.html#projects" class="back-link">← <span lang="en">All projects</span><span lang="zh-Hant">回到專題成果</span></a>
+    <a href="index.html#publications" class="back-link">← <span lang="en">All publications</span><span lang="zh-Hant">回到論文列表</span></a>
     <header class="paper-header">
       <div class="paper-meta"><span class="badge"><span lang="en">Journal manuscript</span><span lang="zh-Hant">期刊稿件</span></span><span class="area-label">2026</span></div>
       <p class="project-name">Swin-TransKalman</p>
@@ -147,14 +146,12 @@
         <p lang="en">The study uses a single public dataset of 50 scans and has no external test set. Each configuration was trained once, with one random seed, and DSC and NSD were computed on the resampled volumes. The contributions of the uncertainty term and of the Kalman form of the gain, as opposed to a plain learned gate, were not isolated, and runtime and memory were not measured beyond parameter counts and FLOPs. The absolute values are not comparable with the FLARE22 challenge results, which were obtained on separate cohorts; the aim is a controlled comparison with SwinUNETR, not a new state of the art.</p><p lang="zh-Hant">本研究只使用一個公開資料集的 50 例掃描，沒有外部測試集。每個設定只以一個亂數種子訓練一次，DSC 與 NSD 在重採樣後的體積上計算。不確定度損失的貢獻，以及卡爾曼形式的增益相對於一般可學習閘門的差別，都還沒有個別拆開驗證；除了參數量與 FLOPs 之外，也沒有量測執行時間與記憶體。絕對數值不能與 FLARE22 挑戰賽的成績直接比較，因為後者在另外的資料上評估；本研究的目的是與 SwinUNETR 做受控比較，而不是刷新最佳成績。</p>
       </section>
 
-      <section class="paper-section" id="documents"><h2><span lang="en">Manuscript, code and earlier report</span><span lang="zh-Hant">稿件、程式碼與先前報告</span></h2>
-        <ul class="source-links"><li><a href="reports/swin-transkalman-manuscript.pdf" target="_blank" rel="noopener noreferrer"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件全文</span></a><span><span lang="en">PDF · 17 pp. · English · submitted version, not yet peer reviewed</span><span lang="zh-Hant">PDF · 17 頁 · 英文 · 投稿版本，尚未經同儕審查</span></span></li><li><a href="https://github.com/henrychan0719/Swin-TransKalman" target="_blank" rel="noopener noreferrer"><span lang="en">Source code</span><span lang="zh-Hant">原始碼</span></a><span>github.com/henrychan0719/Swin-TransKalman</span></li><li><a href="reports/swin-tk-report.pdf" target="_blank" rel="noopener noreferrer"><span lang="en">Capstone report, earlier version</span><span lang="zh-Hant">專題成果報告（先前版本）</span></a><span><span lang="en">PDF · 47 pp. · Traditional Chinese</span><span lang="zh-Hant">PDF · 47 頁 · 繁體中文</span></span></li></ul>
-        <p lang="en">The capstone report describes an earlier configuration that also gated the encoder (mean DSC 0.8755). In the manuscript that configuration is the ablation variant “Swin-TK + encoder gating”, and the proposed model is the simpler decoder-only one, so the numbers in the report differ from those on this page.</p><p lang="zh-Hant">專題成果報告描述的是較早的設定，當時連編碼器也加了閘門（平均 DSC 0.8755）。在稿件中，該設定成為消融實驗的「Swin-TK 加編碼器閘門」，本文方法則是只改解碼器的較簡單版本，因此報告中的數字與本頁不同。</p>
+      <section class="paper-section" id="documents"><h2><span lang="en">Manuscript and code</span><span lang="zh-Hant">稿件與程式碼</span></h2>
+        <ul class="source-links"><li><a href="reports/swin-transkalman-manuscript.pdf" target="_blank" rel="noopener noreferrer"><span lang="en">Manuscript</span><span lang="zh-Hant">稿件全文</span></a><span><span lang="en">PDF · 17 pp. · English · submitted version, not yet peer reviewed</span><span lang="zh-Hant">PDF · 17 頁 · 英文 · 投稿版本，尚未經同儕審查</span></span></li><li><a href="https://github.com/henrychan0719/Swin-TransKalman" target="_blank" rel="noopener noreferrer"><span lang="en">Source code</span><span lang="zh-Hant">原始碼</span></a><span>github.com/henrychan0719/Swin-TransKalman</span></li></ul>
         <p lang="en">This work was partially supported by the National Science and Technology Council, Taiwan, under grant 114-2221-E-032-011.</p><p lang="zh-Hant">本研究部分由國家科學及技術委員會計畫 114-2221-E-032-011 補助。</p>
       </section>
-      <nav class="related-projects" aria-label="Other projects / 其他專題"><h2><span lang="en">Other projects</span><span lang="zh-Hant">其他專題</span></h2><a href="edge-yolo.html">YOLO-CFR / YOLO-LDS</a></nav>
     </main>
-    <footer class="paper-footer"><p><span lang="en">© 2026 Sheng-Wei Chan · Page updated December 7, 2026.</span><span lang="zh-Hant">© 2026 詹盛惟 · 頁面更新：2026 年 12 月 7 日。</span></p></footer>
+    <footer class="paper-footer"><p><span lang="en">© 2026 Sheng-Wei Chan · Page updated December 24, 2026.</span><span lang="zh-Hant">© 2026 詹盛惟 · 頁面更新：2026 年 12 月 24 日。</span></p></footer>
   </div>
 
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title">
