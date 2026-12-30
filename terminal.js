@@ -24,7 +24,7 @@
     'for-net': 'https://arxiv.org/abs/2605.02764',
     'dgm-net': 'https://arxiv.org/abs/2604.23399',
     'deepmine-mamba': 'https://arxiv.org/abs/2606.08781',
-    'swin-tk': '/reports/swin-transkalman-manuscript.pdf'
+    'swin-tk': 'https://arxiv.org/abs/2612.21940'
   };
   var SECTIONS = ['research', 'news', 'publications', 'about', 'contact'];
   // The name as ASCII art (figlet "slant"), widest first; the terminal picks the one that fits.
