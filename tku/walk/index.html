@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#214a42"><title>走逛淡江 ｜ 第一人稱校園漫遊</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./walk.css"></head>
+<body>
+<canvas id="view" aria-label="第一人稱淡江大學淡水校園，可拖曳觀看四周"></canvas>
+<div class="hud" id="hud">
+<header><button class="brand plate" id="where" title="開啟校園地圖">
+<svg viewBox="0 0 56 58" class="logo"><circle fill="#ffba55" cx="39" cy="13" r="10"/><path fill="#bcecd7" d="M16 37V17Q17 11 31 2v40q-9-1-15-5M34 45V28q7-3 11-7v17q-2 5-11 7"/><path d="M4 43q21 14 46 0M7 50q19 11 40 0" stroke="#fff" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M5 24q2 15 26 19v4C14 46 3 40 5 24" fill="#75bfa8"/></svg>
+<span><small>淡江大學　/　<span id="altitude">淡水校園</span></small><strong id="location">書卷廣場</strong></span></button>
+<div class="buttons">
+<button class="plate" id="help" title="操作說明" aria-label="操作說明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 2.9v.1"/></svg></button>
+<button class="plate" id="full" title="全螢幕" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+<button id="overview" class="plate" title="全校地圖 M"><svg viewBox="0 0 24 24"><path d="M3 4l6 2 6-2 6 2v14l-6-2-6 2-6-2zM9 6v14M15 4v14"/></svg><b>校園地圖</b></button>
+</div></header>
+<button id="radar" aria-label="展開小地圖"><canvas id="mini" width="320" height="320"></canvas></button>
+<div id="reticle"></div>
+<div id="toast"></div>
+<div id="controls">
+<div id="joystick"><i id="nub"></i></div>
+<button class="plate" id="speed" aria-label="切換跑步" aria-pressed="false">
+<svg viewBox="0 0 24 24"><circle cx="16" cy="4" r="2"/><path d="M5 11l2-4 5 1 3 4h4m-7-4-3 6 5 2-1 6M9 14l-3 5H2"/></svg><span>跑步</span></button>
+<div id="prompt">
+<button id="facade" class="plate" hidden><svg viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12" r="4"/></svg><span>看建築全貌</span></button>
+<button id="enter" hidden></button>
+<button id="quick" class="plate"><span>快速前往</span><i></i><b>驚聲大樓</b></button>
+</div>
+<button id="meme" title="做出 67 手勢（按 G）" aria-label="67 手勢"><strong>67</strong><span>手勢</span></button>
+</div>
+<div id="tips" class="plate"></div>
+</div>
+<div id="boot"><div><h1>走逛淡江</h1><p id="load">正在準備淡水校園…</p><a id="simple" hidden href="./">重新載入</a></div></div>
+<dialog id="atlas">
+<div class="sheet"><div class="top"><h2>校園地圖</h2><div class="mapActions"><button id="layer">看原始輪廓</button><a id="street" href="https://www.google.com/maps/" target="_blank" rel="noopener">對照街景 ↗</a></div><button data-close title="關閉" aria-label="關閉地圖">×</button></div>
+<div id="mapframe"><button id="magnify" aria-label="放大地圖">＋</button><div id="chart"><canvas width="1620" height="758" id="map"></canvas></div></div>
+<div class="search"><input type="search" enterkeyhint="search" id="search" placeholder="搜尋地點，例如「全家」、克難坡或 T" aria-label="搜尋地點"><button id="reset">回到廣場</button></div>
+<div id="filter"></div>
+<div id="list"></div>
+<p class="note">點圖前往。橘點為入口，綠色 F 為全家，等高線間距 5 公尺。 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+</div></dialog>
+<dialog id="guide"><div class="sheet"><div class="top"><h2>走逛淡江</h2><button data-close aria-label="關閉操作說明">×</button></div>
+<p>在淡水校園自由走動。打開地圖，點選建築就能抵達大門，往前走即可進入。門前有足夠空間時，點「看建築全貌」可退到較遠的位置，再點一次回到入口。</p>
+<h3>手機</h3><p>左下搖桿移動，拖曳場景轉頭。點「跑步」加速，也可以點「67」讓雙手交替擺動。</p>
+<h3>電腦</h3><p>WASD 移動，滑鼠拖曳轉頭，Shift 跑步。按 M 看地圖，E 進出建築，G 或 6 / 7 做手勢，Esc 關閉地圖。</p>
+<h3>關於模型</h3>
+<p>AI 協助把開放圖資的經緯度轉成公尺座標，並以 Three.js 建模。校舍位置、道路及球場參考淡江校園人行路線圖、國土測繪中心正射影像與 OpenStreetMap。工學大樓三樓兩處入口可分別進出，地圖可選玻璃門廳或工學館前廣場。地形採用內政部 2026 年版新北市 20 公尺網格地形資料，沿道路中心線推估坡度，路口及門前另做整平。各館高度參考數值表面模型與照片。左上角為模型估計海拔。克難坡 132 階、五虎坡 64 階。平台、單階高度與各館出入口高差為估計值。室內依用途設計，開放入口層及松濤館 B1。工學、商管兩棟的出入口參照樓層平面圖及校園照片。<br>在校園地圖點「對照街景」，可查看目前位置附近的 Google 實景。實際拍攝點、方向與年份可能不同。</p>
+<p class="links"><a target="_blank" rel="noopener" href="https://general.tku.edu.tw/general/?page_id=3315">校方地圖</a><a target="_blank" rel="noopener" href="https://photo.tku.edu.tw/">校園照片</a><a href="https://bwy.tkuw.net/system/club-operation/tku-map-e" target="_blank" rel="noopener">工學平面圖</a><a href="https://bwy.tkuw.net/system/club-operation/tku-map-b" target="_blank" rel="noopener">商管平面圖</a><a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪圖資</a><a href="https://data.gov.tw/dataset/178729" target="_blank" rel="noopener">地形 © 內政部</a><a href="https://data.gov.tw/dataset/178728" target="_blank" rel="noopener">表面模型 © 內政部</a><a href="https://www.landscape.org.tw/publication/monograph_works/80" target="_blank" rel="noopener">書卷廣場設計</a><a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">圖資 © OpenStreetMap contributors · ODbL</a></p>
+</div></dialog>
+<script>window.addEventListener('error',function(e){let b=document.querySelector('#boot');if(b&&!b.hidden){document.querySelector('#load').textContent='3D 載入失敗，請重新整理頁面。';const retry=document.querySelector('#simple');retry.href=location.href;retry.hidden=false}})</script>
+<script src="./three.min.js"></script>
+<script src="./walk.js"></script>
+</body></html>

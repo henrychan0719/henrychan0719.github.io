@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#103e36">
+  <title>走逛淡江｜用 AI 打造第一人稱 3D 校園</title>
+  <meta name="description" content="從克難坡到工學大樓，看看我怎麼用 AI 建立淡江大學淡水校園的 3D 模型。第 5 頁可以親自走進校園。">
+  <link rel="canonical" href="https://shengweichan.com/tku/">
+  <meta property="og:title" content="走逛淡江｜用 AI 打造第一人稱 3D 校園">
+  <meta property="og:image" content="https://shengweichan.com/tku/images/book.jpg">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="stylesheet" href="./screen.css">
+  <script src="./deck.js" defer></script>
+</head>
+<body>
+  <main aria-label="走逛淡江，6 頁互動簡報" id="deck">
+    <div class="viewport">
+      <div id="slides">
+        <section class="cover split dark" aria-labelledby="cover-title">
+          <div class="copy">
+            <h1 id="cover-title">走逛淡江</h1>
+            <p>用 AI 打造第一人稱 3D 校園</p>
+          </div>
+          <img class="scene" src="./images/book.jpg" alt="淡江大學書卷廣場的白色書卷雕塑和教學大樓" fetchpriority="high">
+        </section>
+        <section class="slope split" aria-labelledby="steps-title" hidden>
+          <img class="scene" src="./images/steps.jpg" alt="從英專路往上看，克難坡的階梯一路延伸到樹蔭深處">
+          <div class="copy">
+            <h2 id="steps-title">克難坡有幾階？</h2>
+            <strong class="number">132 階</strong>
+            <p>從英專路走到校園，平面地圖能指路，卻很難看出這段坡有多陡。</p>
+            <p>我把這 132 階做進模型，讓人能一步步走上去，回頭看看自己爬了多高。</p>
+          </div>
+        </section>
+        <section class="method inset" aria-labelledby="method-title" hidden>
+          <h2 id="method-title">我怎麼用 AI 把地圖做成 3D 校園？</h2>
+          <div class="method-body">
+            <figure>
+              <img src="./images/campus.jpg" alt="從空中看校舍、校園道路和球場的相對位置">
+              <figcaption><a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">圖資 © OpenStreetMap contributors</a></figcaption>
+            </figure>
+            <div class="steps">
+              <div><h3>定位校舍和道路</h3><p>我請 ChatGPT 把地圖上的經緯度換算成公尺，再依校園地圖核對相對位置。</p></div>
+              <div><h3>估算路面坡度</h3><p>AI 根據每 20 公尺一格的高程資料，推估道路沿途的起伏。</p></div>
+              <div><h3>加入第一人稱操作</h3><p>AI 用 Three.js 寫出場景和行走功能。我在瀏覽器裡試走，再請它修正。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="compare inset" aria-labelledby="compare-title" hidden>
+          <h2 id="compare-title">工學大樓少了一個入口</h2>
+          <p>我試走時發現西側進不去，於是請 AI 對照三樓平面圖和校方照片重做入口。</p>
+          <div class="pair">
+            <figure>
+              <img src="./images/before.jpg" alt="舊版馬賽克牆左側的長條玻璃牆擋住入口">
+              <figcaption><strong>修改前</strong>馬賽克牆面向道路，左邊只有玻璃牆。</figcaption>
+            </figure>
+            <figure>
+              <img src="./images/after.jpg" alt="相同視角下，新版的樓梯直通西側玻璃門廳">
+              <figcaption><strong>修改後</strong>馬賽克牆轉向側面，左邊多了玻璃門廳。</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="demo split dark" aria-labelledby="demo-title" hidden>
+          <div class="copy">
+            <b>現場展示</b>
+            <h2 id="demo-title">走進工學大樓</h2>
+            <p class="desktop">按 W 往前走，拖曳滑鼠轉頭。</p>
+            <p class="touch">左手移動搖桿，右手拖曳轉頭。</p>
+            <a class="launch" href="./walk/#EW" aria-haspopup="dialog">開啟校園漫遊</a>
+          </div>
+          <a href="./walk/#EW" class="launch scene" aria-label="開啟工學大樓玻璃門廳" aria-haspopup="dialog" tabindex="-1"><img src="./images/lobby.jpg" alt="通往工學大樓玻璃門廳的階梯和馬賽克牆"></a>
+        </section>
+        <section class="end split" aria-labelledby="end-title" hidden>
+          <img class="scene" src="./images/lanterns.jpg" alt="校園模型中的宮燈大道，燈柱、花圃和紅色教室沿著步道排列">
+          <div class="copy">
+            <h2 id="end-title">走得通，就像淡江嗎？</h2>
+            <div><h3>程式能檢查通行狀況</h3>
+              <p>我用程式測試 46 棟建築的入口和 69 個傳送點，檢查有沒有牆或家具擋路。</p></div>
+            <div><h3>還原校園要靠人核對</h3>
+              <p>入口朝哪裡、上坡有多陡，還要比對照片和實際走過的路。部分坡度和室內配置目前仍是推估。</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <nav aria-label="簡報控制">
+      <div class="navbar">
+        <output aria-live="polite" aria-atomic="true"><b id="num">01</b> <span>/</span> 06</output>
+        <div id="pages" aria-label="跳至指定頁面"></div>
+        <div class="controls">
+          <button id="prev" type="button" title="上一頁（←）" aria-label="上一頁" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="next" type="button" title="下一頁（→）" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button id="fullscreen" type="button" aria-label="全螢幕" title="全螢幕（F）" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </main>
+  <dialog id="tour" aria-label="淡水校園第一人稱漫遊">
+    <div id="world"></div>
+    <div class="returnbar"><button type="button" id="back">回到第 5 頁</button><a href="./walk/#EW" target="_blank" rel="noopener">在新分頁開啟</a></div>
+  </dialog>
+</body>
+</html>
