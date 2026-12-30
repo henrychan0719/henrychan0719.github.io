@@ -18,6 +18,14 @@
     'mambapsa': ['MambaPSA', 'IET ICETA 2026, accepted', 'IET ICETA 2026，已接受'],
     'swin-tk': ['Swin-TransKalman', 'Physical and Engineering Sciences in Medicine, submitted', 'Physical and Engineering Sciences in Medicine，投稿中']
   };
+  var LINKS = {
+    'mambapsa': 'https://arxiv.org/abs/2607.12681',
+    'g-mamba': 'https://arxiv.org/abs/2606.08866',
+    'for-net': 'https://arxiv.org/abs/2605.02764',
+    'dgm-net': 'https://arxiv.org/abs/2604.23399',
+    'deepmine-mamba': 'https://arxiv.org/abs/2606.08781',
+    'swin-tk': '/reports/swin-transkalman-manuscript.pdf'
+  };
   var SECTIONS = ['research', 'news', 'publications', 'about', 'contact'];
   // The name as ASCII art (figlet "slant"), widest first; the terminal picks the one that fits.
   var BANNERS = [["   _____ __                         _       __     _    ________              ", "  / ___// /_  ___  ____  ____ _    | |     / /__  (_)  / ____/ /_  ____ _____ ", "  \\__ \\/ __ \\/ _ \\/ __ \\/ __ `/____| | /| / / _ \\/ /  / /   / __ \\/ __ `/ __ \\", " ___/ / / / /  __/ / / / /_/ /_____/ |/ |/ /  __/ /  / /___/ / / / /_/ / / / /", "/____/_/ /_/\\___/_/ /_/\\__, /      |__/|__/\\___/_/   \\____/_/ /_/\\__,_/_/ /_/ ", "                      /____/                                                  "], ["   ______                    _      __    _   _______           ", "  / __/ /  ___ ___  ___ ____| | /| / /__ (_) / ___/ /  ___ ____ ", " _\\ \\/ _ \\/ -_) _ \\/ _ `/___/ |/ |/ / -_) / / /__/ _ \\/ _ `/ _ \\", "/___/_//_/\\__/_//_/\\_, /    |__/|__/\\__/_/  \\___/_//_/\\_,_/_//_/", "                  /___/                                         "], ["   ______       ________", "  / ___/ |     / / ____/", "  \\__ \\| | /| / / /     ", " ___/ /| |/ |/ / /___   ", "/____/ |__/|__/\\____/   "]];
@@ -160,7 +168,7 @@
         var key = (arg || '').toLowerCase();
         if (!PAGES[key]) { line(t('Nothing called "' + (arg || '') + '". Type papers to see the names.', '找不到「' + (arg || '') + '」。輸入 papers 看有哪些名稱。'), 'warn'); return; }
         say('Opening ' + PAGES[key][0] + '…', '正在打開 ' + PAGES[key][0] + '…');
-        go('/' + key + '.html');
+        go(LINKS[key]);
       },
       goto: function (arg) {
         var key = (arg || '').toLowerCase();
