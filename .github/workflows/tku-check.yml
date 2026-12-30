@@ -1,0 +1,29 @@
+name: Check TKU Pages build
+on:
+  push:
+    branches: [tku/pages-runner-check]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Assemble the public site without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(tr -d '[:space:]' < site-mode)" = online
+          mkdir _site
+          git ls-files -z | grep -z -v -E '^(\.github/|offline/|site-mode$|README\.md$)' | xargs -0 cp --parents -t _site
+          for f in index.html CNAME tku/{index.html,deck.js,screen.css,walk/{index.html,walk.js,three.min.js,walk.css}}; do
+            test -s "_site/$f"
+          done
+          test ! -e _site/site-mode
+          test ! -d _site/.github
+          tar -cf "$RUNNER_TEMP/tku-check.tar" -C _site .
+          du -h "$RUNNER_TEMP/tku-check.tar"
