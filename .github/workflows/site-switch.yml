@@ -33,7 +33,10 @@ permissions:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # Temporary: GitHub-hosted runners are not picking up jobs for this repo,
+    # so this runs on a one-off (ephemeral) runner on Henry's own computer.
+    # Switch back to ubuntu-latest once GitHub's runners work again.
+    runs-on: [self-hosted, tku-deploy]
     permissions:
       contents: write   # record the new state in site-mode
       pages: write      # deploy to GitHub Pages
