@@ -79,7 +79,7 @@
   <link rel="stylesheet" href="enhancements.css?v=20261224a" />
   <link rel="stylesheet" href="terminal.css?v=20261206d" />
   <script src="site.js?v=20261205a" defer></script>
-  <script src="terminal.js?v=20261231b" defer></script>
+  <script src="terminal.js?v=20261231c" defer></script>
   <!-- Icons: Font Awesome Free 6.5.1 by @fontawesome, https://fontawesome.com/license/free (CC BY 4.0) -->
 </head>
 
@@ -267,7 +267,7 @@
             <p lang="zh-Hant">LiDAR 點雲是一幀一幀連續進來的，只看單一幀能用的資訊有限。Scene-SSM 為串流點雲語意分割設計跨幀記憶，結合位姿對齊與幾何比對，把先前幾幀的資訊帶到目前這一幀。</p>
             <p class="area-data"><span class="area-data-label"><span lang="en">Status</span><span lang="zh-Hant">狀態</span></span><span lang="en">Ongoing</span><span lang="zh-Hant">研究中</span></p>
             <div class="work-chips">
-              <span>Scene-SSM</span>
+              <a href="https://arxiv.org/abs/2612.43317" target="_blank" rel="noopener noreferrer">Scene-SSM</a>
             </div>
           </article>
 
@@ -553,6 +553,49 @@
             <div class="button-group">
               <a href="https://arxiv.org/abs/2612.21940" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
               <a href="https://github.com/henrychan0719/Swin-TransKalman" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-github" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> <span lang="en">Code</span><span lang="zh-Hant">程式碼</span></a>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="pub-group-title"><span lang="en">Preprints</span><span lang="zh-Hant">預印本</span></h3>
+
+        <article class="publication-card">
+          <a href="https://arxiv.org/abs/2612.43317" class="paper-visual" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="640" height="309" src="assets/papers/scene-ssm-thumb.webp" alt="Scene-SSM architecture" class="paper-img" />
+          </a>
+          <div class="paper-info">
+            <div class="paper-meta">
+              <span class="badge" lang="en">Preprint</span>
+              <span class="badge" lang="zh-Hant">預印本</span>
+              <span class="area-label" lang="en">3D Streaming Segmentation</span>
+              <span class="area-label" lang="zh-Hant">三維串流分割</span>
+            </div>
+            <h3><a href="https://arxiv.org/abs/2612.43317" target="_blank" rel="noopener noreferrer">Scene-SSM: A World-Anchored State Space Memory for Streaming LiDAR Semantic Segmentation</a></h3>
+            <p class="authors">
+              <strong>Sheng-Wei Chan</strong>, Hsin-Jui Pan, Chun-Po Shen, Chia-Min Lin,
+              Yung-Che Wang, Jen-Shiun Chiang
+            </p>
+            <p class="venue" lang="en">Preprint on arXiv · December 27, 2026.</p>
+            <p class="venue" lang="zh-Hant">arXiv 預印本 · 2026 年 12 月 27 日。</p>
+            <p lang="en">
+              Segmentation networks usually label each LiDAR scan on its own, even though a car sees the
+              same street many times as it drives. Scene-SSM adds a sparse memory anchored in world
+              coordinates: every point first reads the stored cells around it, then the scan is written
+              back, turning a frozen single-scan network into a streaming one.
+            </p>
+            <p lang="zh-Hant">
+              光達語意分割網路通常把每一幀分開標註，但車子行駛時其實會一再看到同一條街。Scene-SSM 加上一份錨定在世界座標的稀疏記憶：每個點先讀取周圍已存的格子，再把這一幀寫回記憶，讓凍結的單幀網路變成能串流運作的模型。
+            </p>
+            <p class="result" lang="en">
+              A frozen PTv3 rises from 67.35 to 70.83 mIoU on SemanticKITTI validation under a strict
+              streaming protocol, and by 12.47 mIoU beyond 40 m, with 0.21 M trainable parameters and
+              6.9 ms extra per frame.
+            </p>
+            <p class="result" lang="zh-Hant">
+              在 SemanticKITTI 驗證集的嚴格串流設定下，凍結的 PTv3 由 67.35 提升到 70.83 mIoU，40 公尺外提升 12.47 mIoU；只需 0.21 M 可訓練參數，每幀多 6.9 ms。
+            </p>
+            <div class="button-group">
+              <a href="https://arxiv.org/abs/2612.43317" class="btn" target="_blank" rel="noopener noreferrer"><svg class="icon icon-file-lines" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg> arXiv</a>
             </div>
           </div>
         </article>
